@@ -1218,13 +1218,17 @@ export function QuizArena({
                     </label>
                     <textarea
                       id={`essay-input-${currentQuestion.id}`}
-                      rows={5}
+                      rows={
+                        /miêu tả\s+(một\s+)?con vật/i.test(currentQuestion.prompt) ? 7 : 5
+                      }
                       value={currentAnswer?.essayText ?? ''}
                       onChange={(e) => handleEssayInputChange(e.target.value)}
                       placeholder={
                         currentQuestion.prompt.toLowerCase().includes('thuận tiện')
                           ? 'Trình bày đầy đủ từng bước tính bằng cách thuận tiện (ví dụ: = a × (b + c) = ...) để chấm đúng thang điểm ma trận...'
-                          : 'Nhập lời giải, phép tính hoặc đoạn văn của em vào đây...'
+                          : /miêu tả\s+(một\s+)?con vật/i.test(currentQuestion.prompt)
+                            ? 'Viết bài văn miêu tả con vật em yêu thích đủ 3 phần: Mở bài, Thân bài (tả bao quát, ngoại hình, hoạt động), Kết bài...'
+                            : 'Nhập lời giải, phép tính hoặc đoạn văn của em vào đây...'
                       }
                       className="w-full rounded-2xl border-2 border-[#BBD9F5] bg-white px-4 py-3 text-base text-[#0F2440] placeholder:text-[#8BA5BF] focus:border-[#0284C7] focus:outline-none transition-colors"
                     />
@@ -1316,7 +1320,7 @@ export function QuizArena({
                     <p className="text-sm font-bold text-[#0284C7] mb-1.5">
                       Bước 1. Phân tích đề bài
                     </p>
-                    <div className="text-sm sm:text-base text-[#1E3A5F] leading-relaxed">
+                    <div className="text-sm sm:text-base text-[#1E3A5F] leading-relaxed whitespace-pre-line">
                       <MathText text={currentGuide.step1Analysis} />
                     </div>
                   </div>
@@ -1327,20 +1331,28 @@ export function QuizArena({
                       <p className="text-sm font-bold text-[#B45309] mb-1.5">
                         Bước 2. Phương pháp giải
                       </p>
-                      <div className="text-sm sm:text-base text-[#1E3A5F] leading-relaxed">
+                      <div className="text-sm sm:text-base text-[#1E3A5F] leading-relaxed whitespace-pre-line">
                         <MathText text={currentGuide.step2Method} />
                       </div>
                     </div>
                   )}
 
-                  {/* Step 3: Đáp án cuối cùng */}
+                  {/* Step 3: Đáp án chuẩn theo ma trận đề nguồn */}
                   {currentStepLevel >= 3 && (
-                    <div className="p-4 rounded-xl bg-[#ECFDF5] border border-[#6EE7B7]">
+                    <div
+                      className="p-4 rounded-xl bg-[#ECFDF5] border border-[#6EE7B7]"
+                      data-testid="essay-source-matrix-answer"
+                    >
                       <p className="text-sm font-bold text-[#047857] mb-1.5">
-                        Bước 3. Đáp án cuối cùng
+                        Bước 3. Đáp án chuẩn &amp; thang điểm theo đề nguồn
                       </p>
-                      <div className="text-sm sm:text-base text-[#064E3B] leading-relaxed mb-2">
-                        <MathText text={currentGuide.step3FinalAnswer} />
+                      <div className="text-sm sm:text-base text-[#064E3B] leading-relaxed mb-2 whitespace-pre-line">
+                        <MathText
+                          text={
+                            currentQuestion.essayGuideReference?.step3FinalAnswer ||
+                            currentGuide.step3FinalAnswer
+                          }
+                        />
                       </div>
                       {currentGuide.encouragement && (
                         <p className="text-sm font-semibold text-[#047857] pt-2 border-t border-[#A7F3D0]">

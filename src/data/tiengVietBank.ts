@@ -18,9 +18,9 @@ export const TIENG_VIET_TOPICS: TopicItem[] = [
   {
     id: 'tv-cd-tap-lam-van',
     subjectId: 'tieng-viet',
-    title: 'Kiểm tra Viết (Thuật lại sự việc & Tả cây cối)',
+    title: 'Kiểm tra Viết (Viết bài văn miêu tả con vật)',
     description:
-      'Lập dàn ý và viết bài văn thuật lại sự việc đã tham gia (chia sẻ cảm xúc) hoặc miêu tả cây bóng mát, cây ăn quả, cây hoa theo Rubric 10 điểm.',
+      'Lập dàn ý và viết bài văn miêu tả con vật em yêu thích (mở bài, tả bao quát, ngoại hình, hoạt động, thói quen và tình cảm với con vật) theo Rubric 10 điểm.',
   },
   {
     id: 'tv-cd-doc-thanh-tieng',
@@ -58,7 +58,7 @@ export const TIENG_VIET_LESSONS: TextbookLesson[] = [
     subjectId: 'tieng-viet',
     chapter: 'Phần B: Kiểm tra Viết (10 điểm)',
     lessonCode: 'Viết văn',
-    title: 'Viết bài văn thuật lại sự việc đã tham gia hoặc miêu tả cây cối',
+    title: 'Viết bài văn miêu tả con vật',
   },
   {
     id: 'tv-bai-doc-thanh-tieng',
@@ -144,7 +144,7 @@ Chú trải sáu bức tranh do Mèo vẽ ra trước mặt bố tôi. Đến l�
 (Theo Tạ Duy Anh – đoạn trích)`;
 
 const WRITING_RUBRIC_SUMMARY =
-  'Rubric chấm 10 điểm: Mở bài (1đ) · Thân bài nội dung (4đ: bối cảnh/bao quát 1đ, diễn biến/chi tiết tả 2đ, kết quả/đặc điểm nổi bật 1đ) · Cảm xúc/Kết bài (1đ) · Diễn đạt rõ ý, liên kết (2đ) · Sáng tạo, biết dùng nhân hoá/chi tiết sinh động (1đ) · Chính tả, trình bày mạch lạc (1đ).';
+  'Rubric chấm Viết bài văn miêu tả con vật (10 điểm):\n• Mở bài: Giới thiệu con vật được tả (1,0 điểm).\n• Thân bài – nội dung (4,0 điểm): Tả bao quát hình dáng, kích thước, màu lông (1,0 điểm); tả chi tiết các bộ phận ngoại hình nổi bật (2,0 điểm); tả hoạt động, thói quen, tính nết gần gũi (1,0 điểm).\n• Cảm xúc / Kết bài: Nêu tình cảm yêu quý, lợi ích hoặc cách chăm sóc con vật (1,0 điểm).\n• Diễn đạt: Từ ngữ gợi tả, câu rõ ý, liên kết mạch lạc (2,0 điểm).\n• Sáng tạo: Biết sử dụng so sánh, nhân hoá phù hợp, sinh động (1,0 điểm).\n• Chính tả, trình bày: Chữ rõ, trình bày mạch lạc, đúng chính tả (1,0 điểm).';
 
 export const TIENG_VIET_QUESTIONS: Question[] = [
   // ==================== MÃ ĐỀ 101: ÔNG TỔ NGHỀ THÊU ====================
@@ -345,12 +345,12 @@ export const TIENG_VIET_QUESTIONS: Question[] = [
     topicId: 'tv-cd-tap-lam-van',
     lessonId: 'tv-bai-kiem-tra-viet',
     kind: 'essay',
-    prompt: 'Phần B – Kiểm tra Viết (Chọn MỘT trong hai đề):\n• Đề 1: Viết bài văn thuật lại một sự việc em đã tham gia để giúp đỡ người khác. Chia sẻ suy nghĩ, cảm xúc của em về sự việc đó.\n• Đề 2: Viết bài văn miêu tả một cây bóng mát mà em yêu thích.',
+    prompt: 'Phần B – Kiểm tra Viết:\nViết bài văn miêu tả con vật nuôi trong nhà mà em yêu thích (ví dụ: chú chó, chú mèo, chú gà trống...).',
     explanation: WRITING_RUBRIC_SUMMARY,
     essayGuideReference: {
-      step1Analysis: 'Em chỉ cần chọn 1 trong 2 đề để viết thành bài văn hoàn chỉnh có 3 phần: Mở bài, Thân bài, Kết bài.',
+      step1Analysis: 'Đề bài yêu cầu viết bài văn miêu tả một con vật nuôi trong nhà mà em yêu thích. Bài viết cần đủ 3 phần rõ ràng: Mở bài, Thân bài và Kết bài.',
       step2Method:
-        '• Dàn ý Đề 1: Giới thiệu lần giúp bạn nhặt sách vở bị rơi (hoặc việc giúp người khác) → Kể theo trình tự lúc thấy sự việc, hành động cùng giúp đỡ, lời cảm ơn → Chia sẻ niềm vui, suy nghĩ.\n• Dàn ý Đề 2: Giới thiệu cây phượng/cây bàng ở sân trường → Tả bao quát rồi tả chi tiết thân, rễ, tán lá, hoa (có dùng nhân hoá) → Kể kỉ niệm dưới bóng mát giờ ra chơi → Tình cảm và cách chăm sóc cây.',
+        '• Mở bài: Giới thiệu tên con vật nuôi trong nhà (chó, mèo, gà trống...), hoàn cảnh gắn bó với gia đình em.\n• Thân bài: (1) Tả bao quát vóc dáng, kích thước, màu lông; (2) Tả chi tiết từng bộ phận nổi bật (đầu, đôi mắt, tai, mũi, bốn chân, chiếc đuôi... có dùng so sánh/nhân hoá); (3) Tả hoạt động hằng ngày, thói quen dễ thương hoặc kỉ niệm gắn bó.\n• Kết bài: Bày tỏ tình cảm yêu thương và cách em chăm sóc con vật.',
       step3FinalAnswer: WRITING_RUBRIC_SUMMARY,
     },
     points: 20,
@@ -554,12 +554,12 @@ export const TIENG_VIET_QUESTIONS: Question[] = [
     topicId: 'tv-cd-tap-lam-van',
     lessonId: 'tv-bai-kiem-tra-viet',
     kind: 'essay',
-    prompt: 'Phần B – Kiểm tra Viết (Chọn MỘT trong hai đề):\n• Đề 1: Viết bài văn thuật lại một hoạt động tập thể em đã tham gia cùng các bạn. Chia sẻ suy nghĩ, cảm xúc của em về hoạt động đó.\n• Đề 2: Viết bài văn miêu tả một cây ăn quả mà em yêu thích.',
+    prompt: 'Phần B – Kiểm tra Viết:\nViết bài văn miêu tả một con vật mà em yêu thích (có thể là vật nuôi ở nhà hoặc con vật em đã quan sát ở vườn thú, nông trại, qua phim ảnh...).',
     explanation: WRITING_RUBRIC_SUMMARY,
     essayGuideReference: {
-      step1Analysis: 'Chọn 1 trong 2 đề để viết bài văn đủ 3 phần (Mở bài, Thân bài, Kết bài).',
+      step1Analysis: 'Đề bài yêu cầu viết bài văn miêu tả một con vật mà em yêu thích. Cần trình bày đầy đủ 3 phần: Mở bài, Thân bài, Kết bài và chọn lọc chi tiết tiêu biểu.',
       step2Method:
-        '• Dàn ý Đề 1: Giới thiệu buổi tổng vệ sinh lớp học (hoặc hoạt động tập thể) → Kể trình tự chuẩn bị dụng cụ, phân công, lau bàn, quét lớp, thu gom rác → Kết quả lớp sạch đẹp và niềm tự hào về tinh thần đoàn kết.\n• Dàn ý Đề 2: Giới thiệu cây xoài/cây cam/cây ổi trong vườn → Tả bao quát và từng bộ phận (thân, cành, lá, hoa, quả chín thơm) có hình ảnh nhân hoá → Kỉ niệm hái quả cùng gia đình và tình cảm với cây.',
+        '• Mở bài: Giới thiệu con vật em yêu thích (chú mèo mướp, chú vịt con, chú voi, chú thỏ...) và ấn tượng đầu tiên.\n• Thân bài: (1) Tả bao quát hình dáng, màu sắc; (2) Tả các đặc điểm ngoại hình đặc trưng nhất (đôi mắt, bộ lông, đôi cánh/chân, tiếng kêu...); (3) Tả các hoạt động sinh động khi ăn, chơi, chạy nhảy hoặc bắt mồi, kết hợp hình ảnh so sánh, nhân hoá.\n• Kết bài: Nêu tình cảm yêu mến, ích lợi của con vật và mong muốn bảo vệ, chăm sóc.',
       step3FinalAnswer: WRITING_RUBRIC_SUMMARY,
     },
     points: 20,
@@ -763,12 +763,12 @@ export const TIENG_VIET_QUESTIONS: Question[] = [
     topicId: 'tv-cd-tap-lam-van',
     lessonId: 'tv-bai-kiem-tra-viet',
     kind: 'essay',
-    prompt: 'Phần B – Kiểm tra Viết (Chọn MỘT trong hai đề):\n• Đề 1: Viết bài văn thuật lại một hoạt động ở trường mà em đã tham gia và có ấn tượng sâu sắc. Chia sẻ suy nghĩ, cảm xúc của em về hoạt động đó.\n• Đề 2: Viết bài văn miêu tả một cây hoa mà em yêu thích.',
+    prompt: 'Phần B – Kiểm tra Viết:\nViết bài văn miêu tả một con vật thân quen với cuộc sống hằng ngày mà em yêu thích (ví dụ: chú mèo, chú chó, chú chim, chú cá cảnh...).',
     explanation: WRITING_RUBRIC_SUMMARY,
     essayGuideReference: {
-      step1Analysis: 'Chọn 1 trong 2 đề để viết bài văn đủ 3 phần (Mở bài, Thân bài, Kết bài).',
+      step1Analysis: 'Đề bài yêu cầu viết bài văn miêu tả một con vật thân quen mà em yêu thích, đảm bảo bố cục 3 phần và diễn đạt sinh động.',
       step2Method:
-        '• Dàn ý Đề 1: Giới thiệu ngày hội đọc sách ở trường (hoặc hoạt động ấn tượng) → Kể trình tự chuẩn bị sách, giới thiệu cuốn yêu thích, nghe bạn kể, trao đổi → Nêu niềm vui và mong muốn đọc thêm nhiều sách hay.\n• Dàn ý Đề 2: Giới thiệu khóm hoa hồng/hoa cúc/hoa mai → Tả thân, cành, lá, gai, nụ, màu sắc và hương hoa (có hình ảnh nhân hoá) → Cảnh chăm tưới, quan sát hoa nở và tình cảm yêu quý.',
+        '• Mở bài: Giới thiệu con vật thân quen mà em định tả (tên gọi, nơi ở, lí do em yêu thích).\n• Thân bài: (1) Tả hình dáng chung và màu sắc nổi bật; (2) Tả kĩ những đặc điểm đáng yêu ở ngoại hình; (3) Kể lại các hoạt động, thói quen thường ngày và kỉ niệm gắn bó giữa em với con vật (sử dụng từ ngữ gợi tả, so sánh hoặc nhân hoá).\n• Kết bài: Khẳng định tình cảm gắn bó và lời hứa chăm sóc, yêu thương con vật.',
       step3FinalAnswer: WRITING_RUBRIC_SUMMARY,
     },
     points: 20,

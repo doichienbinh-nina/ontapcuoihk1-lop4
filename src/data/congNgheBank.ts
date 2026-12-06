@@ -78,7 +78,7 @@ export const CONG_NGHE_EXAM_SETS: ExamSet[] = [
   { id: 'cn-de-10', subjectId: 'cong-nghe', title: 'Công nghệ 4 – Đề số 10', subtitle: '', durationMinutes: 35, level: 'Đề số 10' },
 ];
 
-export const CONG_NGHE_QUESTIONS: Question[] = [
+const RAW_CONG_NGHE_QUESTIONS: Question[] = [
   // ==================== MÃ ĐỀ 01 ====================
   {
     id: 'cn-01-q1',
@@ -1549,3 +1549,19 @@ export const CONG_NGHE_QUESTIONS: Question[] = [
     difficulty: 'van-dung',
   },
 ];
+
+export const CONG_NGHE_QUESTIONS: Question[] = RAW_CONG_NGHE_QUESTIONS.map((q) => {
+  if (q.kind !== 'essay' || q.essayGuideReference) return q;
+  const formattedAnswer = q.explanation.replace(/\s+•\s+/g, '\n• ').trim();
+  const maxPts = q.points / 10;
+  return {
+    ...q,
+    essayGuideReference: {
+      step1Analysis: `Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng ${maxPts} điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).`,
+      step2Method:
+        'Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.',
+      step3FinalAnswer: formattedAnswer,
+    },
+  };
+});
+

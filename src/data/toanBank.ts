@@ -399,12 +399,12 @@ function buildStandardExam(s: StandardToanSpec): Question[] {
       lessonId: 'toan-bai-phep-tinh',
       kind: 'essay',
       prompt: `Câu 9. Tính bằng cách thuận tiện:\n$${s.c9K} \\times ${s.c9A} + ${s.c9K} \\times ${s.c9B}$`,
-      explanation: `$${s.c9K} \\times ${s.c9A} + ${s.c9K} \\times ${s.c9B} = ${s.c9K} \\times (${s.c9A} + ${s.c9B}) = ${s.c9K} \\times 100 = ${s.c9Ans}$.`,
+      explanation: `$${s.c9K} \\times ${s.c9A} + ${s.c9K} \\times ${s.c9B} = ${s.c9K} \\times (${s.c9A} + ${s.c9B})$ (0,5 điểm)\n$= ${s.c9K} \\times 100 = ${s.c9Ans}$ (0,5 điểm).`,
       essayGuideReference: {
         step1Analysis: `Quan sát biểu thức $${s.c9K} \\times ${s.c9A} + ${s.c9K} \\times ${s.c9B}$, cả hai tích đều có chung thừa số $${s.c9K}$, còn $${s.c9A} + ${s.c9B} = 100$ là số tròn trăm.`,
         step2Method:
-          'Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.',
-        step3FinalAnswer: `$${s.c9K} \\times ${s.c9A} + ${s.c9K} \\times ${s.c9B} = ${s.c9K} \\times (${s.c9A} + ${s.c9B}) = ${s.c9K} \\times 100 = ${s.c9Ans}$ (1,0 điểm).`,
+          'Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).',
+        step3FinalAnswer: `$${s.c9K} \\times ${s.c9A} + ${s.c9K} \\times ${s.c9B} = ${s.c9K} \\times (${s.c9A} + ${s.c9B})$ (0,5 điểm)\n$= ${s.c9K} \\times 100 = ${s.c9Ans}$ (0,5 điểm).`,
       },
       points: 10,
       difficulty: 'van-dung',
@@ -424,7 +424,12 @@ function buildStandardExam(s: StandardToanSpec): Question[] {
       essayGuideReference: {
         step1Analysis: s.c10Step1,
         step2Method: s.c10Step2,
-        step3FinalAnswer: s.c10Step3,
+        step3FinalAnswer: s.c10Step3
+          .split('\n')
+          .map((line) =>
+            line.includes('điểm') ? line : `${line.replace(/\.$/, '')} (0,5 điểm).`
+          )
+          .join('\n'),
       },
       points: 20,
       difficulty: 'van-dung',
@@ -1184,11 +1189,11 @@ const TOAN_DE_15_QUESTIONS: Question[] = [
     blanks: [
       { id: 'ans', prefix: 'Giá trị của biểu thức $a \\times 3 + b$ là:', correctAnswer: '615', answerMode: 'number', placeholder: 'Nhập kết quả...' },
     ],
-    explanation: 'Thay $a = 125$ và $b = 240$ vào biểu thức: $125 \\times 3 + 240 = 375 + 240 = 615$.',
+    explanation: 'Thay $a = 125$, $b = 240$ vào biểu thức: $125 \\times 3 + 240$ (0,5 điểm).\n$= 375 + 240 = 615$ (0,5 điểm).',
     essayGuideReference: {
       step1Analysis: 'Đây là biểu thức có chứa hai chữ $a$ và $b$. Biết $a = 125$ và $b = 240$, ta cần tính giá trị biểu thức $a \\times 3 + b$.',
       step2Method: 'Thay đúng số vào chữ tương ứng, rồi áp dụng thứ tự thực hiện phép tính: nhân chia trước, cộng trừ sau.',
-      step3FinalAnswer: 'Với $a = 125$ và $b = 240$, ta có:\n$a \\times 3 + b = 125 \\times 3 + 240 = 375 + 240 = 615$.',
+      step3FinalAnswer: 'Thay $a = 125$, $b = 240$ vào biểu thức: $125 \\times 3 + 240$ (0,5 điểm).\n$= 375 + 240 = 615$ (0,5 điểm).',
     },
     points: 10,
     difficulty: 'van-dung',
@@ -1201,11 +1206,11 @@ const TOAN_DE_15_QUESTIONS: Question[] = [
     lessonId: 'toan-bai-phep-tinh',
     kind: 'essay',
     prompt: 'Câu 9. Tính bằng cách thuận tiện:\n$125 \\times 7 + 125 \\times 3$',
-    explanation: '$125 \\times 7 + 125 \\times 3 = 125 \\times (7 + 3) = 125 \\times 10 = 1\\,250$.',
+    explanation: '$125 \\times 7 + 125 \\times 3 = 125 \\times (7 + 3)$ (0,5 điểm).\n$= 125 \\times 10 = 1\\,250$ (0,5 điểm).',
     essayGuideReference: {
       step1Analysis: 'Hai tích đều có chung thừa số $125$, còn $7 + 3 = 10$ là số tròn chục rất dễ nhân nhẩm.',
-      step2Method: 'Áp dụng tính chất nhân một số với một tổng: $a \\times b + a \\times c = a \\times (b + c)$.',
-      step3FinalAnswer: '$125 \\times 7 + 125 \\times 3 = 125 \\times (7 + 3) = 125 \\times 10 = 1\\,250$.',
+      step2Method: 'Áp dụng tính chất nhân một số với một tổng: $a \\times b + a \\times c = a \\times (b + c)$. Cần thể hiện rõ bước ghép tính thuận tiện để đạt trọn 1 điểm (0,5 điểm/bước).',
+      step3FinalAnswer: '$125 \\times 7 + 125 \\times 3 = 125 \\times (7 + 3)$ (0,5 điểm).\n$= 125 \\times 10 = 1\\,250$ (0,5 điểm).',
     },
     points: 10,
     difficulty: 'van-dung',
@@ -1221,11 +1226,11 @@ const TOAN_DE_15_QUESTIONS: Question[] = [
     diagramType: 'rect-cutout',
     diagramCaption: 'Sơ đồ sàn phòng đọc sách $6\\text{ m} \\times 4\\text{ m}$ và khu tủ sách $400\\text{ dm}^2$',
     diagramData: { mode: 'reading-room', width: 6, height: 4, unit: 'm' },
-    explanation: 'Đổi $400\\text{ dm}^2 = 4\\text{ m}^2$. Diện tích sàn phòng đọc: $6 \\times 4 = 24\\text{ m}^2$. Diện tích cần trải thảm: $24 - 4 = 20\\text{ m}^2$. Số cuộn thảm cần dùng: $20 : 5 = 4$ (cuộn thảm).',
+    explanation: 'Diện tích sàn phòng đọc: $6 \\times 4 = 24\\text{ (m}^2\\text{)}$ (0,5 điểm). Đổi: $400\\text{ dm}^2 = 4\\text{ m}^2$ (0,5 điểm). Diện tích sàn cần trải thảm: $24 - 4 = 20\\text{ (m}^2\\text{)}$ (0,5 điểm). Số cuộn thảm cần dùng: $20 : 5 = 4$ (cuộn). Đáp số: $4$ cuộn thảm (0,5 điểm).',
     essayGuideReference: {
       step1Analysis: 'Sàn hình chữ nhật $6\\text{ m} \\times 4\\text{ m}$. Tủ sách chiếm $400\\text{ dm}^2$ (khác đơn vị $\\text{m}^2$!). Mỗi cuộn thảm phủ được $5\\text{ m}^2$. Cần tìm số cuộn thảm cho phần sàn còn lại.',
-      step2Method: 'Bước 1: Đổi $400\\text{ dm}^2$ sang $\\text{m}^2$ ($100\\text{ dm}^2 = 1\\text{ m}^2$). Bước 2: Tính diện tích cả sàn phòng ($6 \\times 4$). Bước 3: Tính diện tích phần sàn còn lại (trừ diện tích tủ sách). Bước 4: Chia cho $5\\text{ m}^2$ để ra số cuộn thảm.',
-      step3FinalAnswer: 'Đổi: $400\\text{ dm}^2 = 4\\text{ m}^2$.\nDiện tích sàn phòng đọc sách là: $6 \\times 4 = 24\\text{ (m}^2\\text{)}$.\nDiện tích phần sàn cần trải thảm là: $24 - 4 = 20\\text{ (m}^2\\text{)}$.\nSố cuộn thảm cần dùng là: $20 : 5 = 4\\text{ (cuộn thảm)}$.\nĐáp số: $4$ cuộn thảm.',
+      step2Method: 'Bước 1: Tính diện tích cả sàn phòng ($6 \\times 4$). Bước 2: Đổi $400\\text{ dm}^2$ sang $\\text{m}^2$ ($100\\text{ dm}^2 = 1\\text{ m}^2$). Bước 3: Tính diện tích phần sàn còn lại (trừ diện tích tủ sách). Bước 4: Chia cho $5\\text{ m}^2$ để ra số cuộn thảm.',
+      step3FinalAnswer: 'Diện tích sàn phòng đọc: $6 \\times 4 = 24\\text{ (m}^2\\text{)}$ (0,5 điểm).\nĐổi: $400\\text{ dm}^2 = 4\\text{ m}^2$ (0,5 điểm).\nDiện tích sàn cần trải thảm: $24 - 4 = 20\\text{ (m}^2\\text{)}$ (0,5 điểm).\nSố cuộn thảm cần dùng: $20 : 5 = 4$ (cuộn). Đáp số: $4$ cuộn thảm (0,5 điểm).',
     },
     points: 20,
     difficulty: 'nang-cao',

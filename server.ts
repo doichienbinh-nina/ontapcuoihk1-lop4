@@ -206,73 +206,108 @@ async function startServer() {
       const bank = loadQuestionBank();
       const matchedQuestion = bank.questions.find((q) => q.id === questionId);
       const finalPrompt = matchedQuestion?.prompt || (typeof prompt === 'string' ? prompt : '');
-      const finalRef =
-        matchedQuestion?.explanation ||
-        (typeof referenceExplanation === 'string' ? referenceExplanation : '');
+      const sourceMatrixAnswer =
+        matchedQuestion?.essayGuideReference?.step3FinalAnswer?.trim() ||
+        matchedQuestion?.explanation?.trim() ||
+        (typeof referenceExplanation === 'string' ? referenceExplanation.trim() : '');
+      const refStep1 = matchedQuestion?.essayGuideReference?.step1Analysis?.trim() || '';
+      const refStep2 = matchedQuestion?.essayGuideReference?.step2Method?.trim() || '';
+      const finalRef = [
+        matchedQuestion?.explanation ? `Giải thích nguồn: ${matchedQuestion.explanation}` : '',
+        sourceMatrixAnswer ? `Đáp án & thang điểm chấm theo ma trận nguồn:\n${sourceMatrixAnswer}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n\n');
 
-      const ai = getGeminiClient();
-      const systemInstruction = `Bạn là một giáo viên Tiểu học Việt Nam có 20 năm kinh nghiệm dạy Lớp 4, giọng điệu vui tươi, gần gũi, khích lệ học sinh.
-Nhiệm vụ: Chia nhỏ hướng dẫn giải bài tự luận thành ĐÚNG 3 BƯỚC rõ ràng để học sinh tự suy luận:
-- step1Analysis (Bước 1 - Phân tích đề bài): Chỉ ra đề cho biết gì, hỏi gì, những từ khóa quan trọng, đồng thời nhận xét nhẹ nhàng về bài làm học sinh đã viết.
+      try {
+        const ai = getGeminiClient();
+        const systemInstruction = `Bạn là một giáo viên Tiểu học Việt Nam có 20 năm kinh nghiệm dạy Lớp 4, giọng điệu vui tươi, gần gũi, khích lệ học sinh.
+Nhiệm vụ: Chia nhỏ hướng dẫn giải bài tự luận thành ĐÚNG 3 BƯỚC rõ ràng để học sinh tự suy luận, BẮT BUỘC bám sát tuyệt đối Đáp án & thang điểm chấm theo ma trận nguồn (không tự bịa số liệu hay thay đổi ý chấm):
+- step1Analysis (Bước 1 - Phân tích đề bài): Chỉ ra đề cho biết gì, hỏi gì, những từ khóa quan trọng, đồng thời nhận xét nhẹ nhàng, chính xác về bài làm học sinh đã viết so với yêu cầu ma trận.
 - step2Method (Bước 2 - Phương pháp giải): Hướng dẫn cách suy nghĩ, công thức hoặc dàn ý từng bước để học sinh tự kiểm tra cách làm (chưa vội đọc kết quả cuối).
-- step3FinalAnswer (Bước 3 - Đáp án cuối cùng): Trình bày lời giải hoàn chỉnh, rõ ràng, chuẩn mực Lớp 4.
+- step3FinalAnswer (Bước 3 - Đáp án chuẩn theo ma trận): Giữ nguyên chính xác từng ý, từng bước và mức điểm thành phần theo Đáp án nguồn.
 - encouragement: Một câu khen ngợi hoặc động viên ngắn gọn.
 Nếu có công thức toán học, viết bằng LaTeX đặt trong dấu $...$ (ví dụ: $(46 + 12) : 2 = 29\\text{ m}$). Trả lời hoàn toàn bằng tiếng Việt.`;
 
-      const userContent = `Môn học: ${subjectName || 'Lớp 4 HK1'}
+        const userContent = `Môn học: ${subjectName || 'Lớp 4 HK1'}
 Đề bài: ${finalPrompt}
-Kiến thức chuẩn / Đáp án tham khảo: ${finalRef}
+${finalRef}
 Bài làm của học sinh: "${cleanedAnswer}"
 
 Hãy phân tích và tạo hướng dẫn giải 3 bước phù hợp với học sinh Lớp 4.`;
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: userContent,
-        config: {
-          systemInstruction,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              step1Analysis: {
-                type: Type.STRING,
-                description: 'Bước 1: Phân tích đề bài và nhận xét nhẹ nhàng bài làm của học sinh.',
+        const response = await ai.models.generateContent({
+          model: 'gemini-4-hydrogen',
+          contents: userContent,
+          config: {
+            systemInstruction,
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                step1Analysis: {
+                  type: Type.STRING,
+                  description: 'Bước 1: Phân tích đề bài và nhận xét nhẹ nhàng bài làm của học sinh.',
+                },
+                step2Method: {
+                  type: Type.STRING,
+                  description: 'Bước 2: Phương pháp giải, công thức hoặc dàn ý suy luận từng bước.',
+                },
+                step3FinalAnswer: {
+                  type: Type.STRING,
+                  description: 'Bước 3: Đáp án chuẩn và thang điểm theo ma trận đề nguồn.',
+                },
+                encouragement: {
+                  type: Type.STRING,
+                  description: 'Lời khen ngợi, động viên học sinh lớp 4.',
+                },
               },
-              step2Method: {
-                type: Type.STRING,
-                description: 'Bước 2: Phương pháp giải, công thức hoặc dàn ý suy luận từng bước.',
-              },
-              step3FinalAnswer: {
-                type: Type.STRING,
-                description: 'Bước 3: Bài giải mẫu hoàn chỉnh và đáp án cuối cùng.',
-              },
-              encouragement: {
-                type: Type.STRING,
-                description: 'Lời khen ngợi, động viên học sinh lớp 4.',
-              },
+              required: ['step1Analysis', 'step2Method', 'step3FinalAnswer', 'encouragement'],
             },
-            required: ['step1Analysis', 'step2Method', 'step3FinalAnswer', 'encouragement'],
           },
-        },
-      });
+        });
 
-      const rawText = (response.text ?? '').trim();
-      const parsed = JSON.parse(rawText);
-      res.json(parsed);
+        const rawText = (response.text ?? '').trim();
+        const parsed = JSON.parse(rawText);
+        res.json({
+          ...parsed,
+          // Always lock Step 3 to the authoritative source PDF answer & matrix rubric when present
+          step3FinalAnswer: sourceMatrixAnswer || parsed.step3FinalAnswer,
+        });
+      } catch (aiErr: unknown) {
+        const msg = aiErr instanceof Error ? aiErr.message : 'Unknown error';
+        console.error('AI Essay Guide Fallback:', msg);
+        if (sourceMatrixAnswer) {
+          res.json({
+            step1Analysis:
+              refStep1 ||
+              'Em đã hoàn thành phần bài làm của mình. Hãy kiểm tra lại xem bài viết đã trả lời đủ các ý chính mà đề bài yêu cầu chưa nhé!',
+            step2Method:
+              refStep2 ||
+              'Đọc kĩ từng ý hỏi trong đề bài, trình bày lần lượt từng bước hoặc từng luận điểm rõ ràng để đạt trọn điểm thành phần theo ma trận.',
+            step3FinalAnswer: sourceMatrixAnswer,
+            encouragement:
+              'Rất đáng khen tinh thần tự giác làm bài của em! Hãy đối chiếu kĩ từng ý với đáp án chuẩn theo ma trận để tự chấm điểm chính xác nhé.',
+          });
+          return;
+        }
+        if (msg === 'GEMINI_API_KEY_MISSING') {
+          res.status(503).json({
+            error:
+              'Chưa cấu hình GEMINI_API_KEY trên máy chủ. Vui lòng thiết lập khóa trong Settings > Secrets để sử dụng trợ lý AI 3 bước.',
+          });
+          return;
+        }
+        res.status(500).json({
+          error: 'Không thể kết nối trợ lý AI lúc này. Vui lòng thử lại sau ít phút.',
+        });
+      }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Unknown error';
       console.error('AI Essay Guide Error:', msg);
-      if (msg === 'GEMINI_API_KEY_MISSING') {
-        res.status(503).json({
-          error:
-            'Chưa cấu hình GEMINI_API_KEY trên máy chủ. Vui lòng thiết lập khóa trong Settings > Secrets để sử dụng trợ lý AI 3 bước.',
-        });
-        return;
-      }
       res.status(500).json({
-        error: 'Không thể kết nối trợ lý AI lúc này. Vui lòng thử lại sau ít phút.',
+        error: 'Không thể xử lý yêu cầu hướng dẫn giải lúc này. Vui lòng thử lại sau ít phút.',
       });
     }
   });

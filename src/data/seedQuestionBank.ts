@@ -31,7 +31,7 @@ import {
 } from './toanBank';
 
 export const SEED_QUESTION_BANK: QuestionBankData = {
-  seedVersion: 6,
+  seedVersion: 7,
   subjects: [
     {
       id: 'toan',

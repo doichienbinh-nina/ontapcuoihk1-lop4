@@ -318,13 +318,15 @@ export function SummaryView({
                     </td>
 
                     <td className="py-4 px-3 align-top max-w-md">
-                      <p className="font-semibold text-[#0F2440] leading-snug">
+                      <p className="font-semibold text-[#0F2440] leading-snug whitespace-pre-line">
                         <MathText text={row.question.prompt} />
                       </p>
-                      <p className="mt-1.5 text-xs text-[#476788] leading-relaxed">
-                        <strong className="text-[#1E3A5F]">Giải thích: </strong>
-                        <MathText text={row.question.explanation} />
-                      </p>
+                      {(row.question.kind !== 'essay' || isInteractiveEssay(row.question)) && (
+                        <p className="mt-1.5 text-xs text-[#476788] leading-relaxed whitespace-pre-line">
+                          <strong className="text-[#1E3A5F]">Giải thích: </strong>
+                          <MathText text={row.question.explanation} />
+                        </p>
+                      )}
                     </td>
 
                     <td className="py-4 px-3 align-top max-w-[190px]">
@@ -378,7 +380,7 @@ export function SummaryView({
                       )}
                     </td>
 
-                    <td className="py-4 pl-3 align-top max-w-[190px]">
+                    <td className="py-4 pl-3 align-top max-w-[260px]">
                       {row.question.kind === 'mcq' && row.correctLabel ? (
                         <span className="font-semibold text-[#047857]">
                           <span className="font-mono font-bold mr-1">{row.correctLabel}.</span>
@@ -393,9 +395,14 @@ export function SummaryView({
                           {row.correctText}
                         </span>
                       ) : (
-                        <span className="text-xs text-[#0369A1] font-medium">
-                          Xem lời giải mẫu &amp; AI 3 bước
-                        </span>
+                        <div className="text-xs text-[#065F46] font-medium leading-relaxed whitespace-pre-line">
+                          <MathText
+                            text={
+                              row.question.essayGuideReference?.step3FinalAnswer ||
+                              row.question.explanation
+                            }
+                          />
+                        </div>
                       )}
                     </td>
                   </tr>

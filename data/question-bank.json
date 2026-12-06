@@ -1,5 +1,5 @@
 {
-  "seedVersion": 6,
+  "seedVersion": 7,
   "subjects": [
     {
       "id": "toan",
@@ -480,8 +480,8 @@
     {
       "id": "tv-cd-tap-lam-van",
       "subjectId": "tieng-viet",
-      "title": "Kiểm tra Viết (Thuật lại sự việc & Tả cây cối)",
-      "description": "Lập dàn ý và viết bài văn thuật lại sự việc đã tham gia (chia sẻ cảm xúc) hoặc miêu tả cây bóng mát, cây ăn quả, cây hoa theo Rubric 10 điểm."
+      "title": "Kiểm tra Viết (Viết bài văn miêu tả con vật)",
+      "description": "Lập dàn ý và viết bài văn miêu tả con vật em yêu thích (mở bài, tả bao quát, ngoại hình, hoạt động, thói quen và tình cảm với con vật) theo Rubric 10 điểm."
     },
     {
       "id": "tv-cd-doc-thanh-tieng",
@@ -625,7 +625,7 @@
       "subjectId": "tieng-viet",
       "chapter": "Phần B: Kiểm tra Viết (10 điểm)",
       "lessonCode": "Viết văn",
-      "title": "Viết bài văn thuật lại sự việc đã tham gia hoặc miêu tả cây cối"
+      "title": "Viết bài văn miêu tả con vật"
     },
     {
       "id": "tv-bai-doc-thanh-tieng",
@@ -1104,11 +1104,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$7 \\times 36 + 7 \\times 64$",
-      "explanation": "$7 \\times 36 + 7 \\times 64 = 7 \\times (36 + 64) = 7 \\times 100 = 700$.",
+      "explanation": "$7 \\times 36 + 7 \\times 64 = 7 \\times (36 + 64)$ (0,5 điểm)\n$= 7 \\times 100 = 700$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $7 \\times 36 + 7 \\times 64$, cả hai tích đều có chung thừa số $7$, còn $36 + 64 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$7 \\times 36 + 7 \\times 64 = 7 \\times (36 + 64) = 7 \\times 100 = 700$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$7 \\times 36 + 7 \\times 64 = 7 \\times (36 + 64)$ (0,5 điểm)\n$= 7 \\times 100 = 700$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -1135,7 +1135,7 @@
       "essayGuideReference": {
         "step1Analysis": "Sân trường hình chữ nhật dài $18\\text{ m}$, rộng $12\\text{ m}$. Khu đất trồng hoa hình vuông cạnh $4\\text{ m}$ nằm ở góc sân. Cần tính diện tích phần sân còn lại.",
         "step2Method": "Bước 1: Tính diện tích sân trường ($18 \\times 12$). Bước 2: Tính diện tích khu đất trồng hoa ($4 \\times 4$). Bước 3: Lấy diện tích sân trừ đi diện tích khu đất trồng hoa.",
-        "step3FinalAnswer": "Diện tích sân trường là: $18 \\times 12 = 216\\text{ (m}^2\\text{)}$.\nDiện tích khu đất trồng hoa là: $4 \\times 4 = 16\\text{ (m}^2\\text{)}$.\nDiện tích phần sân còn lại là: $216 - 16 = 200\\text{ (m}^2\\text{)}$.\nĐáp số: $200\\text{ m}^2$."
+        "step3FinalAnswer": "Diện tích sân trường là: $18 \\times 12 = 216\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích khu đất trồng hoa là: $4 \\times 4 = 16\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích phần sân còn lại là: $216 - 16 = 200\\text{ (m}^2\\text{)}$ (0,5 điểm).\nĐáp số: $200\\text{ m}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -1454,11 +1454,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$8 \\times 42 + 8 \\times 58$",
-      "explanation": "$8 \\times 42 + 8 \\times 58 = 8 \\times (42 + 58) = 8 \\times 100 = 800$.",
+      "explanation": "$8 \\times 42 + 8 \\times 58 = 8 \\times (42 + 58)$ (0,5 điểm)\n$= 8 \\times 100 = 800$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $8 \\times 42 + 8 \\times 58$, cả hai tích đều có chung thừa số $8$, còn $42 + 58 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$8 \\times 42 + 8 \\times 58 = 8 \\times (42 + 58) = 8 \\times 100 = 800$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$8 \\times 42 + 8 \\times 58 = 8 \\times (42 + 58)$ (0,5 điểm)\n$= 8 \\times 100 = 800$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -1485,7 +1485,7 @@
       "essayGuideReference": {
         "step1Analysis": "Khu vườn dài $24\\text{ m}$, rộng $15\\text{ m}$; ao nhỏ hình vuông cạnh $5\\text{ m}$. Tính diện tích phần vườn còn lại.",
         "step2Method": "Tính diện tích khu vườn hình chữ nhật ($24 \\times 15$), tính diện tích ao nhỏ hình vuông ($5 \\times 5$), sau đó trừ hai kết quả cho nhau.",
-        "step3FinalAnswer": "Diện tích khu vườn là: $24 \\times 15 = 360\\text{ (m}^2\\text{)}$.\nDiện tích ao nhỏ là: $5 \\times 5 = 25\\text{ (m}^2\\text{)}$.\nDiện tích phần vườn còn lại là: $360 - 25 = 335\\text{ (m}^2\\text{)}$.\nĐáp số: $335\\text{ m}^2$."
+        "step3FinalAnswer": "Diện tích khu vườn là: $24 \\times 15 = 360\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích ao nhỏ là: $5 \\times 5 = 25\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích phần vườn còn lại là: $360 - 25 = 335\\text{ (m}^2\\text{)}$ (0,5 điểm).\nĐáp số: $335\\text{ m}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -1804,11 +1804,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$6 \\times 27 + 6 \\times 73$",
-      "explanation": "$6 \\times 27 + 6 \\times 73 = 6 \\times (27 + 73) = 6 \\times 100 = 600$.",
+      "explanation": "$6 \\times 27 + 6 \\times 73 = 6 \\times (27 + 73)$ (0,5 điểm)\n$= 6 \\times 100 = 600$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $6 \\times 27 + 6 \\times 73$, cả hai tích đều có chung thừa số $6$, còn $27 + 73 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$6 \\times 27 + 6 \\times 73 = 6 \\times (27 + 73) = 6 \\times 100 = 600$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$6 \\times 27 + 6 \\times 73 = 6 \\times (27 + 73)$ (0,5 điểm)\n$= 6 \\times 100 = 600$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -1835,7 +1835,7 @@
       "essayGuideReference": {
         "step1Analysis": "Khu đất hình chữ nhật dài $28\\text{ m}$, rộng $16\\text{ m}$. Phần sân chơi hình vuông cạnh $6\\text{ m}$. Cần tìm diện tích phần đất còn lại.",
         "step2Method": "Tính diện tích cả khu đất ($28 \\times 16$), tính diện tích sân chơi ($6 \\times 6$), rồi lấy hiệu hai diện tích.",
-        "step3FinalAnswer": "Diện tích khu đất là: $28 \\times 16 = 448\\text{ (m}^2\\text{)}$.\nDiện tích sân chơi là: $6 \\times 6 = 36\\text{ (m}^2\\text{)}$.\nDiện tích phần đất còn lại là: $448 - 36 = 412\\text{ (m}^2\\text{)}$.\nĐáp số: $412\\text{ m}^2$."
+        "step3FinalAnswer": "Diện tích khu đất là: $28 \\times 16 = 448\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích sân chơi là: $6 \\times 6 = 36\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích phần đất còn lại là: $448 - 36 = 412\\text{ (m}^2\\text{)}$ (0,5 điểm).\nĐáp số: $412\\text{ m}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -2154,11 +2154,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$9 \\times 46 + 9 \\times 54$",
-      "explanation": "$9 \\times 46 + 9 \\times 54 = 9 \\times (46 + 54) = 9 \\times 100 = 900$.",
+      "explanation": "$9 \\times 46 + 9 \\times 54 = 9 \\times (46 + 54)$ (0,5 điểm)\n$= 9 \\times 100 = 900$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $9 \\times 46 + 9 \\times 54$, cả hai tích đều có chung thừa số $9$, còn $46 + 54 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$9 \\times 46 + 9 \\times 54 = 9 \\times (46 + 54) = 9 \\times 100 = 900$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$9 \\times 46 + 9 \\times 54 = 9 \\times (46 + 54)$ (0,5 điểm)\n$= 9 \\times 100 = 900$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -2185,7 +2185,7 @@
       "essayGuideReference": {
         "step1Analysis": "Mảnh vườn hình chữ nhật dài $26\\text{ m}$, rộng $8\\text{ m}$. Phần trồng rau hình vuông cạnh $5\\text{ m}$. Cần tìm diện tích phần vườn còn lại.",
         "step2Method": "Tính diện tích mảnh vườn ($26 \\times 8$), tính diện tích phần đất trồng rau ($5 \\times 5$), rồi trừ đi nhau.",
-        "step3FinalAnswer": "Diện tích mảnh vườn là: $26 \\times 8 = 208\\text{ (m}^2\\text{)}$.\nDiện tích phần đất trồng rau là: $5 \\times 5 = 25\\text{ (m}^2\\text{)}$.\nDiện tích phần vườn còn lại là: $208 - 25 = 183\\text{ (m}^2\\text{)}$.\nĐáp số: $183\\text{ m}^2$."
+        "step3FinalAnswer": "Diện tích mảnh vườn là: $26 \\times 8 = 208\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích phần đất trồng rau là: $5 \\times 5 = 25\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích phần vườn còn lại là: $208 - 25 = 183\\text{ (m}^2\\text{)}$ (0,5 điểm).\nĐáp số: $183\\text{ m}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -2504,11 +2504,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$5 \\times 38 + 5 \\times 62$",
-      "explanation": "$5 \\times 38 + 5 \\times 62 = 5 \\times (38 + 62) = 5 \\times 100 = 500$.",
+      "explanation": "$5 \\times 38 + 5 \\times 62 = 5 \\times (38 + 62)$ (0,5 điểm)\n$= 5 \\times 100 = 500$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $5 \\times 38 + 5 \\times 62$, cả hai tích đều có chung thừa số $5$, còn $38 + 62 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$5 \\times 38 + 5 \\times 62 = 5 \\times (38 + 62) = 5 \\times 100 = 500$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$5 \\times 38 + 5 \\times 62 = 5 \\times (38 + 62)$ (0,5 điểm)\n$= 5 \\times 100 = 500$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -2535,7 +2535,7 @@
       "essayGuideReference": {
         "step1Analysis": "Sân chơi hình chữ nhật dài $32\\text{ m}$, rộng $9\\text{ m}$. Bồn cát hình vuông cạnh $4\\text{ m}$. Cần tìm diện tích phần sân không có bồn cát.",
         "step2Method": "Tính diện tích sân chơi ($32 \\times 9$), tính diện tích bồn cát ($4 \\times 4$), rồi trừ đi nhau.",
-        "step3FinalAnswer": "Diện tích sân chơi là: $32 \\times 9 = 288\\text{ (m}^2\\text{)}$.\nDiện tích bồn cát là: $4 \\times 4 = 16\\text{ (m}^2\\text{)}$.\nDiện tích phần sân chơi không có bồn cát là: $288 - 16 = 272\\text{ (m}^2\\text{)}$.\nĐáp số: $272\\text{ m}^2$."
+        "step3FinalAnswer": "Diện tích sân chơi là: $32 \\times 9 = 288\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích bồn cát là: $4 \\times 4 = 16\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích phần sân chơi không có bồn cát là: $288 - 16 = 272\\text{ (m}^2\\text{)}$ (0,5 điểm).\nĐáp số: $272\\text{ m}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -2854,11 +2854,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$4 \\times 57 + 4 \\times 43$",
-      "explanation": "$4 \\times 57 + 4 \\times 43 = 4 \\times (57 + 43) = 4 \\times 100 = 400$.",
+      "explanation": "$4 \\times 57 + 4 \\times 43 = 4 \\times (57 + 43)$ (0,5 điểm)\n$= 4 \\times 100 = 400$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $4 \\times 57 + 4 \\times 43$, cả hai tích đều có chung thừa số $4$, còn $57 + 43 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$4 \\times 57 + 4 \\times 43 = 4 \\times (57 + 43) = 4 \\times 100 = 400$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$4 \\times 57 + 4 \\times 43 = 4 \\times (57 + 43)$ (0,5 điểm)\n$= 4 \\times 100 = 400$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -2885,7 +2885,7 @@
       "essayGuideReference": {
         "step1Analysis": "Tấm bìa hình chữ nhật dài $35\\text{ cm}$, rộng $9\\text{ cm}$; cắt bỏ hình vuông cạnh $6\\text{ cm}$. Tính diện tích phần bìa còn lại.",
         "step2Method": "Tính diện tích tấm bìa ban đầu ($35 \\times 9$), tính diện tích hình vuông cắt đi ($6 \\times 6$), sau đó trừ cho nhau.",
-        "step3FinalAnswer": "Diện tích tấm bìa ban đầu là: $35 \\times 9 = 315\\text{ (cm}^2\\text{)}$.\nDiện tích hình vuông đã cắt là: $6 \\times 6 = 36\\text{ (cm}^2\\text{)}$.\nDiện tích phần bìa còn lại là: $315 - 36 = 279\\text{ (cm}^2\\text{)}$.\nĐáp số: $279\\text{ cm}^2$."
+        "step3FinalAnswer": "Diện tích tấm bìa ban đầu là: $35 \\times 9 = 315\\text{ (cm}^2\\text{)}$ (0,5 điểm).\nDiện tích hình vuông đã cắt là: $6 \\times 6 = 36\\text{ (cm}^2\\text{)}$ (0,5 điểm).\nDiện tích phần bìa còn lại là: $315 - 36 = 279\\text{ (cm}^2\\text{)}$ (0,5 điểm).\nĐáp số: $279\\text{ cm}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -3204,11 +3204,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$6 \\times 27 + 6 \\times 73$",
-      "explanation": "$6 \\times 27 + 6 \\times 73 = 6 \\times (27 + 73) = 6 \\times 100 = 600$.",
+      "explanation": "$6 \\times 27 + 6 \\times 73 = 6 \\times (27 + 73)$ (0,5 điểm)\n$= 6 \\times 100 = 600$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $6 \\times 27 + 6 \\times 73$, cả hai tích đều có chung thừa số $6$, còn $27 + 73 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$6 \\times 27 + 6 \\times 73 = 6 \\times (27 + 73) = 6 \\times 100 = 600$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$6 \\times 27 + 6 \\times 73 = 6 \\times (27 + 73)$ (0,5 điểm)\n$= 6 \\times 100 = 600$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -3235,7 +3235,7 @@
       "essayGuideReference": {
         "step1Analysis": "Khuôn viên hình chữ nhật dài $31\\text{ m}$, rộng $6\\text{ m}$; góc đặt chậu cây hình vuông cạnh $4\\text{ m}$. Tính diện tích phần còn lại.",
         "step2Method": "Tính diện tích khuôn viên ($31 \\times 6$), tính diện tích góc đặt chậu cây ($4 \\times 4$), sau đó trừ hai kết quả.",
-        "step3FinalAnswer": "Diện tích khuôn viên là: $31 \\times 6 = 186\\text{ (m}^2\\text{)}$.\nDiện tích góc đặt chậu cây là: $4 \\times 4 = 16\\text{ (m}^2\\text{)}$.\nDiện tích phần khuôn viên còn lại là: $186 - 16 = 170\\text{ (m}^2\\text{)}$.\nĐáp số: $170\\text{ m}^2$."
+        "step3FinalAnswer": "Diện tích khuôn viên là: $31 \\times 6 = 186\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích góc đặt chậu cây là: $4 \\times 4 = 16\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích phần khuôn viên còn lại là: $186 - 16 = 170\\text{ (m}^2\\text{)}$ (0,5 điểm).\nĐáp số: $170\\text{ m}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -3554,11 +3554,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$3 \\times 48 + 3 \\times 52$",
-      "explanation": "$3 \\times 48 + 3 \\times 52 = 3 \\times (48 + 52) = 3 \\times 100 = 300$.",
+      "explanation": "$3 \\times 48 + 3 \\times 52 = 3 \\times (48 + 52)$ (0,5 điểm)\n$= 3 \\times 100 = 300$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $3 \\times 48 + 3 \\times 52$, cả hai tích đều có chung thừa số $3$, còn $48 + 52 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$3 \\times 48 + 3 \\times 52 = 3 \\times (48 + 52) = 3 \\times 100 = 300$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$3 \\times 48 + 3 \\times 52 = 3 \\times (48 + 52)$ (0,5 điểm)\n$= 3 \\times 100 = 300$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -3585,7 +3585,7 @@
       "essayGuideReference": {
         "step1Analysis": "Khu đất hình chữ nhật dài $24\\text{ m}$, rộng $3\\text{ m}$. Góc đặt bể nước hình vuông cạnh $2\\text{ m}$. Tính diện tích phần đất còn lại.",
         "step2Method": "Tính diện tích khu đất ($24 \\times 3$), tính diện tích chỗ đặt bể nước ($2 \\times 2$), rồi lấy hiệu.",
-        "step3FinalAnswer": "Diện tích khu đất là: $24 \\times 3 = 72\\text{ (m}^2\\text{)}$.\nDiện tích phần đặt bể nước là: $2 \\times 2 = 4\\text{ (m}^2\\text{)}$.\nDiện tích khu đất còn lại là: $72 - 4 = 68\\text{ (m}^2\\text{)}$.\nĐáp số: $68\\text{ m}^2$."
+        "step3FinalAnswer": "Diện tích khu đất là: $24 \\times 3 = 72\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích phần đặt bể nước là: $2 \\times 2 = 4\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích khu đất còn lại là: $72 - 4 = 68\\text{ (m}^2\\text{)}$ (0,5 điểm).\nĐáp số: $68\\text{ m}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -3904,11 +3904,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$2 \\times 63 + 2 \\times 37$",
-      "explanation": "$2 \\times 63 + 2 \\times 37 = 2 \\times (63 + 37) = 2 \\times 100 = 200$.",
+      "explanation": "$2 \\times 63 + 2 \\times 37 = 2 \\times (63 + 37)$ (0,5 điểm)\n$= 2 \\times 100 = 200$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $2 \\times 63 + 2 \\times 37$, cả hai tích đều có chung thừa số $2$, còn $63 + 37 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$2 \\times 63 + 2 \\times 37 = 2 \\times (63 + 37) = 2 \\times 100 = 200$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$2 \\times 63 + 2 \\times 37 = 2 \\times (63 + 37)$ (0,5 điểm)\n$= 2 \\times 100 = 200$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -3935,7 +3935,7 @@
       "essayGuideReference": {
         "step1Analysis": "Dải giấy dài $41\\text{ cm}$, rộng $7\\text{ cm}$; cắt một hình vuông cạnh $3\\text{ cm}$. Tính diện tích phần giấy còn lại.",
         "step2Method": "Tính diện tích dải giấy ($41 \\times 7$), tính diện tích hình vuông cắt làm nhãn vở ($3 \\times 3$), rồi trừ hai diện tích.",
-        "step3FinalAnswer": "Diện tích dải giấy màu là: $41 \\times 7 = 287\\text{ (cm}^2\\text{)}$.\nDiện tích phần giấy cắt làm nhãn vở là: $3 \\times 3 = 9\\text{ (cm}^2\\text{)}$.\nDiện tích phần giấy còn lại là: $287 - 9 = 278\\text{ (cm}^2\\text{)}$.\nĐáp số: $278\\text{ cm}^2$."
+        "step3FinalAnswer": "Diện tích dải giấy màu là: $41 \\times 7 = 287\\text{ (cm}^2\\text{)}$ (0,5 điểm).\nDiện tích phần giấy cắt làm nhãn vở là: $3 \\times 3 = 9\\text{ (cm}^2\\text{)}$ (0,5 điểm).\nDiện tích phần giấy còn lại là: $287 - 9 = 278\\text{ (cm}^2\\text{)}$ (0,5 điểm).\nĐáp số: $278\\text{ cm}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -4254,11 +4254,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$7 \\times 36 + 7 \\times 64$",
-      "explanation": "$7 \\times 36 + 7 \\times 64 = 7 \\times (36 + 64) = 7 \\times 100 = 700$.",
+      "explanation": "$7 \\times 36 + 7 \\times 64 = 7 \\times (36 + 64)$ (0,5 điểm)\n$= 7 \\times 100 = 700$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $7 \\times 36 + 7 \\times 64$, cả hai tích đều có chung thừa số $7$, còn $36 + 64 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$7 \\times 36 + 7 \\times 64 = 7 \\times (36 + 64) = 7 \\times 100 = 700$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$7 \\times 36 + 7 \\times 64 = 7 \\times (36 + 64)$ (0,5 điểm)\n$= 7 \\times 100 = 700$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -4285,7 +4285,7 @@
       "essayGuideReference": {
         "step1Analysis": "Sân chơi hình chữ nhật dài $16\\text{ m}$, rộng $5\\text{ m}$; khu lát gạch hình vuông cạnh $4\\text{ m}$. Tính diện tích phần trồng cỏ.",
         "step2Method": "Tính diện tích cả sân chơi ($16 \\times 5$), tính diện tích khu lát gạch ($4 \\times 4$), rồi trừ cho nhau.",
-        "step3FinalAnswer": "Diện tích sân chơi là: $16 \\times 5 = 80\\text{ (m}^2\\text{)}$.\nDiện tích khu lát gạch là: $4 \\times 4 = 16\\text{ (m}^2\\text{)}$.\nDiện tích phần trồng cỏ là: $80 - 16 = 64\\text{ (m}^2\\text{)}$.\nĐáp số: $64\\text{ m}^2$."
+        "step3FinalAnswer": "Diện tích sân chơi là: $16 \\times 5 = 80\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích khu lát gạch là: $4 \\times 4 = 16\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích phần trồng cỏ là: $80 - 16 = 64\\text{ (m}^2\\text{)}$ (0,5 điểm).\nĐáp số: $64\\text{ m}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -4606,11 +4606,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$4 \\times 29 + 4 \\times 71$",
-      "explanation": "$4 \\times 29 + 4 \\times 71 = 4 \\times (29 + 71) = 4 \\times 100 = 400$.",
+      "explanation": "$4 \\times 29 + 4 \\times 71 = 4 \\times (29 + 71)$ (0,5 điểm)\n$= 4 \\times 100 = 400$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $4 \\times 29 + 4 \\times 71$, cả hai tích đều có chung thừa số $4$, còn $29 + 71 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$4 \\times 29 + 4 \\times 71 = 4 \\times (29 + 71) = 4 \\times 100 = 400$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$4 \\times 29 + 4 \\times 71 = 4 \\times (29 + 71)$ (0,5 điểm)\n$= 4 \\times 100 = 400$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -4638,7 +4638,7 @@
       "essayGuideReference": {
         "step1Analysis": "Tấm bìa hình chữ nhật dài $23\\text{ cm}$, rộng $4\\text{ cm}$; cắt bỏ hình chữ nhật dài $12\\text{ cm}$, rộng $3\\text{ cm}$. Tính diện tích phần bìa còn lại.",
         "step2Method": "Tính diện tích tấm bìa ban đầu ($23 \\times 4$), tính diện tích hình chữ nhật bị cắt ($12 \\times 3$), rồi trừ hai diện tích cho nhau.",
-        "step3FinalAnswer": "Diện tích tấm bìa ban đầu là: $23 \\times 4 = 92\\text{ (cm}^2\\text{)}$.\nDiện tích phần bìa bị cắt bỏ là: $12 \\times 3 = 36\\text{ (cm}^2\\text{)}$.\nDiện tích phần bìa còn lại là: $92 - 36 = 56\\text{ (cm}^2\\text{)}$.\nĐáp số: $56\\text{ cm}^2$."
+        "step3FinalAnswer": "Diện tích tấm bìa ban đầu là: $23 \\times 4 = 92\\text{ (cm}^2\\text{)}$ (0,5 điểm).\nDiện tích phần bìa bị cắt bỏ là: $12 \\times 3 = 36\\text{ (cm}^2\\text{)}$ (0,5 điểm).\nDiện tích phần bìa còn lại là: $92 - 36 = 56\\text{ (cm}^2\\text{)}$ (0,5 điểm).\nĐáp số: $56\\text{ cm}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -4959,11 +4959,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$8 \\times 43 + 8 \\times 57$",
-      "explanation": "$8 \\times 43 + 8 \\times 57 = 8 \\times (43 + 57) = 8 \\times 100 = 800$.",
+      "explanation": "$8 \\times 43 + 8 \\times 57 = 8 \\times (43 + 57)$ (0,5 điểm)\n$= 8 \\times 100 = 800$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $8 \\times 43 + 8 \\times 57$, cả hai tích đều có chung thừa số $8$, còn $43 + 57 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$8 \\times 43 + 8 \\times 57 = 8 \\times (43 + 57) = 8 \\times 100 = 800$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$8 \\times 43 + 8 \\times 57 = 8 \\times (43 + 57)$ (0,5 điểm)\n$= 8 \\times 100 = 800$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -4990,7 +4990,7 @@
       "essayGuideReference": {
         "step1Analysis": "Luống thứ nhất: $18\\text{ m} \\times 5\\text{ m}$; luống thứ hai: $16\\text{ m} \\times 4\\text{ m}$ (không chồng lên nhau). Cần tính tổng diện tích hai luống rau.",
         "step2Method": "Bước 1: Tính diện tích luống thứ nhất ($18 \\times 5$). Bước 2: Tính diện tích luống thứ hai ($16 \\times 4$). Bước 3: Cộng hai diện tích lại.",
-        "step3FinalAnswer": "Diện tích luống rau thứ nhất là: $18 \\times 5 = 90\\text{ (m}^2\\text{)}$.\nDiện tích luống rau thứ hai là: $16 \\times 4 = 64\\text{ (m}^2\\text{)}$.\nTổng diện tích hai luống rau là: $90 + 64 = 154\\text{ (m}^2\\text{)}$.\nĐáp số: $154\\text{ m}^2$."
+        "step3FinalAnswer": "Diện tích luống rau thứ nhất là: $18 \\times 5 = 90\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích luống rau thứ hai là: $16 \\times 4 = 64\\text{ (m}^2\\text{)}$ (0,5 điểm).\nTổng diện tích hai luống rau là: $90 + 64 = 154\\text{ (m}^2\\text{)}$ (0,5 điểm).\nĐáp số: $154\\text{ m}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -5311,11 +5311,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$5 \\times 18 + 5 \\times 82$",
-      "explanation": "$5 \\times 18 + 5 \\times 82 = 5 \\times (18 + 82) = 5 \\times 100 = 500$.",
+      "explanation": "$5 \\times 18 + 5 \\times 82 = 5 \\times (18 + 82)$ (0,5 điểm)\n$= 5 \\times 100 = 500$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $5 \\times 18 + 5 \\times 82$, cả hai tích đều có chung thừa số $5$, còn $18 + 82 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$5 \\times 18 + 5 \\times 82 = 5 \\times (18 + 82) = 5 \\times 100 = 500$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$5 \\times 18 + 5 \\times 82 = 5 \\times (18 + 82)$ (0,5 điểm)\n$= 5 \\times 100 = 500$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -5339,7 +5339,7 @@
       "essayGuideReference": {
         "step1Analysis": "Khu đất hình chữ nhật dài $24\\text{ m}$, chiều rộng kém chiều dài $21\\text{ m}$, được chia thành 4 phần bằng nhau. Cần tính diện tích mỗi phần.",
         "step2Method": "Bước 1: Tìm chiều rộng ($24 - 21$). Bước 2: Tính diện tích cả khu đất ($\\text{dài} \\times \\text{rộng}$). Bước 3: Chia diện tích cho 4 để tìm diện tích mỗi phần.",
-        "step3FinalAnswer": "Chiều rộng khu đất là: $24 - 21 = 3\\text{ (m)}$.\nDiện tích khu đất là: $24 \\times 3 = 72\\text{ (m}^2\\text{)}$.\nDiện tích mỗi phần là: $72 : 4 = 18\\text{ (m}^2\\text{)}$.\nĐáp số: $18\\text{ m}^2$."
+        "step3FinalAnswer": "Chiều rộng khu đất là: $24 - 21 = 3\\text{ (m)}$ (0,5 điểm).\nDiện tích khu đất là: $24 \\times 3 = 72\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích mỗi phần là: $72 : 4 = 18\\text{ (m}^2\\text{)}$ (0,5 điểm).\nĐáp số: $18\\text{ m}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -5658,11 +5658,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$9 \\times 24 + 9 \\times 76$",
-      "explanation": "$9 \\times 24 + 9 \\times 76 = 9 \\times (24 + 76) = 9 \\times 100 = 900$.",
+      "explanation": "$9 \\times 24 + 9 \\times 76 = 9 \\times (24 + 76)$ (0,5 điểm)\n$= 9 \\times 100 = 900$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $9 \\times 24 + 9 \\times 76$, cả hai tích đều có chung thừa số $9$, còn $24 + 76 = 100$ là số tròn trăm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm.",
-        "step3FinalAnswer": "$9 \\times 24 + 9 \\times 76 = 9 \\times (24 + 76) = 9 \\times 100 = 900$ (1,0 điểm)."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng theo chiều ngược lại: $a \\times b + a \\times c = a \\times (b + c)$ để ghép thành số tròn trăm $100$ rồi nhân nhẩm. Cần trình bày đủ 2 bước để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$9 \\times 24 + 9 \\times 76 = 9 \\times (24 + 76)$ (0,5 điểm)\n$= 9 \\times 100 = 900$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -5687,7 +5687,7 @@
       "essayGuideReference": {
         "step1Analysis": "Sân dài $18\\text{ m}$, rộng $4\\text{ m}$; bên trong có 2 bồn hoa không chồng lên nhau, mỗi bồn rộng $9\\text{ m}^2$. Cần tìm diện tích phần sân không có bồn hoa.",
         "step2Method": "Bước 1: Tính diện tích sân ($18 \\times 4$). Bước 2: Tính tổng diện tích 2 bồn hoa ($9 \\times 2$). Bước 3: Lấy diện tích sân trừ tổng diện tích 2 bồn hoa.",
-        "step3FinalAnswer": "Diện tích cả sân là: $18 \\times 4 = 72\\text{ (m}^2\\text{)}$.\nTổng diện tích hai bồn hoa là: $9 \\times 2 = 18\\text{ (m}^2\\text{)}$.\nDiện tích phần sân không có bồn hoa là: $72 - 18 = 54\\text{ (m}^2\\text{)}$.\nĐáp số: $54\\text{ m}^2$."
+        "step3FinalAnswer": "Diện tích cả sân là: $18 \\times 4 = 72\\text{ (m}^2\\text{)}$ (0,5 điểm).\nTổng diện tích hai bồn hoa là: $9 \\times 2 = 18\\text{ (m}^2\\text{)}$ (0,5 điểm).\nDiện tích phần sân không có bồn hoa là: $72 - 18 = 54\\text{ (m}^2\\text{)}$ (0,5 điểm).\nĐáp số: $54\\text{ m}^2$ (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "van-dung"
@@ -5960,11 +5960,11 @@
           "placeholder": "Nhập kết quả..."
         }
       ],
-      "explanation": "Thay $a = 125$ và $b = 240$ vào biểu thức: $125 \\times 3 + 240 = 375 + 240 = 615$.",
+      "explanation": "Thay $a = 125$, $b = 240$ vào biểu thức: $125 \\times 3 + 240$ (0,5 điểm).\n$= 375 + 240 = 615$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Đây là biểu thức có chứa hai chữ $a$ và $b$. Biết $a = 125$ và $b = 240$, ta cần tính giá trị biểu thức $a \\times 3 + b$.",
         "step2Method": "Thay đúng số vào chữ tương ứng, rồi áp dụng thứ tự thực hiện phép tính: nhân chia trước, cộng trừ sau.",
-        "step3FinalAnswer": "Với $a = 125$ và $b = 240$, ta có:\n$a \\times 3 + b = 125 \\times 3 + 240 = 375 + 240 = 615$."
+        "step3FinalAnswer": "Thay $a = 125$, $b = 240$ vào biểu thức: $125 \\times 3 + 240$ (0,5 điểm).\n$= 375 + 240 = 615$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -5977,11 +5977,11 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$125 \\times 7 + 125 \\times 3$",
-      "explanation": "$125 \\times 7 + 125 \\times 3 = 125 \\times (7 + 3) = 125 \\times 10 = 1\\,250$.",
+      "explanation": "$125 \\times 7 + 125 \\times 3 = 125 \\times (7 + 3)$ (0,5 điểm).\n$= 125 \\times 10 = 1\\,250$ (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Hai tích đều có chung thừa số $125$, còn $7 + 3 = 10$ là số tròn chục rất dễ nhân nhẩm.",
-        "step2Method": "Áp dụng tính chất nhân một số với một tổng: $a \\times b + a \\times c = a \\times (b + c)$.",
-        "step3FinalAnswer": "$125 \\times 7 + 125 \\times 3 = 125 \\times (7 + 3) = 125 \\times 10 = 1\\,250$."
+        "step2Method": "Áp dụng tính chất nhân một số với một tổng: $a \\times b + a \\times c = a \\times (b + c)$. Cần thể hiện rõ bước ghép tính thuận tiện để đạt trọn 1 điểm (0,5 điểm/bước).",
+        "step3FinalAnswer": "$125 \\times 7 + 125 \\times 3 = 125 \\times (7 + 3)$ (0,5 điểm).\n$= 125 \\times 10 = 1\\,250$ (0,5 điểm)."
       },
       "points": 10,
       "difficulty": "van-dung"
@@ -6002,11 +6002,11 @@
         "height": 4,
         "unit": "m"
       },
-      "explanation": "Đổi $400\\text{ dm}^2 = 4\\text{ m}^2$. Diện tích sàn phòng đọc: $6 \\times 4 = 24\\text{ m}^2$. Diện tích cần trải thảm: $24 - 4 = 20\\text{ m}^2$. Số cuộn thảm cần dùng: $20 : 5 = 4$ (cuộn thảm).",
+      "explanation": "Diện tích sàn phòng đọc: $6 \\times 4 = 24\\text{ (m}^2\\text{)}$ (0,5 điểm). Đổi: $400\\text{ dm}^2 = 4\\text{ m}^2$ (0,5 điểm). Diện tích sàn cần trải thảm: $24 - 4 = 20\\text{ (m}^2\\text{)}$ (0,5 điểm). Số cuộn thảm cần dùng: $20 : 5 = 4$ (cuộn). Đáp số: $4$ cuộn thảm (0,5 điểm).",
       "essayGuideReference": {
         "step1Analysis": "Sàn hình chữ nhật $6\\text{ m} \\times 4\\text{ m}$. Tủ sách chiếm $400\\text{ dm}^2$ (khác đơn vị $\\text{m}^2$!). Mỗi cuộn thảm phủ được $5\\text{ m}^2$. Cần tìm số cuộn thảm cho phần sàn còn lại.",
-        "step2Method": "Bước 1: Đổi $400\\text{ dm}^2$ sang $\\text{m}^2$ ($100\\text{ dm}^2 = 1\\text{ m}^2$). Bước 2: Tính diện tích cả sàn phòng ($6 \\times 4$). Bước 3: Tính diện tích phần sàn còn lại (trừ diện tích tủ sách). Bước 4: Chia cho $5\\text{ m}^2$ để ra số cuộn thảm.",
-        "step3FinalAnswer": "Đổi: $400\\text{ dm}^2 = 4\\text{ m}^2$.\nDiện tích sàn phòng đọc sách là: $6 \\times 4 = 24\\text{ (m}^2\\text{)}$.\nDiện tích phần sàn cần trải thảm là: $24 - 4 = 20\\text{ (m}^2\\text{)}$.\nSố cuộn thảm cần dùng là: $20 : 5 = 4\\text{ (cuộn thảm)}$.\nĐáp số: $4$ cuộn thảm."
+        "step2Method": "Bước 1: Tính diện tích cả sàn phòng ($6 \\times 4$). Bước 2: Đổi $400\\text{ dm}^2$ sang $\\text{m}^2$ ($100\\text{ dm}^2 = 1\\text{ m}^2$). Bước 3: Tính diện tích phần sàn còn lại (trừ diện tích tủ sách). Bước 4: Chia cho $5\\text{ m}^2$ để ra số cuộn thảm.",
+        "step3FinalAnswer": "Diện tích sàn phòng đọc: $6 \\times 4 = 24\\text{ (m}^2\\text{)}$ (0,5 điểm).\nĐổi: $400\\text{ dm}^2 = 4\\text{ m}^2$ (0,5 điểm).\nDiện tích sàn cần trải thảm: $24 - 4 = 20\\text{ (m}^2\\text{)}$ (0,5 điểm).\nSố cuộn thảm cần dùng: $20 : 5 = 4$ (cuộn). Đáp số: $4$ cuộn thảm (0,5 điểm)."
       },
       "points": 20,
       "difficulty": "nang-cao"
@@ -6280,12 +6280,12 @@
       "topicId": "tv-cd-tap-lam-van",
       "lessonId": "tv-bai-kiem-tra-viet",
       "kind": "essay",
-      "prompt": "Phần B – Kiểm tra Viết (Chọn MỘT trong hai đề):\n• Đề 1: Viết bài văn thuật lại một sự việc em đã tham gia để giúp đỡ người khác. Chia sẻ suy nghĩ, cảm xúc của em về sự việc đó.\n• Đề 2: Viết bài văn miêu tả một cây bóng mát mà em yêu thích.",
-      "explanation": "Rubric chấm 10 điểm: Mở bài (1đ) · Thân bài nội dung (4đ: bối cảnh/bao quát 1đ, diễn biến/chi tiết tả 2đ, kết quả/đặc điểm nổi bật 1đ) · Cảm xúc/Kết bài (1đ) · Diễn đạt rõ ý, liên kết (2đ) · Sáng tạo, biết dùng nhân hoá/chi tiết sinh động (1đ) · Chính tả, trình bày mạch lạc (1đ).",
+      "prompt": "Phần B – Kiểm tra Viết:\nViết bài văn miêu tả con vật nuôi trong nhà mà em yêu thích (ví dụ: chú chó, chú mèo, chú gà trống...).",
+      "explanation": "Rubric chấm Viết bài văn miêu tả con vật (10 điểm):\n• Mở bài: Giới thiệu con vật được tả (1,0 điểm).\n• Thân bài – nội dung (4,0 điểm): Tả bao quát hình dáng, kích thước, màu lông (1,0 điểm); tả chi tiết các bộ phận ngoại hình nổi bật (2,0 điểm); tả hoạt động, thói quen, tính nết gần gũi (1,0 điểm).\n• Cảm xúc / Kết bài: Nêu tình cảm yêu quý, lợi ích hoặc cách chăm sóc con vật (1,0 điểm).\n• Diễn đạt: Từ ngữ gợi tả, câu rõ ý, liên kết mạch lạc (2,0 điểm).\n• Sáng tạo: Biết sử dụng so sánh, nhân hoá phù hợp, sinh động (1,0 điểm).\n• Chính tả, trình bày: Chữ rõ, trình bày mạch lạc, đúng chính tả (1,0 điểm).",
       "essayGuideReference": {
-        "step1Analysis": "Em chỉ cần chọn 1 trong 2 đề để viết thành bài văn hoàn chỉnh có 3 phần: Mở bài, Thân bài, Kết bài.",
-        "step2Method": "• Dàn ý Đề 1: Giới thiệu lần giúp bạn nhặt sách vở bị rơi (hoặc việc giúp người khác) → Kể theo trình tự lúc thấy sự việc, hành động cùng giúp đỡ, lời cảm ơn → Chia sẻ niềm vui, suy nghĩ.\n• Dàn ý Đề 2: Giới thiệu cây phượng/cây bàng ở sân trường → Tả bao quát rồi tả chi tiết thân, rễ, tán lá, hoa (có dùng nhân hoá) → Kể kỉ niệm dưới bóng mát giờ ra chơi → Tình cảm và cách chăm sóc cây.",
-        "step3FinalAnswer": "Rubric chấm 10 điểm: Mở bài (1đ) · Thân bài nội dung (4đ: bối cảnh/bao quát 1đ, diễn biến/chi tiết tả 2đ, kết quả/đặc điểm nổi bật 1đ) · Cảm xúc/Kết bài (1đ) · Diễn đạt rõ ý, liên kết (2đ) · Sáng tạo, biết dùng nhân hoá/chi tiết sinh động (1đ) · Chính tả, trình bày mạch lạc (1đ)."
+        "step1Analysis": "Đề bài yêu cầu viết bài văn miêu tả một con vật nuôi trong nhà mà em yêu thích. Bài viết cần đủ 3 phần rõ ràng: Mở bài, Thân bài và Kết bài.",
+        "step2Method": "• Mở bài: Giới thiệu tên con vật nuôi trong nhà (chó, mèo, gà trống...), hoàn cảnh gắn bó với gia đình em.\n• Thân bài: (1) Tả bao quát vóc dáng, kích thước, màu lông; (2) Tả chi tiết từng bộ phận nổi bật (đầu, đôi mắt, tai, mũi, bốn chân, chiếc đuôi... có dùng so sánh/nhân hoá); (3) Tả hoạt động hằng ngày, thói quen dễ thương hoặc kỉ niệm gắn bó.\n• Kết bài: Bày tỏ tình cảm yêu thương và cách em chăm sóc con vật.",
+        "step3FinalAnswer": "Rubric chấm Viết bài văn miêu tả con vật (10 điểm):\n• Mở bài: Giới thiệu con vật được tả (1,0 điểm).\n• Thân bài – nội dung (4,0 điểm): Tả bao quát hình dáng, kích thước, màu lông (1,0 điểm); tả chi tiết các bộ phận ngoại hình nổi bật (2,0 điểm); tả hoạt động, thói quen, tính nết gần gũi (1,0 điểm).\n• Cảm xúc / Kết bài: Nêu tình cảm yêu quý, lợi ích hoặc cách chăm sóc con vật (1,0 điểm).\n• Diễn đạt: Từ ngữ gợi tả, câu rõ ý, liên kết mạch lạc (2,0 điểm).\n• Sáng tạo: Biết sử dụng so sánh, nhân hoá phù hợp, sinh động (1,0 điểm).\n• Chính tả, trình bày: Chữ rõ, trình bày mạch lạc, đúng chính tả (1,0 điểm)."
       },
       "points": 20,
       "difficulty": "nang-cao"
@@ -6558,12 +6558,12 @@
       "topicId": "tv-cd-tap-lam-van",
       "lessonId": "tv-bai-kiem-tra-viet",
       "kind": "essay",
-      "prompt": "Phần B – Kiểm tra Viết (Chọn MỘT trong hai đề):\n• Đề 1: Viết bài văn thuật lại một hoạt động tập thể em đã tham gia cùng các bạn. Chia sẻ suy nghĩ, cảm xúc của em về hoạt động đó.\n• Đề 2: Viết bài văn miêu tả một cây ăn quả mà em yêu thích.",
-      "explanation": "Rubric chấm 10 điểm: Mở bài (1đ) · Thân bài nội dung (4đ: bối cảnh/bao quát 1đ, diễn biến/chi tiết tả 2đ, kết quả/đặc điểm nổi bật 1đ) · Cảm xúc/Kết bài (1đ) · Diễn đạt rõ ý, liên kết (2đ) · Sáng tạo, biết dùng nhân hoá/chi tiết sinh động (1đ) · Chính tả, trình bày mạch lạc (1đ).",
+      "prompt": "Phần B – Kiểm tra Viết:\nViết bài văn miêu tả một con vật mà em yêu thích (có thể là vật nuôi ở nhà hoặc con vật em đã quan sát ở vườn thú, nông trại, qua phim ảnh...).",
+      "explanation": "Rubric chấm Viết bài văn miêu tả con vật (10 điểm):\n• Mở bài: Giới thiệu con vật được tả (1,0 điểm).\n• Thân bài – nội dung (4,0 điểm): Tả bao quát hình dáng, kích thước, màu lông (1,0 điểm); tả chi tiết các bộ phận ngoại hình nổi bật (2,0 điểm); tả hoạt động, thói quen, tính nết gần gũi (1,0 điểm).\n• Cảm xúc / Kết bài: Nêu tình cảm yêu quý, lợi ích hoặc cách chăm sóc con vật (1,0 điểm).\n• Diễn đạt: Từ ngữ gợi tả, câu rõ ý, liên kết mạch lạc (2,0 điểm).\n• Sáng tạo: Biết sử dụng so sánh, nhân hoá phù hợp, sinh động (1,0 điểm).\n• Chính tả, trình bày: Chữ rõ, trình bày mạch lạc, đúng chính tả (1,0 điểm).",
       "essayGuideReference": {
-        "step1Analysis": "Chọn 1 trong 2 đề để viết bài văn đủ 3 phần (Mở bài, Thân bài, Kết bài).",
-        "step2Method": "• Dàn ý Đề 1: Giới thiệu buổi tổng vệ sinh lớp học (hoặc hoạt động tập thể) → Kể trình tự chuẩn bị dụng cụ, phân công, lau bàn, quét lớp, thu gom rác → Kết quả lớp sạch đẹp và niềm tự hào về tinh thần đoàn kết.\n• Dàn ý Đề 2: Giới thiệu cây xoài/cây cam/cây ổi trong vườn → Tả bao quát và từng bộ phận (thân, cành, lá, hoa, quả chín thơm) có hình ảnh nhân hoá → Kỉ niệm hái quả cùng gia đình và tình cảm với cây.",
-        "step3FinalAnswer": "Rubric chấm 10 điểm: Mở bài (1đ) · Thân bài nội dung (4đ: bối cảnh/bao quát 1đ, diễn biến/chi tiết tả 2đ, kết quả/đặc điểm nổi bật 1đ) · Cảm xúc/Kết bài (1đ) · Diễn đạt rõ ý, liên kết (2đ) · Sáng tạo, biết dùng nhân hoá/chi tiết sinh động (1đ) · Chính tả, trình bày mạch lạc (1đ)."
+        "step1Analysis": "Đề bài yêu cầu viết bài văn miêu tả một con vật mà em yêu thích. Cần trình bày đầy đủ 3 phần: Mở bài, Thân bài, Kết bài và chọn lọc chi tiết tiêu biểu.",
+        "step2Method": "• Mở bài: Giới thiệu con vật em yêu thích (chú mèo mướp, chú vịt con, chú voi, chú thỏ...) và ấn tượng đầu tiên.\n• Thân bài: (1) Tả bao quát hình dáng, màu sắc; (2) Tả các đặc điểm ngoại hình đặc trưng nhất (đôi mắt, bộ lông, đôi cánh/chân, tiếng kêu...); (3) Tả các hoạt động sinh động khi ăn, chơi, chạy nhảy hoặc bắt mồi, kết hợp hình ảnh so sánh, nhân hoá.\n• Kết bài: Nêu tình cảm yêu mến, ích lợi của con vật và mong muốn bảo vệ, chăm sóc.",
+        "step3FinalAnswer": "Rubric chấm Viết bài văn miêu tả con vật (10 điểm):\n• Mở bài: Giới thiệu con vật được tả (1,0 điểm).\n• Thân bài – nội dung (4,0 điểm): Tả bao quát hình dáng, kích thước, màu lông (1,0 điểm); tả chi tiết các bộ phận ngoại hình nổi bật (2,0 điểm); tả hoạt động, thói quen, tính nết gần gũi (1,0 điểm).\n• Cảm xúc / Kết bài: Nêu tình cảm yêu quý, lợi ích hoặc cách chăm sóc con vật (1,0 điểm).\n• Diễn đạt: Từ ngữ gợi tả, câu rõ ý, liên kết mạch lạc (2,0 điểm).\n• Sáng tạo: Biết sử dụng so sánh, nhân hoá phù hợp, sinh động (1,0 điểm).\n• Chính tả, trình bày: Chữ rõ, trình bày mạch lạc, đúng chính tả (1,0 điểm)."
       },
       "points": 20,
       "difficulty": "nang-cao"
@@ -6836,12 +6836,12 @@
       "topicId": "tv-cd-tap-lam-van",
       "lessonId": "tv-bai-kiem-tra-viet",
       "kind": "essay",
-      "prompt": "Phần B – Kiểm tra Viết (Chọn MỘT trong hai đề):\n• Đề 1: Viết bài văn thuật lại một hoạt động ở trường mà em đã tham gia và có ấn tượng sâu sắc. Chia sẻ suy nghĩ, cảm xúc của em về hoạt động đó.\n• Đề 2: Viết bài văn miêu tả một cây hoa mà em yêu thích.",
-      "explanation": "Rubric chấm 10 điểm: Mở bài (1đ) · Thân bài nội dung (4đ: bối cảnh/bao quát 1đ, diễn biến/chi tiết tả 2đ, kết quả/đặc điểm nổi bật 1đ) · Cảm xúc/Kết bài (1đ) · Diễn đạt rõ ý, liên kết (2đ) · Sáng tạo, biết dùng nhân hoá/chi tiết sinh động (1đ) · Chính tả, trình bày mạch lạc (1đ).",
+      "prompt": "Phần B – Kiểm tra Viết:\nViết bài văn miêu tả một con vật thân quen với cuộc sống hằng ngày mà em yêu thích (ví dụ: chú mèo, chú chó, chú chim, chú cá cảnh...).",
+      "explanation": "Rubric chấm Viết bài văn miêu tả con vật (10 điểm):\n• Mở bài: Giới thiệu con vật được tả (1,0 điểm).\n• Thân bài – nội dung (4,0 điểm): Tả bao quát hình dáng, kích thước, màu lông (1,0 điểm); tả chi tiết các bộ phận ngoại hình nổi bật (2,0 điểm); tả hoạt động, thói quen, tính nết gần gũi (1,0 điểm).\n• Cảm xúc / Kết bài: Nêu tình cảm yêu quý, lợi ích hoặc cách chăm sóc con vật (1,0 điểm).\n• Diễn đạt: Từ ngữ gợi tả, câu rõ ý, liên kết mạch lạc (2,0 điểm).\n• Sáng tạo: Biết sử dụng so sánh, nhân hoá phù hợp, sinh động (1,0 điểm).\n• Chính tả, trình bày: Chữ rõ, trình bày mạch lạc, đúng chính tả (1,0 điểm).",
       "essayGuideReference": {
-        "step1Analysis": "Chọn 1 trong 2 đề để viết bài văn đủ 3 phần (Mở bài, Thân bài, Kết bài).",
-        "step2Method": "• Dàn ý Đề 1: Giới thiệu ngày hội đọc sách ở trường (hoặc hoạt động ấn tượng) → Kể trình tự chuẩn bị sách, giới thiệu cuốn yêu thích, nghe bạn kể, trao đổi → Nêu niềm vui và mong muốn đọc thêm nhiều sách hay.\n• Dàn ý Đề 2: Giới thiệu khóm hoa hồng/hoa cúc/hoa mai → Tả thân, cành, lá, gai, nụ, màu sắc và hương hoa (có hình ảnh nhân hoá) → Cảnh chăm tưới, quan sát hoa nở và tình cảm yêu quý.",
-        "step3FinalAnswer": "Rubric chấm 10 điểm: Mở bài (1đ) · Thân bài nội dung (4đ: bối cảnh/bao quát 1đ, diễn biến/chi tiết tả 2đ, kết quả/đặc điểm nổi bật 1đ) · Cảm xúc/Kết bài (1đ) · Diễn đạt rõ ý, liên kết (2đ) · Sáng tạo, biết dùng nhân hoá/chi tiết sinh động (1đ) · Chính tả, trình bày mạch lạc (1đ)."
+        "step1Analysis": "Đề bài yêu cầu viết bài văn miêu tả một con vật thân quen mà em yêu thích, đảm bảo bố cục 3 phần và diễn đạt sinh động.",
+        "step2Method": "• Mở bài: Giới thiệu con vật thân quen mà em định tả (tên gọi, nơi ở, lí do em yêu thích).\n• Thân bài: (1) Tả hình dáng chung và màu sắc nổi bật; (2) Tả kĩ những đặc điểm đáng yêu ở ngoại hình; (3) Kể lại các hoạt động, thói quen thường ngày và kỉ niệm gắn bó giữa em với con vật (sử dụng từ ngữ gợi tả, so sánh hoặc nhân hoá).\n• Kết bài: Khẳng định tình cảm gắn bó và lời hứa chăm sóc, yêu thương con vật.",
+        "step3FinalAnswer": "Rubric chấm Viết bài văn miêu tả con vật (10 điểm):\n• Mở bài: Giới thiệu con vật được tả (1,0 điểm).\n• Thân bài – nội dung (4,0 điểm): Tả bao quát hình dáng, kích thước, màu lông (1,0 điểm); tả chi tiết các bộ phận ngoại hình nổi bật (2,0 điểm); tả hoạt động, thói quen, tính nết gần gũi (1,0 điểm).\n• Cảm xúc / Kết bài: Nêu tình cảm yêu quý, lợi ích hoặc cách chăm sóc con vật (1,0 điểm).\n• Diễn đạt: Từ ngữ gợi tả, câu rõ ý, liên kết mạch lạc (2,0 điểm).\n• Sáng tạo: Biết sử dụng so sánh, nhân hoá phù hợp, sinh động (1,0 điểm).\n• Chính tả, trình bày: Chữ rõ, trình bày mạch lạc, đúng chính tả (1,0 điểm)."
       },
       "points": 20,
       "difficulty": "nang-cao"
@@ -7104,7 +7104,12 @@
       "diagramCaption": "Sơ đồ gợi nhớ các hiện tượng chuyển thể của nước trong tự nhiên",
       "explanation": "a) Nóng chảy (0,5 điểm). b) Bay hơi (0,5 điểm). [Bài 2, tr. 9–12]",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "a) Nóng chảy (0,5 điểm). b) Bay hơi (0,5 điểm). [Bài 2, tr. 9–12]"
+      }
     },
     {
       "id": "kh-01-q7",
@@ -7116,7 +7121,12 @@
       "prompt": "Mẹ đặt một cốc nước ấm vào chậu nước lạnh. Sau một lúc, nước trong cốc nguội đi. Nhiệt đã truyền từ đâu đến đâu? Vì sao nước trong cốc nguội đi?",
       "explanation": "Nhiệt truyền từ nước ấm trong cốc (qua thành cốc) sang nước lạnh trong chậu (0,5 điểm). Nước trong cốc mất bớt nhiệt nên nhiệt độ giảm và nguội đi (0,5 điểm). [Bài 12, tr. 45–47]",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "Nhiệt truyền từ nước ấm trong cốc (qua thành cốc) sang nước lạnh trong chậu (0,5 điểm). Nước trong cốc mất bớt nhiệt nên nhiệt độ giảm và nguội đi (0,5 điểm). [Bài 12, tr. 45–47]"
+      }
     },
     {
       "id": "kh-01-q8",
@@ -7128,7 +7138,12 @@
       "prompt": "Sau buổi dọn sân trường, một bạn định đốt lá khô ngay cạnh lớp học. Em hãy nêu một tác hại của việc làm này đối với bầu không khí và đề xuất hai việc làm thay thế phù hợp.",
       "explanation": "• Tác hại: Khói, bụi do đốt lá làm ô nhiễm không khí, có thể ảnh hưởng hệ hô hấp (0,5 điểm). • Hai việc làm thay thế (0,25đ/việc): thu gom lá vào dụng cụ chứa rác hữu cơ; chuyển lá đến nơi xử lí hoặc ủ lá làm phân hữu cơ theo hướng dẫn của người lớn. [Bài 5, tr. 23–24]",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Tác hại: Khói, bụi do đốt lá làm ô nhiễm không khí, có thể ảnh hưởng hệ hô hấp (0,5 điểm).\n• Hai việc làm thay thế (0,25đ/việc): thu gom lá vào dụng cụ chứa rác hữu cơ; chuyển lá đến nơi xử lí hoặc ủ lá làm phân hữu cơ theo hướng dẫn của người lớn. [Bài 5, tr. 23–24]"
+      }
     },
     {
       "id": "kh-01-q9",
@@ -7142,7 +7157,12 @@
       "diagramCaption": "So sánh vật dẫn nhiệt tốt (kim loại) và vật dẫn nhiệt kém (gỗ, nhựa)",
       "explanation": "Chọn muôi gỗ (0,5 điểm). Gỗ dẫn nhiệt kém hơn kim loại nên nhiệt truyền đến tay chậm hơn, giúp tay ít bị nóng hơn (0,5 điểm). Cần có người lớn hướng dẫn khi dùng đồ nóng. [Bài 13, tr. 48–50]",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "Chọn muôi gỗ (0,5 điểm). Gỗ dẫn nhiệt kém hơn kim loại nên nhiệt truyền đến tay chậm hơn, giúp tay ít bị nóng hơn (0,5 điểm). Cần có người lớn hướng dẫn khi dùng đồ nóng. [Bài 13, tr. 48–50]"
+      }
     },
     {
       "id": "kh-02-q1",
@@ -7346,7 +7366,12 @@
       ],
       "explanation": "a) Đông đặc (0,5 điểm). b) Ngưng tụ (0,5 điểm). [Bài 2, tr. 9–12]",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "a) Đông đặc (0,5 điểm). b) Ngưng tụ (0,5 điểm). [Bài 2, tr. 9–12]"
+      }
     },
     {
       "id": "kh-02-q7",
@@ -7358,7 +7383,12 @@
       "prompt": "Nam đặt một chai nước mát vào chậu nước ấm. Sau một lúc, nước trong chai ấm lên. Nhiệt đã truyền từ đâu đến đâu? Vì sao nước trong chai ấm lên?",
       "explanation": "Nhiệt truyền từ nước ấm trong chậu (qua thành chai) sang nước mát trong chai (0,5 điểm). Nước trong chai nhận thêm nhiệt nên nhiệt độ tăng và ấm lên (0,5 điểm). [Bài 12, tr. 45–47]",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "Nhiệt truyền từ nước ấm trong chậu (qua thành chai) sang nước mát trong chai (0,5 điểm). Nước trong chai nhận thêm nhiệt nên nhiệt độ tăng và ấm lên (0,5 điểm). [Bài 12, tr. 45–47]"
+      }
     },
     {
       "id": "kh-02-q8",
@@ -7370,7 +7400,12 @@
       "prompt": "Trên đường đến trường, An thấy một người định đốt túi ni-lông và rác ở lề đường. Em hãy nêu một tác hại của việc làm này đối với bầu không khí và đề xuất hai việc làm thay thế phù hợp.",
       "explanation": "• Tác hại: Khói, khí độc hoặc bụi do đốt rác làm ô nhiễm không khí (0,5 điểm). • Hai việc thay thế (0,25đ/việc): phân loại túi ni-lông, rác thải; bỏ vào thùng đúng loại hoặc chuyển đến điểm thu gom theo quy định. [Bài 5, tr. 23–24]",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Tác hại: Khói, khí độc hoặc bụi do đốt rác làm ô nhiễm không khí (0,5 điểm).\n• Hai việc thay thế (0,25đ/việc): phân loại túi ni-lông, rác thải; bỏ vào thùng đúng loại hoặc chuyển đến điểm thu gom theo quy định. [Bài 5, tr. 23–24]"
+      }
     },
     {
       "id": "kh-02-q9",
@@ -7384,7 +7419,12 @@
       "diagramCaption": "Minh họa khả năng cách nhiệt của tay cầm nhựa so với kim loại",
       "explanation": "Chọn tay cầm bằng nhựa chịu nhiệt (0,5 điểm). Nhựa dẫn nhiệt kém hơn kim loại nên nhiệt truyền tới tay chậm hơn, giúp tay ít bị nóng hơn (0,5 điểm). [Bài 13, tr. 48–50]",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "Chọn tay cầm bằng nhựa chịu nhiệt (0,5 điểm). Nhựa dẫn nhiệt kém hơn kim loại nên nhiệt truyền tới tay chậm hơn, giúp tay ít bị nóng hơn (0,5 điểm). [Bài 13, tr. 48–50]"
+      }
     },
     {
       "id": "kh-03-q1",
@@ -7588,7 +7628,12 @@
       ],
       "explanation": "a) Ngưng tụ (0,5 điểm). b) Nóng chảy (0,5 điểm). [Bài 2, tr. 9–12]",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "a) Ngưng tụ (0,5 điểm). b) Nóng chảy (0,5 điểm). [Bài 2, tr. 9–12]"
+      }
     },
     {
       "id": "kh-03-q7",
@@ -7600,7 +7645,12 @@
       "prompt": "Hà đặt một hộp sữa kín đang mát vào chậu nước ấm. Sau một lúc, sữa ấm lên. Nhiệt đã truyền từ đâu đến đâu? Vì sao sữa ấm lên?",
       "explanation": "Nhiệt truyền từ nước ấm trong chậu (qua vỏ hộp) sang sữa mát (0,5 điểm). Sữa nhận thêm nhiệt nên nhiệt độ tăng và ấm lên (0,5 điểm). [Bài 12, tr. 45–47]",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "Nhiệt truyền từ nước ấm trong chậu (qua vỏ hộp) sang sữa mát (0,5 điểm). Sữa nhận thêm nhiệt nên nhiệt độ tăng và ấm lên (0,5 điểm). [Bài 12, tr. 45–47]"
+      }
     },
     {
       "id": "kh-03-q8",
@@ -7612,7 +7662,12 @@
       "prompt": "Một nhóm phụ huynh thường để xe máy nổ máy trong lúc chờ đón con ở cổng trường. Em hãy nêu một tác hại đối với bầu không khí và đề xuất hai việc làm phù hợp để giảm ô nhiễm tại cổng trường.",
       "explanation": "• Tác hại: Khí thải, khói từ xe làm ô nhiễm không khí (0,5 điểm). • Hai việc làm phù hợp (0,25đ/việc): nhắc người lớn tắt máy khi dừng chờ an toàn; vận động đi bộ, đi xe đạp hoặc sử dụng phương tiện ít gây ô nhiễm khi phù hợp. [Bài 5, tr. 23–24]",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Tác hại: Khí thải, khói từ xe làm ô nhiễm không khí (0,5 điểm).\n• Hai việc làm phù hợp (0,25đ/việc): nhắc người lớn tắt máy khi dừng chờ an toàn; vận động đi bộ, đi xe đạp hoặc sử dụng phương tiện ít gây ô nhiễm khi phù hợp. [Bài 5, tr. 23–24]"
+      }
     },
     {
       "id": "kh-03-q9",
@@ -7624,7 +7679,12 @@
       "prompt": "Để giữ một hộp cơm ấm trong lúc mang đi, Hoa có hai vật liệu: một lớp vải dày hoặc một tấm nhôm mỏng. Nếu chỉ được chọn một vật liệu để bọc quanh hộp, em chọn vật liệu nào? Giải thích.",
       "explanation": "Chọn lớp vải dày (0,5 điểm). Vải dẫn nhiệt kém hơn nhôm nên hạn chế nhiệt từ hộp cơm truyền ra môi trường, giúp cơm lâu nguội (0,5 điểm). [Bài 13, tr. 48–50]",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "Chọn lớp vải dày (0,5 điểm). Vải dẫn nhiệt kém hơn nhôm nên hạn chế nhiệt từ hộp cơm truyền ra môi trường, giúp cơm lâu nguội (0,5 điểm). [Bài 13, tr. 48–50]"
+      }
     },
     {
       "id": "kh-04-q1",
@@ -7832,7 +7892,12 @@
       "diagramCaption": "Vòng tuần hoàn của nước trong tự nhiên",
       "explanation": "a) Bay hơi: nước lỏng chuyển thành hơi nước (0,5 điểm). b) Ngưng tụ: hơi nước chuyển thành những giọt nước nhỏ li ti tạo thành mây (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "a) Bay hơi: nước lỏng chuyển thành hơi nước (0,5 điểm). b) Ngưng tụ: hơi nước chuyển thành những giọt nước nhỏ li ti tạo thành mây (0,5 điểm)."
+      }
     },
     {
       "id": "kh-04-q7",
@@ -7846,7 +7911,12 @@
       "diagramCaption": "Minh họa ánh sáng truyền theo đường thẳng",
       "explanation": "• Đặt ba tấm bìa sao cho ba lỗ thẳng hàng với đèn pin, bật đèn để ánh sáng đi qua cả ba lỗ (0,5 điểm). • Dịch một tấm bìa để lỗ lệch khỏi đường thẳng, quan sát thấy ánh sáng không còn đi qua cả ba lỗ — chứng tỏ ánh sáng truyền thẳng (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Đặt ba tấm bìa sao cho ba lỗ thẳng hàng với đèn pin, bật đèn để ánh sáng đi qua cả ba lỗ (0,5 điểm).\n• Dịch một tấm bìa để lỗ lệch khỏi đường thẳng, quan sát thấy ánh sáng không còn đi qua cả ba lỗ — chứng tỏ ánh sáng truyền thẳng (0,5 điểm)."
+      }
     },
     {
       "id": "kh-04-q8",
@@ -7858,7 +7928,12 @@
       "prompt": "Sau khi trời mưa, nước đọng ở một góc sân. Có rãnh thoát nước ở vị trí thấp hơn góc sân. Em đề xuất cách làm để nước chảy vào rãnh và giải thích dựa vào tính chất của nước.",
       "explanation": "• Cách làm phù hợp: khơi thông hoặc tạo đường dẫn liên tục, dốc từ vũng nước về rãnh thấp hơn (0,5 điểm). • Giải thích: dựa vào tính chất nước chảy từ cao xuống thấp (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Cách làm phù hợp: khơi thông hoặc tạo đường dẫn liên tục, dốc từ vũng nước về rãnh thấp hơn (0,5 điểm).\n• Giải thích: dựa vào tính chất nước chảy từ cao xuống thấp (0,5 điểm)."
+      }
     },
     {
       "id": "kh-04-q9",
@@ -7872,7 +7947,12 @@
       "diagramCaption": "Thí nghiệm nguồn sáng, vật cản sáng và bóng trên màn",
       "explanation": "• Đưa đèn pin lại gần con rối theo hướng chiếu ban đầu, không thay đổi vị trí con rối và màn (0,5 điểm). • Giải thích: khi nguồn sáng gần vật cản sáng hơn, vùng bị chắn sáng rộng hơn nên bóng của vật trên màn lớn hơn (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Đưa đèn pin lại gần con rối theo hướng chiếu ban đầu, không thay đổi vị trí con rối và màn (0,5 điểm).\n• Giải thích: khi nguồn sáng gần vật cản sáng hơn, vùng bị chắn sáng rộng hơn nên bóng của vật trên màn lớn hơn (0,5 điểm)."
+      }
     },
     {
       "id": "kh-05-q1",
@@ -8050,7 +8130,12 @@
       "prompt": "Kể tên hai thành phần khí chính còn lại của không khí ngoài khí ni-tơ.",
       "explanation": "• Khí ô-xi (oxygen) (0,5 điểm). • Khí các-bô-níc (carbon dioxide) (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Khí ô-xi (oxygen) (0,5 điểm).\n• Khí các-bô-níc (carbon dioxide) (0,5 điểm)."
+      }
     },
     {
       "id": "kh-05-q7",
@@ -8062,7 +8147,12 @@
       "prompt": "Em hãy nêu cách làm phát ra âm thanh của đàn ghi-ta và trống. Hai nhạc cụ này giống nhau ở điểm nào khi phát ra âm thanh?",
       "explanation": "• Cách làm phát ra âm thanh: gảy dây đàn ghi-ta (0,25 điểm) và gõ vào mặt trống (0,25 điểm). • Điểm giống nhau: cả hai nhạc cụ đều có bộ phận rung động khi phát ra âm thanh (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Cách làm phát ra âm thanh: gảy dây đàn ghi-ta (0,25 điểm) và gõ vào mặt trống (0,25 điểm).\n• Điểm giống nhau: cả hai nhạc cụ đều có bộ phận rung động khi phát ra âm thanh (0,5 điểm)."
+      }
     },
     {
       "id": "kh-05-q8",
@@ -8074,7 +8164,12 @@
       "prompt": "Bản tin dự báo bão mạnh sắp đến địa phương. Em thấy em nhỏ muốn ra sân chơi dưới các cây lớn. Em sẽ khuyên em nhỏ làm gì? Nêu thêm một việc gia đình có thể làm để phòng tránh bão an toàn.",
       "explanation": "• Khuyên em nhỏ không ra sân chơi dưới cây lớn (tránh cành gãy, cây đổ), vào nơi trú ẩn an toàn trong nhà (0,5 điểm). • Một việc gia đình nên làm: theo dõi bản tin dự báo bão, người lớn gia cố cửa nhà trước bão, chuẩn bị nước sạch, đèn pin, lương thực cần thiết hoặc tuân thủ hướng dẫn sơ tán (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Khuyên em nhỏ không ra sân chơi dưới cây lớn (tránh cành gãy, cây đổ), vào nơi trú ẩn an toàn trong nhà (0,5 điểm).\n• Một việc gia đình nên làm: theo dõi bản tin dự báo bão, người lớn gia cố cửa nhà trước bão, chuẩn bị nước sạch, đèn pin, lương thực cần thiết hoặc tuân thủ hướng dẫn sơ tán (0,5 điểm)."
+      }
     },
     {
       "id": "kh-05-q9",
@@ -8086,7 +8181,12 @@
       "prompt": "Trong thư viện, một nhóm bạn mở loa nghe nhạc to khi nhiều người đang đọc sách. Em sẽ nói gì với các bạn và đề xuất một cách nghe nhạc mà không làm ảnh hưởng người khác?",
       "explanation": "• Lời nhắc lịch sự: đề nghị các bạn giữ yên lặng để không làm ảnh hưởng đến mọi người đang đọc sách (0,5 điểm). • Cách nghe nhạc phù hợp: tắt loa ngoài và dùng tai nghe với âm lượng vừa phải nếu được phép, hoặc chuyển tới khu vực được phép nghe nhạc (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Lời nhắc lịch sự: đề nghị các bạn giữ yên lặng để không làm ảnh hưởng đến mọi người đang đọc sách (0,5 điểm).\n• Cách nghe nhạc phù hợp: tắt loa ngoài và dùng tai nghe với âm lượng vừa phải nếu được phép, hoặc chuyển tới khu vực được phép nghe nhạc (0,5 điểm)."
+      }
     },
     {
       "id": "kh-06-q1",
@@ -8293,7 +8393,12 @@
       ],
       "explanation": "a) Nước ở thể rắn (0,5 điểm). b) Nước ở thể khí / hơi nước (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "a) Nước ở thể rắn (0,5 điểm). b) Nước ở thể khí / hơi nước (0,5 điểm)."
+      }
     },
     {
       "id": "kh-06-q7",
@@ -8305,7 +8410,12 @@
       "prompt": "Có một cốc nước ấm, một thìa kim loại và một thìa nhựa có kích thước gần giống nhau. Em hãy đề xuất cách làm thí nghiệm để so sánh khả năng dẫn nhiệt của hai thìa.",
       "explanation": "• Đặt đồng thời hai thìa vào cùng cốc nước ấm (không dùng nước quá nóng), phần ngập tương đương nhau (0,5 điểm). • Sau cùng một khoảng thời gian, sờ so sánh độ ấm ở phần cán thìa phía ngoài nước để nhận biết thìa kim loại nóng nhanh hơn nên dẫn nhiệt tốt hơn thìa nhựa (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Đặt đồng thời hai thìa vào cùng cốc nước ấm (không dùng nước quá nóng), phần ngập tương đương nhau (0,5 điểm).\n• Sau cùng một khoảng thời gian, sờ so sánh độ ấm ở phần cán thìa phía ngoài nước để nhận biết thìa kim loại nóng nhanh hơn nên dẫn nhiệt tốt hơn thìa nhựa (0,5 điểm)."
+      }
     },
     {
       "id": "kh-06-q8",
@@ -8317,7 +8427,12 @@
       "prompt": "Trong giờ ra chơi, em thấy vòi nước vẫn chảy dù không có ai sử dụng. Một bạn cho rằng cứ để nước chảy vì trường có nhiều nước. Em sẽ làm gì và nói gì để bạn cùng tiết kiệm nước?",
       "explanation": "• Hành động phù hợp: khóa chặt vòi nước lại ngay hoặc báo thầy cô/bảo vệ nếu vòi hỏng không khóa được (0,5 điểm). • Lời vận động: giải thích cần tiết kiệm nước sạch để tránh lãng phí, bảo vệ tài nguyên nước và để mọi người đều có nước sử dụng (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Hành động phù hợp: khóa chặt vòi nước lại ngay hoặc báo thầy cô/bảo vệ nếu vòi hỏng không khóa được (0,5 điểm).\n• Lời vận động: giải thích cần tiết kiệm nước sạch để tránh lãng phí, bảo vệ tài nguyên nước và để mọi người đều có nước sử dụng (0,5 điểm)."
+      }
     },
     {
       "id": "kh-06-q9",
@@ -8329,7 +8444,12 @@
       "prompt": "Khi trời lạnh, Bình mặc áo len dày để giữ ấm. Bạn thắc mắc vì sao chiếc áo không tự sinh nhiệt mà vẫn giúp cơ thể ấm hơn. Em hãy giải thích dựa vào tính dẫn nhiệt của vật.",
       "explanation": "• Len (và không khí giữ trong lớp áo len) là vật dẫn nhiệt kém (0,5 điểm). • Nhờ dẫn nhiệt kém, áo len hạn chế nhiệt từ cơ thể truyền ra môi trường lạnh bên ngoài, giúp giữ ấm cho cơ thể (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Len (và không khí giữ trong lớp áo len) là vật dẫn nhiệt kém (0,5 điểm).\n• Nhờ dẫn nhiệt kém, áo len hạn chế nhiệt từ cơ thể truyền ra môi trường lạnh bên ngoài, giúp giữ ấm cho cơ thể (0,5 điểm)."
+      }
     },
     {
       "id": "kh-07-q1",
@@ -8535,7 +8655,12 @@
       ],
       "explanation": "• a) Ngưng tụ (0,5 điểm). • b) Đông đặc (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• a) Ngưng tụ (0,5 điểm).\n• b) Đông đặc (0,5 điểm)."
+      }
     },
     {
       "id": "kh-07-q7",
@@ -8549,7 +8674,12 @@
       "diagramCaption": "Thí nghiệm kiểm tra vật cho ánh sáng truyền qua và vật cản ánh sáng",
       "explanation": "• Đặt lần lượt tấm kính trong và tấm bìa cứng vào giữa đèn pin đang sáng và màn trắng, giữ nguyên vị trí đèn và màn (0,5 điểm). • Quan sát màn trắng: ánh sáng truyền qua tấm kính làm màn sáng; tấm bìa cứng cản ánh sáng, tạo vùng bóng tối trên màn (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Đặt lần lượt tấm kính trong và tấm bìa cứng vào giữa đèn pin đang sáng và màn trắng, giữ nguyên vị trí đèn và màn (0,5 điểm).\n• Quan sát màn trắng: ánh sáng truyền qua tấm kính làm màn sáng; tấm bìa cứng cản ánh sáng, tạo vùng bóng tối trên màn (0,5 điểm)."
+      }
     },
     {
       "id": "kh-07-q8",
@@ -8561,7 +8691,12 @@
       "prompt": "Trong một thí nghiệm do cô giáo thực hiện, hai ngọn nến giống nhau đang cháy được úp bằng hai lọ thuỷ tinh kín có kích thước khác nhau. Ngọn nến dưới lọ nhỏ tắt trước. Vì sao? Qua đó, em hãy cho biết vai trò của không khí đối với sự cháy.",
       "explanation": "• Lọ nhỏ chứa ít không khí (ít khí ô-xi) hơn nên lượng ô-xi cần cho sự cháy giảm đến mức không duy trì được ngọn lửa sớm hơn (0,5 điểm). • Vai trò: Không khí, cụ thể là khí ô-xi trong không khí, cần để duy trì sự cháy (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Lọ nhỏ chứa ít không khí (ít khí ô-xi) hơn nên lượng ô-xi cần cho sự cháy giảm đến mức không duy trì được ngọn lửa sớm hơn (0,5 điểm).\n• Vai trò: Không khí, cụ thể là khí ô-xi trong không khí, cần để duy trì sự cháy (0,5 điểm)."
+      }
     },
     {
       "id": "kh-07-q9",
@@ -8573,7 +8708,12 @@
       "prompt": "Tối đến, em thấy bạn đọc truyện trong phòng chỉ có ánh sáng rất yếu và cúi sát mặt vào sách. Em hãy khuyên bạn thay đổi hai việc làm để bảo vệ mắt.",
       "explanation": "• Bật đèn hoặc chuyển đến nơi có ánh sáng phù hợp, không quá yếu hay quá mạnh (0,5 điểm). • Ngồi ngay ngắn, giữ khoảng cách từ mắt đến sách khoảng $25\\text{–}30\\text{ cm}$ (hoặc khoảng cách đọc phù hợp) (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Bật đèn hoặc chuyển đến nơi có ánh sáng phù hợp, không quá yếu hay quá mạnh (0,5 điểm).\n• Ngồi ngay ngắn, giữ khoảng cách từ mắt đến sách khoảng $25\\text{–}30\\text{ cm}$ (hoặc khoảng cách đọc phù hợp) (0,5 điểm)."
+      }
     },
     {
       "id": "kh-08-q1",
@@ -8751,7 +8891,12 @@
       "prompt": "Nêu hai tính chất của không khí liên quan đến hình dạng và khả năng bị nén khi chứa trong một vật.",
       "explanation": "• Không khí không có hình dạng nhất định, có hình dạng của vật chứa nó (0,5 điểm). • Không khí có thể bị nén lại (và dãn ra) (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Không khí không có hình dạng nhất định, có hình dạng của vật chứa nó (0,5 điểm).\n• Không khí có thể bị nén lại (và dãn ra) (0,5 điểm)."
+      }
     },
     {
       "id": "kh-08-q7",
@@ -8763,7 +8908,12 @@
       "prompt": "Trong giờ học, cô giáo dùng lời nói để giảng bài và dùng tiếng chuông báo hết giờ. Hãy giải thích ích lợi của âm thanh trong từng trường hợp.",
       "explanation": "• Lời nói giúp truyền đạt kiến thức, giao tiếp để học sinh nghe và hiểu bài (0,5 điểm). • Tiếng chuông báo hiệu thời điểm hết giờ để mọi người biết và thực hiện hoạt động phù hợp (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Lời nói giúp truyền đạt kiến thức, giao tiếp để học sinh nghe và hiểu bài (0,5 điểm).\n• Tiếng chuông báo hiệu thời điểm hết giờ để mọi người biết và thực hiện hoạt động phù hợp (0,5 điểm)."
+      }
     },
     {
       "id": "kh-08-q8",
@@ -8775,7 +8925,12 @@
       "prompt": "Em có hai cốc nước như nhau, một ít đường và một ít cát sạch. Hãy đề xuất một thí nghiệm đơn giản để kiểm tra xem nước có hoà tan được đường và cát hay không.",
       "explanation": "• Cho một lượng nhỏ đường vào cốc thứ nhất, một lượng cát vào cốc thứ hai; khuấy đều cả hai cốc trong điều kiện giống nhau (0,5 điểm). • Quan sát kết quả: đường tan hết trong nước; các hạt cát không tan, vẫn còn nhìn thấy hoặc lắng xuống đáy cốc (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Cho một lượng nhỏ đường vào cốc thứ nhất, một lượng cát vào cốc thứ hai; khuấy đều cả hai cốc trong điều kiện giống nhau (0,5 điểm).\n• Quan sát kết quả: đường tan hết trong nước; các hạt cát không tan, vẫn còn nhìn thấy hoặc lắng xuống đáy cốc (0,5 điểm)."
+      }
     },
     {
       "id": "kh-08-q9",
@@ -8787,7 +8942,12 @@
       "prompt": "Gia đình muốn thay cửa sổ của phòng học để ban ngày có ánh sáng tự nhiên chiếu vào. Có hai loại vật liệu là kính trong và tấm gỗ kín. Em chọn vật liệu nào cho phần cửa lấy sáng? Vì sao?",
       "explanation": "• Chọn kính trong (0,5 điểm). • Giải thích: kính trong cho ánh sáng truyền qua, giúp ánh sáng tự nhiên chiếu vào phòng học; còn tấm gỗ kín cản ánh sáng (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Chọn kính trong (0,5 điểm).\n• Giải thích: kính trong cho ánh sáng truyền qua, giúp ánh sáng tự nhiên chiếu vào phòng học; còn tấm gỗ kín cản ánh sáng (0,5 điểm)."
+      }
     },
     {
       "id": "kh-09-q1",
@@ -8996,7 +9156,12 @@
       ],
       "explanation": "• a) Thể rắn (0,5 điểm). • b) Thể khí (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• a) Thể rắn (0,5 điểm).\n• b) Thể khí (0,5 điểm)."
+      }
     },
     {
       "id": "kh-09-q7",
@@ -9008,7 +9173,12 @@
       "prompt": "Một chai nước ở nhiệt độ phòng được đặt trong chậu có nước đá. Sau một lúc, chai nước lạnh đi. Nhiệt truyền từ đâu đến đâu? Vì sao nước trong chai lạnh đi?",
       "explanation": "• Nhiệt truyền từ nước trong chai (ấm hơn) qua thành chai sang nước đá/nước lạnh trong chậu (0,5 điểm). • Nước trong chai mất bớt nhiệt nên nhiệt độ giảm, trở nên lạnh hơn (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Nhiệt truyền từ nước trong chai (ấm hơn) qua thành chai sang nước đá/nước lạnh trong chậu (0,5 điểm).\n• Nước trong chai mất bớt nhiệt nên nhiệt độ giảm, trở nên lạnh hơn (0,5 điểm)."
+      }
     },
     {
       "id": "kh-09-q8",
@@ -9020,7 +9190,12 @@
       "prompt": "Sau buổi dã ngoại cạnh hồ, một bạn định ném vỏ hộp sữa và túi ni-lông xuống hồ. Em sẽ làm gì với số rác đó và nói gì để bạn cùng bảo vệ nguồn nước?",
       "explanation": "• Ngăn việc vứt rác xuống hồ; thu gom vỏ hộp sữa và túi ni-lông bỏ vào thùng rác đúng nơi quy định (0,5 điểm). • Giải thích với bạn rằng xả rác làm ô nhiễm nguồn nước, ảnh hưởng đến sinh vật dưới nước và sức khỏe con người; rủ bạn cùng bảo vệ nguồn nước sạch (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Ngăn việc vứt rác xuống hồ; thu gom vỏ hộp sữa và túi ni-lông bỏ vào thùng rác đúng nơi quy định (0,5 điểm).\n• Giải thích với bạn rằng xả rác làm ô nhiễm nguồn nước, ảnh hưởng đến sinh vật dưới nước và sức khỏe con người; rủ bạn cùng bảo vệ nguồn nước sạch (0,5 điểm)."
+      }
     },
     {
       "id": "kh-09-q9",
@@ -9034,7 +9209,12 @@
       "diagramCaption": "Ứng dụng tính dẫn nhiệt kém của gỗ để cách nhiệt",
       "explanation": "• Chọn tấm gỗ dày (0,5 điểm). • Giải thích: gỗ dẫn nhiệt kém hơn kim loại nên làm nhiệt từ nồi truyền xuống mặt bàn chậm hơn, bảo vệ mặt bàn tốt hơn (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Chọn tấm gỗ dày (0,5 điểm).\n• Giải thích: gỗ dẫn nhiệt kém hơn kim loại nên làm nhiệt từ nồi truyền xuống mặt bàn chậm hơn, bảo vệ mặt bàn tốt hơn (0,5 điểm)."
+      }
     },
     {
       "id": "kh-10-q1",
@@ -9214,7 +9394,12 @@
       "prompt": "Nêu hai tính chất của nước tinh khiết về mùi và vị.",
       "explanation": "• Nước tinh khiết không mùi (0,5 điểm). • Nước tinh khiết không vị (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Nước tinh khiết không mùi (0,5 điểm).\n• Nước tinh khiết không vị (0,5 điểm)."
+      }
     },
     {
       "id": "kh-10-q7",
@@ -9226,7 +9411,12 @@
       "prompt": "Nhà Nam ở gần nơi sửa chữa đường, tiếng máy hoạt động rất to kéo dài. Nêu một tác hại của tiếng ồn đối với người trong nhà và một biện pháp giảm tiếng ồn truyền vào nhà.",
       "explanation": "• Một tác hại hợp lí: gây khó ngủ, đau đầu, khó tập trung học tập hoặc ảnh hưởng đến thính giác (0,5 điểm). • Một biện pháp giảm tiếng ồn: đóng kín cửa phía công trường, dùng cửa kính/vật liệu cách âm, treo rèm dày hoặc chuyển sang phòng yên tĩnh hơn (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Một tác hại hợp lí: gây khó ngủ, đau đầu, khó tập trung học tập hoặc ảnh hưởng đến thính giác (0,5 điểm).\n• Một biện pháp giảm tiếng ồn: đóng kín cửa phía công trường, dùng cửa kính/vật liệu cách âm, treo rèm dày hoặc chuyển sang phòng yên tĩnh hơn (0,5 điểm)."
+      }
     },
     {
       "id": "kh-10-q8",
@@ -9238,7 +9428,12 @@
       "prompt": "Khu phố có nhiều bụi và khói xe. Một số người muốn chặt bỏ hàng cây xanh ven đường. Em sẽ khuyên mọi người làm gì với hàng cây và giải thích vì sao việc đó giúp bảo vệ bầu không khí?",
       "explanation": "• Khuyên mọi người giữ gìn, chăm sóc hoặc trồng thêm cây xanh phù hợp, không tự ý chặt bỏ hàng cây (0,5 điểm). • Giải thích: cây xanh góp phần cản bụi, làm không khí trong lành hơn (hấp thụ khí các-bô-níc và thải khí ô-xi khi quang hợp) (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Khuyên mọi người giữ gìn, chăm sóc hoặc trồng thêm cây xanh phù hợp, không tự ý chặt bỏ hàng cây (0,5 điểm).\n• Giải thích: cây xanh góp phần cản bụi, làm không khí trong lành hơn (hấp thụ khí các-bô-níc và thải khí ô-xi khi quang hợp) (0,5 điểm)."
+      }
     },
     {
       "id": "kh-10-q9",
@@ -9252,7 +9447,12 @@
       "diagramCaption": "Thay đổi kích thước bóng bằng cách dịch chuyển vật cản sáng",
       "explanation": "• Di chuyển con rối ra xa đèn pin, tiến về phía màn trắng (0,5 điểm). • Giải thích: khi con rối ở gần màn trắng hơn (xa nguồn sáng hơn), vùng ánh sáng bị con rối cản trên màn nhỏ hơn nên bóng trên màn nhỏ đi (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng 1 điểm theo ma trận Khoa học 4).",
+        "step2Method": "Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.",
+        "step3FinalAnswer": "• Di chuyển con rối ra xa đèn pin, tiến về phía màn trắng (0,5 điểm).\n• Giải thích: khi con rối ở gần màn trắng hơn (xa nguồn sáng hơn), vùng ánh sáng bị con rối cản trên màn nhỏ hơn nên bóng trên màn nhỏ đi (0,5 điểm)."
+      }
     },
     {
       "id": "lsdl-d01-q1",
@@ -11785,7 +11985,12 @@
       "prompt": "Kể tên hai công việc chủ yếu khi chăm sóc hoa, cây cảnh trong chậu.",
       "explanation": "• Tưới nước cho cây (0,5 điểm). • Bón phân phù hợp cho cây (0,5 điểm). (Chấp nhận các công việc đúng khác như làm cỏ, cắt tỉa lá khô, bắt sâu bệnh.)",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Tưới nước cho cây (0,5 điểm).\n• Bón phân phù hợp cho cây (0,5 điểm). (Chấp nhận các công việc đúng khác như làm cỏ, cắt tỉa lá khô, bắt sâu bệnh.)"
+      }
     },
     {
       "id": "cn-01-q7",
@@ -11797,7 +12002,12 @@
       "prompt": "Em hãy trình bày hai đặc điểm của chậu nhựa và hai đặc điểm của chậu đất nung.",
       "explanation": "• Chậu nhựa: thường nhẹ (0,5 điểm); khó vỡ hơn chậu đất nung (0,5 điểm). • Chậu đất nung: thường nặng hơn chậu nhựa cùng cỡ (0,5 điểm); dễ vỡ khi va đập mạnh (0,5 điểm).",
       "points": 20,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 2 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Chậu nhựa: thường nhẹ (0,5 điểm); khó vỡ hơn chậu đất nung (0,5 điểm).\n• Chậu đất nung: thường nặng hơn chậu nhựa cùng cỡ (0,5 điểm); dễ vỡ khi va đập mạnh (0,5 điểm)."
+      }
     },
     {
       "id": "cn-01-q8",
@@ -11809,7 +12019,12 @@
       "prompt": "Lớp em muốn làm một góc chụp ảnh ngày hội ở hành lang có ánh sáng. Em hãy đề xuất cách sử dụng hoa hoặc cây cảnh để góc này đẹp mà không cản trở lối đi.",
       "explanation": "• Chọn các chậu hoa có màu sắc đẹp hoặc cây cảnh phù hợp ánh sáng (0,5 điểm). • Xếp gọn sát tường hoặc ở góc được phép, chừa lối đi an toàn (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Chọn các chậu hoa có màu sắc đẹp hoặc cây cảnh phù hợp ánh sáng (0,5 điểm).\n• Xếp gọn sát tường hoặc ở góc được phép, chừa lối đi an toàn (0,5 điểm)."
+      }
     },
     {
       "id": "cn-01-q9",
@@ -11821,7 +12036,12 @@
       "prompt": "Sau một trận mưa, nước đọng đầy trong đĩa lót dưới chậu hoa. Em sẽ xử lí thế nào để hạn chế cây bị úng?",
       "explanation": "• Đổ hết nước đọng ở đĩa lót (0,5 điểm). • Kiểm tra lỗ thoát nước, bảo đảm nước trong chậu thoát được hoặc tạm ngừng tưới khi giá thể còn quá ướt (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Đổ hết nước đọng ở đĩa lót (0,5 điểm).\n• Kiểm tra lỗ thoát nước, bảo đảm nước trong chậu thoát được hoặc tạm ngừng tưới khi giá thể còn quá ướt (0,5 điểm)."
+      }
     },
     {
       "id": "cn-02-q1",
@@ -11990,7 +12210,12 @@
       "prompt": "Nêu tên hai loại giá thể có thể dùng để trồng hoa, cây cảnh trong chậu.",
       "explanation": "• Đất trồng phù hợp (0,5 điểm). • Trấu hun (hoặc xơ dừa đã xử lí, mùn hữu cơ, vỏ thông đã xử lí...) (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Đất trồng phù hợp (0,5 điểm).\n• Trấu hun (hoặc xơ dừa đã xử lí, mùn hữu cơ, vỏ thông đã xử lí...) (0,5 điểm)."
+      }
     },
     {
       "id": "cn-02-q7",
@@ -12002,7 +12227,12 @@
       "prompt": "Nêu bốn lợi ích hoặc cách sử dụng hữu ích khác nhau của hoa và cây cảnh trong đời sống.",
       "explanation": "• Trang trí nhà ở, trường học (0,5 điểm). • Tạo cảm giác thư giãn, gần gũi thiên nhiên (0,5 điểm). • Dùng hoa làm quà tặng, bày tỏ tình cảm (0,5 điểm). • Góp phần tạo không gian xanh, làm sạch không khí (0,5 điểm).",
       "points": 20,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 2 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Trang trí nhà ở, trường học (0,5 điểm).\n• Tạo cảm giác thư giãn, gần gũi thiên nhiên (0,5 điểm).\n• Dùng hoa làm quà tặng, bày tỏ tình cảm (0,5 điểm).\n• Góp phần tạo không gian xanh, làm sạch không khí (0,5 điểm)."
+      }
     },
     {
       "id": "cn-02-q8",
@@ -12014,7 +12244,12 @@
       "prompt": "Em vừa gieo hạt vào chậu. Khi tưới, em thấy một số hạt bị nước cuốn dồn về mép chậu. Em cần làm gì để khắc phục và tránh lặp lại tình trạng này?",
       "explanation": "• Nhẹ nhàng sắp xếp lại hạt cho phù hợp, bổ sung lớp giá thể mỏng nếu loại hạt cần phủ (0,5 điểm). • Dùng bình phun sương hoặc tưới nhẹ để tránh làm hạt trôi (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Nhẹ nhàng sắp xếp lại hạt cho phù hợp, bổ sung lớp giá thể mỏng nếu loại hạt cần phủ (0,5 điểm).\n• Dùng bình phun sương hoặc tưới nhẹ để tránh làm hạt trôi (0,5 điểm)."
+      }
     },
     {
       "id": "cn-02-q9",
@@ -12026,7 +12261,12 @@
       "prompt": "Một chậu cây trong lớp có lá khô rụng phủ kín mặt giá thể. Em hãy nêu hai việc nên làm để chăm sóc và giữ vệ sinh chậu cây.",
       "explanation": "• Nhặt bỏ lá khô rụng khỏi mặt chậu (0,5 điểm). • Thu gom lá vào nơi quy định hoặc quan sát và loại bỏ phần lá khô còn trên cây một cách an toàn (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Nhặt bỏ lá khô rụng khỏi mặt chậu (0,5 điểm).\n• Thu gom lá vào nơi quy định hoặc quan sát và loại bỏ phần lá khô còn trên cây một cách an toàn (0,5 điểm)."
+      }
     },
     {
       "id": "cn-03-q1",
@@ -12193,7 +12433,12 @@
       "prompt": "Kể tên hai loại cây cảnh thường được trồng trong chậu để ngắm lá.",
       "explanation": "• Cây trầu bà (0,5 điểm). • Cây lưỡi hổ (hoặc cây cau cảnh, thiết mộc lan, sen đá, vạn niên thanh...) (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Cây trầu bà (0,5 điểm).\n• Cây lưỡi hổ (hoặc cây cau cảnh, thiết mộc lan, sen đá, vạn niên thanh...) (0,5 điểm)."
+      }
     },
     {
       "id": "cn-03-q7",
@@ -12205,7 +12450,12 @@
       "prompt": "Nêu hai đặc điểm của cây hoa hồng thường gặp và hai đặc điểm của cây hoa sen thường gặp.",
       "explanation": "• Hoa hồng: có nhiều giống hoa với nhiều cánh xếp lớp (0,5 điểm); thân nhiều giống hồng có gai (0,5 điểm). • Hoa sen: có lá to, thường hình tròn (0,5 điểm); thường mọc trong môi trường nước hoặc bùn ẩm (0,5 điểm).",
       "points": 20,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 2 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Hoa hồng: có nhiều giống hoa với nhiều cánh xếp lớp (0,5 điểm); thân nhiều giống hồng có gai (0,5 điểm).\n• Hoa sen: có lá to, thường hình tròn (0,5 điểm); thường mọc trong môi trường nước hoặc bùn ẩm (0,5 điểm)."
+      }
     },
     {
       "id": "cn-03-q8",
@@ -12217,7 +12467,12 @@
       "prompt": "Gia đình em có một ban công nhiều nắng và muốn tạo nơi ngồi thư giãn. Hãy đề xuất một loại hoa hoặc cây cảnh phù hợp và giải thích lợi ích của việc trồng cây đó.",
       "explanation": "• Chọn cây ưa sáng phù hợp như hoa mười giờ hoặc hoa giấy, bố trí an toàn (0,5 điểm). • Nêu lợi ích: trang trí đẹp mắt, tạo không gian xanh mát, dễ chịu để thư giãn (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Chọn cây ưa sáng phù hợp như hoa mười giờ hoặc hoa giấy, bố trí an toàn (0,5 điểm).\n• Nêu lợi ích: trang trí đẹp mắt, tạo không gian xanh mát, dễ chịu để thư giãn (0,5 điểm)."
+      }
     },
     {
       "id": "cn-03-q9",
@@ -12229,7 +12484,12 @@
       "prompt": "Khi lấy cây giống ra khỏi bầu để trồng, em thấy bầu đất còn nguyên nhưng rễ nhỏ rất dễ đứt. Em sẽ thao tác thế nào khi lấy cây và đặt vào chậu?",
       "explanation": "• Tháo vỏ bầu nhẹ nhàng, giữ nguyên bầu đất, không giật thân hoặc kéo rễ (0,5 điểm). • Đặt bầu cây thẳng đứng vào hốc phù hợp, lấp giá thể nhẹ nhàng quanh bầu (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Tháo vỏ bầu nhẹ nhàng, giữ nguyên bầu đất, không giật thân hoặc kéo rễ (0,5 điểm).\n• Đặt bầu cây thẳng đứng vào hốc phù hợp, lấp giá thể nhẹ nhàng quanh bầu (0,5 điểm)."
+      }
     },
     {
       "id": "cn-04-q1",
@@ -12398,7 +12658,12 @@
       "prompt": "Kể tên hai công việc chăm sóc giúp chậu hoa luôn gọn gàng, sạch sẽ.",
       "explanation": "• Nhổ cỏ dại (0,5 điểm). • Thu gom, cắt tỉa lá, hoa đã khô hoặc héo (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Nhổ cỏ dại (0,5 điểm).\n• Thu gom, cắt tỉa lá, hoa đã khô hoặc héo (0,5 điểm)."
+      }
     },
     {
       "id": "cn-04-q7",
@@ -12410,7 +12675,12 @@
       "prompt": "Trình bày cách sử dụng xẻng nhỏ và bình tưới khi trồng hoa trong chậu.",
       "explanation": "• Xẻng nhỏ: cầm xẻng chắc, xúc giá thể vừa phải (0,5 điểm); đưa giá thể vào chậu hoặc hốc nhẹ nhàng (0,5 điểm). • Bình tưới: cho nước sạch vào bình tưới (0,5 điểm); tưới nhẹ, lượng nước phù hợp để không làm xói giá thể (0,5 điểm).",
       "points": 20,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 2 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Xẻng nhỏ: cầm xẻng chắc, xúc giá thể vừa phải (0,5 điểm); đưa giá thể vào chậu hoặc hốc nhẹ nhàng (0,5 điểm).\n• Bình tưới: cho nước sạch vào bình tưới (0,5 điểm); tưới nhẹ, lượng nước phù hợp để không làm xói giá thể (0,5 điểm)."
+      }
     },
     {
       "id": "cn-04-q8",
@@ -12422,7 +12692,12 @@
       "prompt": "Em muốn tặng mẹ một món quà từ hoa hoặc cây cảnh nhân ngày sinh nhật. Hãy đề xuất món quà cụ thể và giải thích ý nghĩa của món quà đó.",
       "explanation": "• Đề xuất bó hoa hoặc chậu cây cụ thể phù hợp sở thích của mẹ (0,5 điểm). • Nêu ý nghĩa: bày tỏ tình yêu thương, lòng biết ơn hoặc gửi lời chúc sức khỏe, niềm vui tới mẹ (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Đề xuất bó hoa hoặc chậu cây cụ thể phù hợp sở thích của mẹ (0,5 điểm).\n• Nêu ý nghĩa: bày tỏ tình yêu thương, lòng biết ơn hoặc gửi lời chúc sức khỏe, niềm vui tới mẹ (0,5 điểm)."
+      }
     },
     {
       "id": "cn-04-q9",
@@ -12434,7 +12709,12 @@
       "prompt": "Cây cảnh đặt cạnh cửa sổ bị nghiêng về phía có ánh sáng. Chậu vẫn đứng vững và cây không bị gãy. Em có thể điều chỉnh vị trí hoặc hướng chậu như thế nào để cây phát triển cân đối?",
       "explanation": "• Đặt chậu ở nơi có ánh sáng phù hợp và đều hơn nếu có thể (0,5 điểm). • Xoay chậu định kì một cách nhẹ nhàng để các phía của cây đều nhận được ánh sáng phù hợp (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Đặt chậu ở nơi có ánh sáng phù hợp và đều hơn nếu có thể (0,5 điểm).\n• Xoay chậu định kì một cách nhẹ nhàng để các phía của cây đều nhận được ánh sáng phù hợp (0,5 điểm)."
+      }
     },
     {
       "id": "cn-05-q1",
@@ -12601,7 +12881,12 @@
       "prompt": "Nêu hai công việc cuối thường thực hiện sau khi đã đặt cây hoa con vào hốc trồng.",
       "explanation": "• Lấp giá thể quanh gốc để cây đứng vững (0,5 điểm). • Tưới nước phù hợp sau khi trồng (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Lấp giá thể quanh gốc để cây đứng vững (0,5 điểm).\n• Tưới nước phù hợp sau khi trồng (0,5 điểm)."
+      }
     },
     {
       "id": "cn-05-q7",
@@ -12613,7 +12898,12 @@
       "prompt": "Mô tả cách thực hiện hai công việc: làm cỏ và cắt tỉa lá khô cho hoa trồng trong chậu.",
       "explanation": "• Làm cỏ: nhận biết cỏ dại quanh cây (0,5 điểm); nhổ cỏ nhẹ nhàng, tránh làm tổn thương rễ cây hoa (0,5 điểm). • Cắt tỉa lá khô: chọn lá khô hoặc hư cần bỏ (0,5 điểm); loại bỏ nhẹ nhàng hoặc nhờ người lớn dùng kéo phù hợp và thu gom phần đã bỏ (0,5 điểm).",
       "points": 20,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 2 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Làm cỏ: nhận biết cỏ dại quanh cây (0,5 điểm); nhổ cỏ nhẹ nhàng, tránh làm tổn thương rễ cây hoa (0,5 điểm).\n• Cắt tỉa lá khô: chọn lá khô hoặc hư cần bỏ (0,5 điểm); loại bỏ nhẹ nhàng hoặc nhờ người lớn dùng kéo phù hợp và thu gom phần đã bỏ (0,5 điểm)."
+      }
     },
     {
       "id": "cn-05-q8",
@@ -12625,7 +12915,12 @@
       "prompt": "Thư viện trường muốn có một góc đọc sách gần gũi thiên nhiên nhưng không có nhiều chỗ trống. Em hãy đề xuất cách bố trí cây cảnh và nêu lợi ích của cách bố trí đó.",
       "explanation": "• Chọn một vài chậu cây cảnh nhỏ phù hợp ánh sáng, đặt ở vị trí chắc chắn (như kệ, bệ cửa sổ), không chiếm lối đi (0,5 điểm). • Lợi ích: tạo góc xanh đẹp mắt, không khí dễ chịu, thư giãn khi đọc sách (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Chọn một vài chậu cây cảnh nhỏ phù hợp ánh sáng, đặt ở vị trí chắc chắn (như kệ, bệ cửa sổ), không chiếm lối đi (0,5 điểm).\n• Lợi ích: tạo góc xanh đẹp mắt, không khí dễ chịu, thư giãn khi đọc sách (0,5 điểm)."
+      }
     },
     {
       "id": "cn-05-q9",
@@ -12637,7 +12932,12 @@
       "prompt": "Trong lúc gieo hạt, em phát hiện các hạt nhỏ đang nằm chồng lên nhau thành một cụm. Em hãy nêu cách điều chỉnh để hạt có khoảng cách phù hợp và cách hoàn tất việc gieo.",
       "explanation": "• Tách, rải hoặc đặt lại các hạt với khoảng cách phù hợp, tránh dồn thành cụm (0,5 điểm). • Phủ lớp giá thể mỏng nếu cần theo loại hạt rồi tưới nhẹ giữ ẩm (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Tách, rải hoặc đặt lại các hạt với khoảng cách phù hợp, tránh dồn thành cụm (0,5 điểm).\n• Phủ lớp giá thể mỏng nếu cần theo loại hạt rồi tưới nhẹ giữ ẩm (0,5 điểm)."
+      }
     },
     {
       "id": "cn-06-q1",
@@ -12804,7 +13104,12 @@
       "prompt": "Kể tên hai loại hoa thường được dùng để trang trí nhà cửa dịp Tết.",
       "explanation": "• Hoa mai (0,5 điểm). • Hoa đào (hoặc hoa cúc, hoa lay ơn, hoa lan...) (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Hoa mai (0,5 điểm).\n• Hoa đào (hoặc hoa cúc, hoa lay ơn, hoa lan...) (0,5 điểm)."
+      }
     },
     {
       "id": "cn-06-q7",
@@ -12816,7 +13121,12 @@
       "prompt": "Tóm tắt cách thực hiện hai công việc khi gieo hạt hoa: cho giá thể vào chậu và gieo loại hạt cần phủ giá thể.",
       "explanation": "• Cho giá thể phù hợp vào chậu có lỗ thoát nước (0,5 điểm). • San nhẹ mặt giá thể, chừa khoảng cách phù hợp với miệng chậu (0,5 điểm). • Đặt hoặc rải hạt vào các vị trí phù hợp (0,5 điểm). • Phủ một lớp giá thể thích hợp theo yêu cầu của loại hạt (0,5 điểm).",
       "points": 20,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 2 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Cho giá thể phù hợp vào chậu có lỗ thoát nước (0,5 điểm).\n• San nhẹ mặt giá thể, chừa khoảng cách phù hợp với miệng chậu (0,5 điểm).\n• Đặt hoặc rải hạt vào các vị trí phù hợp (0,5 điểm).\n• Phủ một lớp giá thể thích hợp theo yêu cầu của loại hạt (0,5 điểm)."
+      }
     },
     {
       "id": "cn-06-q8",
@@ -12828,7 +13138,12 @@
       "prompt": "Khi trồng cây cảnh vào chậu, em nhận thấy hốc đã tạo nhỏ hơn bầu đất của cây giống. Em cần làm gì trước khi đặt cây và vì sao?",
       "explanation": "• Mở rộng hốc cho vừa bầu đất, không ép bầu vào hốc chật (0,5 điểm). • Giải thích: để giữ nguyên bầu đất, tránh làm dập hoặc gãy rễ khi đặt cây vào chậu (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Mở rộng hốc cho vừa bầu đất, không ép bầu vào hốc chật (0,5 điểm).\n• Giải thích: để giữ nguyên bầu đất, tránh làm dập hoặc gãy rễ khi đặt cây vào chậu (0,5 điểm)."
+      }
     },
     {
       "id": "cn-06-q9",
@@ -12840,7 +13155,12 @@
       "prompt": "Một chậu hoa được đặt ở sân trường, dự báo có gió mạnh. Em hãy nêu hai cách bảo vệ chậu hoa an toàn trước khi gió đến.",
       "explanation": "• Nhờ người lớn chuyển chậu đến nơi kín gió phù hợp (0,5 điểm). • Đặt chậu ở mặt nền chắc chắn, không để trên lan can hoặc mép cao; có thể cố định an toàn (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Nhờ người lớn chuyển chậu đến nơi kín gió phù hợp (0,5 điểm).\n• Đặt chậu ở mặt nền chắc chắn, không để trên lan can hoặc mép cao; có thể cố định an toàn (0,5 điểm)."
+      }
     },
     {
       "id": "cn-07-q1",
@@ -13007,7 +13327,12 @@
       "prompt": "Nêu tên hai việc thuộc bước chuẩn bị trồng cây cảnh bằng cây con vào chậu.",
       "explanation": "• Chọn cây giống khỏe mạnh (0,5 điểm). • Chuẩn bị chậu, giá thể hoặc dụng cụ làm vườn phù hợp (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Chọn cây giống khỏe mạnh (0,5 điểm).\n• Chuẩn bị chậu, giá thể hoặc dụng cụ làm vườn phù hợp (0,5 điểm)."
+      }
     },
     {
       "id": "cn-07-q7",
@@ -13019,7 +13344,12 @@
       "prompt": "Nêu hai đặc điểm của chậu sứ và hai đặc điểm của chậu gỗ dùng trồng hoa, cây cảnh.",
       "explanation": "• Chậu sứ: bề mặt cứng, nhẵn đẹp (0,5 điểm); dễ vỡ khi rơi hoặc va đập mạnh (0,5 điểm). • Chậu gỗ: có vẻ đẹp tự nhiên (0,5 điểm); có thể bị mục nếu ẩm kéo dài và không được xử lí phù hợp (0,5 điểm).",
       "points": 20,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 2 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Chậu sứ: bề mặt cứng, nhẵn đẹp (0,5 điểm); dễ vỡ khi rơi hoặc va đập mạnh (0,5 điểm).\n• Chậu gỗ: có vẻ đẹp tự nhiên (0,5 điểm); có thể bị mục nếu ẩm kéo dài và không được xử lí phù hợp (0,5 điểm)."
+      }
     },
     {
       "id": "cn-07-q8",
@@ -13031,7 +13361,12 @@
       "prompt": "Trong buổi triển lãm sản phẩm học tập, em được giao trang trí bàn trưng bày có nhiều đồ dễ đổ. Em hãy đề xuất cách dùng hoa, cây cảnh sao cho đẹp và an toàn.",
       "explanation": "• Chọn chậu nhỏ, đế vững hoặc lọ hoa đặt chắc chắn, phù hợp không gian (0,5 điểm). • Đặt ở góc bàn an toàn, tránh mép bàn và không che khuất sản phẩm trưng bày (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Chọn chậu nhỏ, đế vững hoặc lọ hoa đặt chắc chắn, phù hợp không gian (0,5 điểm).\n• Đặt ở góc bàn an toàn, tránh mép bàn và không che khuất sản phẩm trưng bày (0,5 điểm)."
+      }
     },
     {
       "id": "cn-07-q9",
@@ -13043,7 +13378,12 @@
       "prompt": "Em nhận thấy cỏ mọc sát gốc cây hoa non, nếu kéo mạnh có thể làm bật cây hoa. Em sẽ loại bỏ cỏ như thế nào?",
       "explanation": "• Giữ nhẹ vùng giá thể quanh gốc cây hoa (0,5 điểm). • Nhổ từng cây cỏ cẩn thận hoặc cắt sát mặt giá thể nếu nhổ có nguy cơ làm hỏng rễ cây hoa (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Giữ nhẹ vùng giá thể quanh gốc cây hoa (0,5 điểm).\n• Nhổ từng cây cỏ cẩn thận hoặc cắt sát mặt giá thể nếu nhổ có nguy cơ làm hỏng rễ cây hoa (0,5 điểm)."
+      }
     },
     {
       "id": "cn-08-q1",
@@ -13210,7 +13550,12 @@
       "prompt": "Nêu tên hai dụng cụ có thể dùng khi cho giá thể vào chậu và khi tưới nước.",
       "explanation": "• Xẻng nhỏ (hoặc bay làm vườn) để cho giá thể vào chậu (0,5 điểm). • Bình tưới cây (hoặc bình phun sương phù hợp) để tưới nước (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Xẻng nhỏ (hoặc bay làm vườn) để cho giá thể vào chậu (0,5 điểm).\n• Bình tưới cây (hoặc bình phun sương phù hợp) để tưới nước (0,5 điểm)."
+      }
     },
     {
       "id": "cn-08-q7",
@@ -13222,7 +13567,12 @@
       "prompt": "Trình bày hai đặc điểm thường gặp của cây trầu bà và hai đặc điểm thường gặp của cây cau cảnh.",
       "explanation": "• Cây trầu bà: phổ biến có lá dạng tim (0,5 điểm); có thân leo hoặc rủ (0,5 điểm). • Cây cau cảnh: có lá dài, chia thành các lá chét (0,5 điểm); thường mọc thẳng thành bụi hoặc cụm thân tùy loại (0,5 điểm).",
       "points": 20,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 2 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Cây trầu bà: phổ biến có lá dạng tim (0,5 điểm); có thân leo hoặc rủ (0,5 điểm).\n• Cây cau cảnh: có lá dài, chia thành các lá chét (0,5 điểm); thường mọc thẳng thành bụi hoặc cụm thân tùy loại (0,5 điểm)."
+      }
     },
     {
       "id": "cn-08-q8",
@@ -13234,7 +13584,12 @@
       "prompt": "Nhà em muốn dùng cây cảnh để làm đẹp lối vào nhà nhưng lối đi hẹp. Hãy chọn dạng chậu hoặc cây phù hợp và nêu cách sắp xếp để không gây vướng.",
       "explanation": "• Chọn cây dáng gọn, chậu vừa hoặc nhỏ (hoặc chậu treo tường), phù hợp ánh sáng (0,5 điểm). • Bố trí sát một phía an toàn, chừa đủ lối đi, không đặt ở vị trí dễ vấp (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Chọn cây dáng gọn, chậu vừa hoặc nhỏ (hoặc chậu treo tường), phù hợp ánh sáng (0,5 điểm).\n• Bố trí sát một phía an toàn, chừa đủ lối đi, không đặt ở vị trí dễ vấp (0,5 điểm)."
+      }
     },
     {
       "id": "cn-08-q9",
@@ -13246,7 +13601,12 @@
       "prompt": "Sau khi lấp giá thể, cây hoa con bị lung lay và chưa đứng thẳng. Em hãy nêu hai thao tác để hoàn thiện việc trồng cây.",
       "explanation": "• Chỉnh nhẹ cây đứng thẳng, giữ cây đúng vị trí (0,5 điểm). • Bổ sung hoặc ấn nhẹ giá thể quanh bầu/gốc cho cây ổn định, không nén quá chặt (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Chỉnh nhẹ cây đứng thẳng, giữ cây đúng vị trí (0,5 điểm).\n• Bổ sung hoặc ấn nhẹ giá thể quanh bầu/gốc cho cây ổn định, không nén quá chặt (0,5 điểm)."
+      }
     },
     {
       "id": "cn-09-q1",
@@ -13415,7 +13775,12 @@
       "prompt": "Kể tên hai dụng cụ trồng hoa, cây cảnh có thể dùng để chứa nước tưới và bảo vệ tay khi làm vườn.",
       "explanation": "• Bình tưới cây (hoặc bình phun phù hợp) để chứa nước tưới (0,5 điểm). • Găng tay làm vườn để bảo vệ tay (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Bình tưới cây (hoặc bình phun phù hợp) để chứa nước tưới (0,5 điểm).\n• Găng tay làm vườn để bảo vệ tay (0,5 điểm)."
+      }
     },
     {
       "id": "cn-09-q7",
@@ -13427,7 +13792,12 @@
       "prompt": "Nêu hai lợi ích của việc trồng hoa, cây cảnh ở trường và giải thích ngắn gọn mỗi lợi ích.",
       "explanation": "• Làm đẹp trường lớp (0,5 điểm): hoa, lá và màu xanh tạo cảnh quan sinh động (0,5 điểm). • Tạo không gian gần gũi thiên nhiên hoặc cơ hội học cách chăm sóc cây (0,5 điểm): học sinh có thể quan sát cây và tham gia chăm sóc để hiểu, yêu thiên nhiên hơn (0,5 điểm).",
       "points": 20,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 2 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Làm đẹp trường lớp (0,5 điểm): hoa, lá và màu xanh tạo cảnh quan sinh động (0,5 điểm).\n• Tạo không gian gần gũi thiên nhiên hoặc cơ hội học cách chăm sóc cây (0,5 điểm): học sinh có thể quan sát cây và tham gia chăm sóc để hiểu, yêu thiên nhiên hơn (0,5 điểm)."
+      }
     },
     {
       "id": "cn-09-q8",
@@ -13439,7 +13809,12 @@
       "prompt": "Khi chuẩn bị gieo hạt, em thấy lớp giá thể trong chậu quá khô và vón thành cục. Em hãy nêu hai việc để chuẩn bị giá thể phù hợp trước khi gieo.",
       "explanation": "• Làm tơi các cục giá thể hoặc thay bằng giá thể tơi xốp phù hợp (0,5 điểm). • Làm ẩm vừa phải trước khi gieo, không để sũng nước (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Làm tơi các cục giá thể hoặc thay bằng giá thể tơi xốp phù hợp (0,5 điểm).\n• Làm ẩm vừa phải trước khi gieo, không để sũng nước (0,5 điểm)."
+      }
     },
     {
       "id": "cn-09-q9",
@@ -13451,7 +13826,12 @@
       "prompt": "Em đi học về thấy một số lá hoa bị sâu ăn, chưa biết loại sâu nào. Em cần làm gì để bảo vệ cây mà vẫn bảo đảm an toàn?",
       "explanation": "• Quan sát, báo cho người lớn hoặc thầy cô để cùng xác định và xử lí sâu (0,5 điểm). • Tách chậu bị hại nếu phù hợp hoặc loại bỏ lá bị hại theo hướng dẫn; tuyệt đối không tự ý sử dụng thuốc trừ sâu (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Quan sát, báo cho người lớn hoặc thầy cô để cùng xác định và xử lí sâu (0,5 điểm).\n• Tách chậu bị hại nếu phù hợp hoặc loại bỏ lá bị hại theo hướng dẫn; tuyệt đối không tự ý sử dụng thuốc trừ sâu (0,5 điểm)."
+      }
     },
     {
       "id": "cn-10-q1",
@@ -13643,7 +14023,12 @@
       "diagramCaption": "Sơ đồ gợi ý thứ tự các bước trồng cây trong chậu",
       "explanation": "• Đặt (2) trước (3) (0,5 điểm). • Đặt (3) trước (1). Thứ tự đầy đủ đúng: (2) cho giá thể vào chậu → (3) đặt cây vào hốc đã tạo và lấp giá thể → (1) tưới nước sau trồng (0,5 điểm).",
       "points": 10,
-      "difficulty": "co-ban"
+      "difficulty": "co-ban",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Đặt (2) trước (3) (0,5 điểm).\n• Đặt (3) trước (1). Thứ tự đầy đủ đúng: (2) cho giá thể vào chậu → (3) đặt cây vào hốc đã tạo và lấp giá thể → (1) tưới nước sau trồng (0,5 điểm)."
+      }
     },
     {
       "id": "cn-10-q7",
@@ -13655,7 +14040,12 @@
       "prompt": "Mô tả cách kiểm tra độ ẩm và cách tưới nước phù hợp cho hoa trồng trong chậu.",
       "explanation": "• Quan sát mặt giá thể hoặc kiểm tra nhẹ độ ẩm bằng tay sạch (0,5 điểm). • Chỉ tưới khi cây cần nước, căn cứ loại cây và độ ẩm (0,5 điểm). • Tưới nhẹ vào giá thể quanh gốc, tránh làm xói đất (0,5 điểm). • Dùng lượng nước vừa đủ, để nước thừa thoát ra, tránh úng (0,5 điểm).",
       "points": 20,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 2 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Quan sát mặt giá thể hoặc kiểm tra nhẹ độ ẩm bằng tay sạch (0,5 điểm).\n• Chỉ tưới khi cây cần nước, căn cứ loại cây và độ ẩm (0,5 điểm).\n• Tưới nhẹ vào giá thể quanh gốc, tránh làm xói đất (0,5 điểm).\n• Dùng lượng nước vừa đủ, để nước thừa thoát ra, tránh úng (0,5 điểm)."
+      }
     },
     {
       "id": "cn-10-q8",
@@ -13667,7 +14057,12 @@
       "prompt": "Nhóm em tổ chức gian hàng ngày hội xanh và muốn dùng cây cảnh để khuyến khích các bạn yêu thiên nhiên. Hãy đề xuất một cách trưng bày cây có tính giáo dục và nêu lợi ích của cách làm đó.",
       "explanation": "• Trưng bày cây phù hợp kèm nhãn tên cây hoặc bảng hướng dẫn chăm sóc ngắn gọn (0,5 điểm). • Lợi ích: giúp các bạn nhận biết các loài cây, biết cách chăm sóc và nâng cao ý thức bảo vệ cây xanh (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Trưng bày cây phù hợp kèm nhãn tên cây hoặc bảng hướng dẫn chăm sóc ngắn gọn (0,5 điểm).\n• Lợi ích: giúp các bạn nhận biết các loài cây, biết cách chăm sóc và nâng cao ý thức bảo vệ cây xanh (0,5 điểm)."
+      }
     },
     {
       "id": "cn-10-q9",
@@ -13679,7 +14074,12 @@
       "prompt": "Em cần chuyển một cây cảnh con từ chậu nhỏ sang chậu lớn vì cây đã chật chậu. Hãy nêu cách đặt cây vào chậu mới và cách cố định gốc để cây không bị tổn thương.",
       "explanation": "• Lấy cây nhẹ nhàng, giữ nguyên bầu đất/rễ, đặt vào hốc phù hợp trong chậu mới (0,5 điểm). • Lấp giá thể quanh bầu, giữ cây đứng thẳng, ấn nhẹ vừa phải để cây đứng vững mà không làm dập rễ (0,5 điểm).",
       "points": 10,
-      "difficulty": "van-dung"
+      "difficulty": "van-dung",
+      "essayGuideReference": {
+        "step1Analysis": "Xác định đầy đủ số ý cần nêu theo yêu cầu đề bài (tổng 1 điểm theo ma trận Công nghệ 4, mỗi ý đúng đạt 0,5 điểm).",
+        "step2Method": "Liên hệ kiến thức Bài 1–5 Công nghệ 4 (hoa và cây cảnh, chậu – giá thể – dụng cụ, gieo hạt, trồng cây con, chăm sóc an toàn) để trình bày rõ ràng, không lặp ý.",
+        "step3FinalAnswer": "• Lấy cây nhẹ nhàng, giữ nguyên bầu đất/rễ, đặt vào hốc phù hợp trong chậu mới (0,5 điểm).\n• Lấp giá thể quanh bầu, giữ cây đứng thẳng, ấn nhẹ vừa phải để cây đứng vững mà không làm dập rễ (0,5 điểm)."
+      }
     }
   ]
 }

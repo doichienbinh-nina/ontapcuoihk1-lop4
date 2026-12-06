@@ -107,7 +107,7 @@ export const KHOA_HOC_EXAM_SETS: ExamSet[] = [
   { id: 'kh-de-10', subjectId: 'khoa-hoc', title: 'Khoa học 4 – Đề số 10', subtitle: '', durationMinutes: 40, level: 'Đề số 10' },
 ];
 
-export const KHOA_HOC_QUESTIONS: Question[] = [
+const RAW_KHOA_HOC_QUESTIONS: Question[] = [
   // ==================== MÃ ĐỀ 01 ====================
   {
     id: 'kh-01-q1',
@@ -1954,3 +1954,19 @@ export const KHOA_HOC_QUESTIONS: Question[] = [
     difficulty: 'van-dung',
   },
 ];
+
+export const KHOA_HOC_QUESTIONS: Question[] = RAW_KHOA_HOC_QUESTIONS.map((q) => {
+  if (q.kind !== 'essay' || q.essayGuideReference) return q;
+  const formattedAnswer = q.explanation.replace(/\s+•\s+/g, '\n• ').trim();
+  const maxPts = q.points / 10;
+  return {
+    ...q,
+    essayGuideReference: {
+      step1Analysis: `Đọc kĩ yêu cầu đề bài và xác định đủ các ý cần trả lời (tổng ${maxPts} điểm theo ma trận Khoa học 4).`,
+      step2Method:
+        'Vận dụng kiến thức Khoa học lớp 4 (Nước, Không khí, Ánh sáng, Âm thanh, Nhiệt hoặc Thực vật – Động vật) để nêu rõ hiện tượng/biện pháp và giải thích khoa học ngắn gọn, đầy đủ từng ý.',
+      step3FinalAnswer: formattedAnswer,
+    },
+  };
+});
+

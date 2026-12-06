@@ -12,6 +12,7 @@ import {
   shuffleOptionsDifferentOrder,
 } from './quizEngine';
 import type { AttemptAnswer, Question, QuizOption } from '../types';
+import { SEED_QUESTION_BANK } from '../data/seedQuestionBank';
 
 const sampleOptions: QuizOption[] = [
   { id: 'opt-1', text: 'Đáp án đúng 425' },
@@ -518,6 +519,83 @@ test('interactive fill-in-the-blank and drag-and-drop ordering evaluate accurate
   assert.equal(stats.maxMatrixPoints, 4);
   assert.equal(stats.isPerfectScore, false);
 });
+
+test('source matrix answer keys are present on all essay questions across all 5 subjects', () => {
+  const essayQuestions = SEED_QUESTION_BANK.questions.filter((q) => q.kind === 'essay');
+  assert.ok(essayQuestions.length > 0, 'Expected essay questions in seed bank');
+
+  for (const q of essayQuestions) {
+    assert.ok(
+      q.explanation.trim().length > 0,
+      `Essay question ${q.id} is missing explanation`
+    );
+    assert.ok(
+      q.essayGuideReference?.step3FinalAnswer &&
+        q.essayGuideReference.step3FinalAnswer.trim().length > 0,
+      `Essay question ${q.id} is missing essayGuideReference.step3FinalAnswer`
+    );
+  }
+
+  // All 15 Toán Câu 9 (Tính bằng cách thuận tiện) and Câu 10 (Toán có lời văn) include per-step (0,5 điểm) matrix scoring
+  const toanQ9Q10 = essayQuestions.filter(
+    (q) => q.subjectId === 'toan' && /-q(9|10)$/.test(q.id)
+  );
+  assert.equal(toanQ9Q10.length, 30, 'Expected 15 Toán Q9 + 15 Toán Q10 questions');
+  for (const q of toanQ9Q10) {
+    assert.match(
+      q.essayGuideReference!.step3FinalAnswer,
+      /\(0,5 điểm\)/,
+      `Toán question ${q.id} should include (0,5 điểm) matrix breakdown`
+    );
+  }
+
+  // All 48 main exam sets (excluding Đọc thành tiếng) total exactly 100 internal points (10đ matrix)
+  const mainSets = SEED_QUESTION_BANK.examSets.filter((s) => s.id !== 'tv-doc-thanh-tieng');
+  assert.equal(mainSets.length, 48, 'Expected 48 main 10-point exam sets');
+  for (const examSet of mainSets) {
+    const qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === examSet.id);
+    const totalPoints = qs.reduce((sum, q) => sum + q.points, 0);
+    assert.equal(
+      totalPoints,
+      100,
+      `Exam set ${examSet.id} (${examSet.title}) should total 100 internal points (10đ), got ${totalPoints}`
+    );
+  }
+});
+
+test('Tiếng Việt Kiểm tra Viết uses Viết bài văn miêu tả con vật everywhere', () => {
+  const forbidden = /(cây cối|cây bóng mát|cây ăn quả|cây hoa|thuật lại)/i;
+
+  const writingTopic = SEED_QUESTION_BANK.topics.find((t) => t.id === 'tv-cd-tap-lam-van');
+  assert.ok(writingTopic, 'Missing tv-cd-tap-lam-van topic');
+  assert.match(writingTopic.title, /miêu tả con vật/i);
+  assert.doesNotMatch(`${writingTopic.title} ${writingTopic.description}`, forbidden);
+
+  const writingLesson = SEED_QUESTION_BANK.lessons.find((l) => l.id === 'tv-bai-kiem-tra-viet');
+  assert.ok(writingLesson, 'Missing tv-bai-kiem-tra-viet lesson');
+  assert.match(writingLesson.title, /miêu tả con vật/i);
+  assert.doesNotMatch(writingLesson.title, forbidden);
+
+  const writingIds = ['tv-d101-q11', 'tv-d102-q11', 'tv-d103-q11'];
+  for (const id of writingIds) {
+    const q = SEED_QUESTION_BANK.questions.find((item) => item.id === id);
+    assert.ok(q, `Missing Tiếng Việt writing question ${id}`);
+    assert.match(
+      q.prompt,
+      /miêu tả\s+(một\s+)?con vật/i,
+      `${id} prompt should ask to describe an animal`
+    );
+    const combinedText = [
+      q.prompt,
+      q.explanation,
+      q.essayGuideReference?.step1Analysis ?? '',
+      q.essayGuideReference?.step2Method ?? '',
+      q.essayGuideReference?.step3FinalAnswer ?? '',
+    ].join('\n');
+    assert.doesNotMatch(combinedText, forbidden, `${id} still contains old writing topic text`);
+  }
+});
+
 
 
 
