@@ -434,7 +434,7 @@ export default function App() {
                   </p>
 
                   <h1 className="font-display font-extrabold text-2xl sm:text-4xl text-[#0F2440] leading-[1.15]">
-                    Chinh phục Đảo Tri Thức <span className="text-[#0284C7]">Sky Lab Lớp 4</span>
+                    Chạm Đỉnh Tri Thức – <span className="text-[#0284C7]">Bứt Phá Điểm 10 Lớp 4!</span>
                   </h1>
 
                   <p className="text-sm sm:text-base text-[#355475] leading-relaxed max-w-2xl">

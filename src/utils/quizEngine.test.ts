@@ -549,10 +549,12 @@ test('source matrix answer keys are present on all essay questions across all 5 
     );
   }
 
-  // All 48 main exam sets (excluding Đọc thành tiếng) total exactly 100 internal points (10đ matrix)
-  const mainSets = SEED_QUESTION_BANK.examSets.filter((s) => s.id !== 'tv-doc-thanh-tieng');
-  assert.equal(mainSets.length, 48, 'Expected 48 main 10-point exam sets');
-  for (const examSet of mainSets) {
+  // 45 sets (Toán 15, Khoa học 10, LSĐL 10, Công nghệ 10) total 100 internal points (10đ matrix)
+  const tenPointSets = SEED_QUESTION_BANK.examSets.filter(
+    (s) => s.subjectId !== 'tieng-viet'
+  );
+  assert.equal(tenPointSets.length, 45, 'Expected 45 10-point exam sets across 4 subjects');
+  for (const examSet of tenPointSets) {
     const qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === examSet.id);
     const totalPoints = qs.reduce((sum, q) => sum + q.points, 0);
     assert.equal(
@@ -560,6 +562,27 @@ test('source matrix answer keys are present on all essay questions across all 5 
       100,
       `Exam set ${examSet.id} (${examSet.title}) should total 100 internal points (10đ), got ${totalPoints}`
     );
+  }
+
+  // Tiếng Việt 6 main sets: Phần A-II (Đọc hiểu 5đ + KTTV 3đ = 8đ) + Phần B (Kiểm tra Viết = 10đ) = 18đ (180 internal)
+  const tvMainSets = SEED_QUESTION_BANK.examSets.filter(
+    (s) => s.subjectId === 'tieng-viet' && s.id !== 'tv-doc-thanh-tieng'
+  );
+  assert.equal(tvMainSets.length, 6, 'Expected 6 main Tiếng Việt exam sets');
+  for (const examSet of tvMainSets) {
+    const qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === examSet.id);
+    assert.equal(qs.length, 11, `${examSet.id} should have 11 questions`);
+    const partASum = qs.slice(0, 10).reduce((sum, q) => sum + q.points, 0);
+    const partBSum = qs[10].points;
+    assert.equal(partASum, 80, `${examSet.id} Phần A-II (Câu 1–10) should total 8đ (80)`);
+    assert.equal(partBSum, 100, `${examSet.id} Phần B (Câu 11 Kiểm tra Viết) should equal 10đ (100)`);
+    for (const q of qs.filter((item) => item.kind === 'essay')) {
+      assert.match(
+        q.essayGuideReference!.step3FinalAnswer,
+        /(0,5 điểm|1,0 điểm)/,
+        `${q.id} Step 3 should include explicit source point breakdown`
+      );
+    }
   }
 });
 
@@ -576,7 +599,14 @@ test('Tiếng Việt Kiểm tra Viết uses Viết bài văn miêu tả con vậ
   assert.match(writingLesson.title, /miêu tả con vật/i);
   assert.doesNotMatch(writingLesson.title, forbidden);
 
-  const writingIds = ['tv-d101-q11', 'tv-d102-q11', 'tv-d103-q11'];
+  const writingIds = [
+    'tv-d101-q11',
+    'tv-d102-q11',
+    'tv-d103-q11',
+    'tv-d104-q11',
+    'tv-d105-q11',
+    'tv-d106-q11',
+  ];
   for (const id of writingIds) {
     const q = SEED_QUESTION_BANK.questions.find((item) => item.id === id);
     assert.ok(q, `Missing Tiếng Việt writing question ${id}`);

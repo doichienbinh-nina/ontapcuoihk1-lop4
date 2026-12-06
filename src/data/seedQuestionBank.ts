@@ -31,7 +31,7 @@ import {
 } from './toanBank';
 
 export const SEED_QUESTION_BANK: QuestionBankData = {
-  seedVersion: 7,
+  seedVersion: 9,
   subjects: [
     {
       id: 'toan',
@@ -113,7 +113,7 @@ export const SEED_QUESTION_BANK: QuestionBankData = {
     // ==================== TOÁN (15 BỘ ĐỀ - 150 CÂU) ====================
     ...TOAN_QUESTIONS,
 
-    // ==================== TIẾNG VIỆT (3 BỘ ĐỀ + PHIẾU ĐỌC - 36 CÂU) ====================
+    // ==================== TIẾNG VIỆT (6 BỘ ĐỀ + PHIẾU ĐỌC - 69 CÂU) ====================
     ...TIENG_VIET_QUESTIONS,
 
     // ==================== KHOA HỌC (10 BỘ ĐỀ - 90 CÂU) ====================
