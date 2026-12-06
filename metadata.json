@@ -1,0 +1,6 @@
+{
+  "name": "Sky Lab Lớp 4 - Ôn Luyện Cuối HK1",
+  "description": "Nền tảng học tập game hóa ôn luyện cuối học kì 1 Lớp 4 (Toán, Tiếng Việt, Khoa học, Lịch sử & Địa lý, Công nghệ) theo phong cách Fantasy Sci-Fi Sky Lab với trợ lý AI gợi ý tự luận 3 bước. Created by Fb Sương Bạch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,128 @@
+import type { QuestionBankData } from '../types';
+import {
+  CONG_NGHE_EXAM_SETS,
+  CONG_NGHE_LESSONS,
+  CONG_NGHE_QUESTIONS,
+  CONG_NGHE_TOPICS,
+} from './congNgheBank';
+import {
+  KHOA_HOC_EXAM_SETS,
+  KHOA_HOC_LESSONS,
+  KHOA_HOC_QUESTIONS,
+  KHOA_HOC_TOPICS,
+} from './khoaHocBank';
+import {
+  LSDL_EXAM_SETS,
+  LSDL_LESSONS,
+  LSDL_QUESTIONS,
+  LSDL_TOPICS,
+} from './lichSuDiaLyBank';
+import {
+  TIENG_VIET_EXAM_SETS,
+  TIENG_VIET_LESSONS,
+  TIENG_VIET_QUESTIONS,
+  TIENG_VIET_TOPICS,
+} from './tiengVietBank';
+import {
+  TOAN_EXAM_SETS,
+  TOAN_LESSONS,
+  TOAN_QUESTIONS,
+  TOAN_TOPICS,
+} from './toanBank';
+
+export const SEED_QUESTION_BANK: QuestionBankData = {
+  seedVersion: 5,
+  subjects: [
+    {
+      id: 'toan',
+      name: 'Toán',
+      shortName: 'Toán 4',
+      tagline: 'Số tự nhiên đến lớp triệu, Góc, Đo lường, Thống kê & Giải toán diện tích',
+      accentHex: '#0284C7',
+      darkAccentHex: '#075985',
+      softBgHex: '#E0F2FE',
+      borderHex: '#7DD3FC',
+    },
+    {
+      id: 'tieng-viet',
+      name: 'Tiếng Việt',
+      shortName: 'Tiếng Việt',
+      tagline: 'Đọc hiểu truyện, Từ loại, Nhân hoá, Đọc thành tiếng & Kiểm tra Viết',
+      accentHex: '#E11D48',
+      darkAccentHex: '#9F1239',
+      softBgHex: '#FFE4E6',
+      borderHex: '#FDA4AF',
+    },
+    {
+      id: 'khoa-hoc',
+      name: 'Khoa học',
+      shortName: 'Khoa học',
+      tagline: 'Nước, Không khí, Ánh sáng, Âm thanh & Truyền nhiệt',
+      accentHex: '#059669',
+      darkAccentHex: '#065F46',
+      softBgHex: '#D1FAE5',
+      borderHex: '#6EE7B7',
+    },
+    {
+      id: 'lich-su-dia-ly',
+      name: 'Lịch sử & Địa lý',
+      shortName: 'Lịch sử - Địa lý',
+      tagline: 'Bản đồ 2025, Địa phương TP.HCM, Trung du Bắc Bộ, Đền Hùng & Thăng Long – Hà Nội',
+      accentHex: '#D97706',
+      darkAccentHex: '#92400E',
+      softBgHex: '#FEF3C7',
+      borderHex: '#FCD34D',
+    },
+    {
+      id: 'cong-nghe',
+      name: 'Công nghệ',
+      shortName: 'Công nghệ',
+      tagline: 'Hoa và cây cảnh quanh em, Trồng & Chăm sóc hoa trong chậu',
+      accentHex: '#7C3AED',
+      darkAccentHex: '#5B21B6',
+      softBgHex: '#EDE9FE',
+      borderHex: '#C4B5FD',
+    },
+  ],
+
+  examSets: [
+    ...TOAN_EXAM_SETS,
+    ...TIENG_VIET_EXAM_SETS,
+    ...KHOA_HOC_EXAM_SETS,
+    ...LSDL_EXAM_SETS,
+    ...CONG_NGHE_EXAM_SETS,
+  ],
+
+  topics: [
+    ...TOAN_TOPICS,
+    ...TIENG_VIET_TOPICS,
+    ...KHOA_HOC_TOPICS,
+    ...LSDL_TOPICS,
+    ...CONG_NGHE_TOPICS,
+  ],
+
+  lessons: [
+    ...TOAN_LESSONS,
+    ...TIENG_VIET_LESSONS,
+    ...KHOA_HOC_LESSONS,
+    ...LSDL_LESSONS,
+    ...CONG_NGHE_LESSONS,
+  ],
+
+  questions: [
+    // ==================== TOÁN (15 BỘ ĐỀ - 150 CÂU) ====================
+    ...TOAN_QUESTIONS,
+
+    // ==================== TIẾNG VIỆT (3 BỘ ĐỀ + PHIẾU ĐỌC - 36 CÂU) ====================
+    ...TIENG_VIET_QUESTIONS,
+
+    // ==================== KHOA HỌC (10 BỘ ĐỀ - 90 CÂU) ====================
+    ...KHOA_HOC_QUESTIONS,
+
+    // ==================== LỊCH SỬ & ĐỊA LÝ (10 BỘ ĐỀ - 90 CÂU) ====================
+    ...LSDL_QUESTIONS,
+
+    // ==================== CÔNG NGHỆ (10 BỘ ĐỀ - 90 CÂU) ====================
+    ...CONG_NGHE_QUESTIONS,
+  ],
+};
