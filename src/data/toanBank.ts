@@ -399,15 +399,6 @@ function buildStandardExam(s: StandardToanSpec): Question[] {
       lessonId: 'toan-bai-phep-tinh',
       kind: 'essay',
       prompt: `Câu 9. Tính bằng cách thuận tiện:\n$${s.c9K} \\times ${s.c9A} + ${s.c9K} \\times ${s.c9B}$`,
-      blanks: [
-        {
-          id: 'ans',
-          prefix: `$${s.c9K} \\times ${s.c9A} + ${s.c9K} \\times ${s.c9B} =$`,
-          correctAnswer: String(s.c9Ans),
-          answerMode: 'number',
-          placeholder: 'Nhập kết quả...',
-        },
-      ],
       explanation: `$${s.c9K} \\times ${s.c9A} + ${s.c9K} \\times ${s.c9B} = ${s.c9K} \\times (${s.c9A} + ${s.c9B}) = ${s.c9K} \\times 100 = ${s.c9Ans}$.`,
       essayGuideReference: {
         step1Analysis: `Quan sát biểu thức $${s.c9K} \\times ${s.c9A} + ${s.c9K} \\times ${s.c9B}$, cả hai tích đều có chung thừa số $${s.c9K}$, còn $${s.c9A} + ${s.c9B} = 100$ là số tròn trăm.`,
@@ -1210,9 +1201,6 @@ const TOAN_DE_15_QUESTIONS: Question[] = [
     lessonId: 'toan-bai-phep-tinh',
     kind: 'essay',
     prompt: 'Câu 9. Tính bằng cách thuận tiện:\n$125 \\times 7 + 125 \\times 3$',
-    blanks: [
-      { id: 'ans', prefix: '$125 \\times 7 + 125 \\times 3 =$', correctAnswer: '1 250', answerMode: 'number', placeholder: 'Nhập kết quả...' },
-    ],
     explanation: '$125 \\times 7 + 125 \\times 3 = 125 \\times (7 + 3) = 125 \\times 10 = 1\\,250$.',
     essayGuideReference: {
       step1Analysis: 'Hai tích đều có chung thừa số $125$, còn $7 + 3 = 10$ là số tròn chục rất dễ nhân nhẩm.',

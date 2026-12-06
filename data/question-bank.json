@@ -1,5 +1,5 @@
 {
-  "seedVersion": 5,
+  "seedVersion": 6,
   "subjects": [
     {
       "id": "toan",
@@ -1104,15 +1104,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$7 \\times 36 + 7 \\times 64$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$7 \\times 36 + 7 \\times 64 =$",
-          "correctAnswer": "700",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$7 \\times 36 + 7 \\times 64 = 7 \\times (36 + 64) = 7 \\times 100 = 700$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $7 \\times 36 + 7 \\times 64$, cả hai tích đều có chung thừa số $7$, còn $36 + 64 = 100$ là số tròn trăm.",
@@ -1463,15 +1454,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$8 \\times 42 + 8 \\times 58$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$8 \\times 42 + 8 \\times 58 =$",
-          "correctAnswer": "800",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$8 \\times 42 + 8 \\times 58 = 8 \\times (42 + 58) = 8 \\times 100 = 800$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $8 \\times 42 + 8 \\times 58$, cả hai tích đều có chung thừa số $8$, còn $42 + 58 = 100$ là số tròn trăm.",
@@ -1822,15 +1804,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$6 \\times 27 + 6 \\times 73$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$6 \\times 27 + 6 \\times 73 =$",
-          "correctAnswer": "600",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$6 \\times 27 + 6 \\times 73 = 6 \\times (27 + 73) = 6 \\times 100 = 600$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $6 \\times 27 + 6 \\times 73$, cả hai tích đều có chung thừa số $6$, còn $27 + 73 = 100$ là số tròn trăm.",
@@ -2181,15 +2154,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$9 \\times 46 + 9 \\times 54$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$9 \\times 46 + 9 \\times 54 =$",
-          "correctAnswer": "900",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$9 \\times 46 + 9 \\times 54 = 9 \\times (46 + 54) = 9 \\times 100 = 900$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $9 \\times 46 + 9 \\times 54$, cả hai tích đều có chung thừa số $9$, còn $46 + 54 = 100$ là số tròn trăm.",
@@ -2540,15 +2504,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$5 \\times 38 + 5 \\times 62$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$5 \\times 38 + 5 \\times 62 =$",
-          "correctAnswer": "500",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$5 \\times 38 + 5 \\times 62 = 5 \\times (38 + 62) = 5 \\times 100 = 500$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $5 \\times 38 + 5 \\times 62$, cả hai tích đều có chung thừa số $5$, còn $38 + 62 = 100$ là số tròn trăm.",
@@ -2899,15 +2854,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$4 \\times 57 + 4 \\times 43$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$4 \\times 57 + 4 \\times 43 =$",
-          "correctAnswer": "400",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$4 \\times 57 + 4 \\times 43 = 4 \\times (57 + 43) = 4 \\times 100 = 400$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $4 \\times 57 + 4 \\times 43$, cả hai tích đều có chung thừa số $4$, còn $57 + 43 = 100$ là số tròn trăm.",
@@ -3258,15 +3204,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$6 \\times 27 + 6 \\times 73$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$6 \\times 27 + 6 \\times 73 =$",
-          "correctAnswer": "600",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$6 \\times 27 + 6 \\times 73 = 6 \\times (27 + 73) = 6 \\times 100 = 600$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $6 \\times 27 + 6 \\times 73$, cả hai tích đều có chung thừa số $6$, còn $27 + 73 = 100$ là số tròn trăm.",
@@ -3617,15 +3554,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$3 \\times 48 + 3 \\times 52$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$3 \\times 48 + 3 \\times 52 =$",
-          "correctAnswer": "300",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$3 \\times 48 + 3 \\times 52 = 3 \\times (48 + 52) = 3 \\times 100 = 300$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $3 \\times 48 + 3 \\times 52$, cả hai tích đều có chung thừa số $3$, còn $48 + 52 = 100$ là số tròn trăm.",
@@ -3976,15 +3904,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$2 \\times 63 + 2 \\times 37$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$2 \\times 63 + 2 \\times 37 =$",
-          "correctAnswer": "200",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$2 \\times 63 + 2 \\times 37 = 2 \\times (63 + 37) = 2 \\times 100 = 200$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $2 \\times 63 + 2 \\times 37$, cả hai tích đều có chung thừa số $2$, còn $63 + 37 = 100$ là số tròn trăm.",
@@ -4335,15 +4254,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$7 \\times 36 + 7 \\times 64$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$7 \\times 36 + 7 \\times 64 =$",
-          "correctAnswer": "700",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$7 \\times 36 + 7 \\times 64 = 7 \\times (36 + 64) = 7 \\times 100 = 700$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $7 \\times 36 + 7 \\times 64$, cả hai tích đều có chung thừa số $7$, còn $36 + 64 = 100$ là số tròn trăm.",
@@ -4696,15 +4606,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$4 \\times 29 + 4 \\times 71$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$4 \\times 29 + 4 \\times 71 =$",
-          "correctAnswer": "400",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$4 \\times 29 + 4 \\times 71 = 4 \\times (29 + 71) = 4 \\times 100 = 400$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $4 \\times 29 + 4 \\times 71$, cả hai tích đều có chung thừa số $4$, còn $29 + 71 = 100$ là số tròn trăm.",
@@ -5058,15 +4959,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$8 \\times 43 + 8 \\times 57$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$8 \\times 43 + 8 \\times 57 =$",
-          "correctAnswer": "800",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$8 \\times 43 + 8 \\times 57 = 8 \\times (43 + 57) = 8 \\times 100 = 800$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $8 \\times 43 + 8 \\times 57$, cả hai tích đều có chung thừa số $8$, còn $43 + 57 = 100$ là số tròn trăm.",
@@ -5419,15 +5311,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$5 \\times 18 + 5 \\times 82$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$5 \\times 18 + 5 \\times 82 =$",
-          "correctAnswer": "500",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$5 \\times 18 + 5 \\times 82 = 5 \\times (18 + 82) = 5 \\times 100 = 500$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $5 \\times 18 + 5 \\times 82$, cả hai tích đều có chung thừa số $5$, còn $18 + 82 = 100$ là số tròn trăm.",
@@ -5775,15 +5658,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$9 \\times 24 + 9 \\times 76$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$9 \\times 24 + 9 \\times 76 =$",
-          "correctAnswer": "900",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$9 \\times 24 + 9 \\times 76 = 9 \\times (24 + 76) = 9 \\times 100 = 900$.",
       "essayGuideReference": {
         "step1Analysis": "Quan sát biểu thức $9 \\times 24 + 9 \\times 76$, cả hai tích đều có chung thừa số $9$, còn $24 + 76 = 100$ là số tròn trăm.",
@@ -6103,15 +5977,6 @@
       "lessonId": "toan-bai-phep-tinh",
       "kind": "essay",
       "prompt": "Câu 9. Tính bằng cách thuận tiện:\n$125 \\times 7 + 125 \\times 3$",
-      "blanks": [
-        {
-          "id": "ans",
-          "prefix": "$125 \\times 7 + 125 \\times 3 =$",
-          "correctAnswer": "1 250",
-          "answerMode": "number",
-          "placeholder": "Nhập kết quả..."
-        }
-      ],
       "explanation": "$125 \\times 7 + 125 \\times 3 = 125 \\times (7 + 3) = 125 \\times 10 = 1\\,250$.",
       "essayGuideReference": {
         "step1Analysis": "Hai tích đều có chung thừa số $125$, còn $7 + 3 = 10$ là số tròn chục rất dễ nhân nhẩm.",

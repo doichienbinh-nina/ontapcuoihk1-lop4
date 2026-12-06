@@ -1221,7 +1221,11 @@ export function QuizArena({
                       rows={5}
                       value={currentAnswer?.essayText ?? ''}
                       onChange={(e) => handleEssayInputChange(e.target.value)}
-                      placeholder="Nhập lời giải, phép tính hoặc đoạn văn của em vào đây..."
+                      placeholder={
+                        currentQuestion.prompt.toLowerCase().includes('thuận tiện')
+                          ? 'Trình bày đầy đủ từng bước tính bằng cách thuận tiện (ví dụ: = a × (b + c) = ...) để chấm đúng thang điểm ma trận...'
+                          : 'Nhập lời giải, phép tính hoặc đoạn văn của em vào đây...'
+                      }
                       className="w-full rounded-2xl border-2 border-[#BBD9F5] bg-white px-4 py-3 text-base text-[#0F2440] placeholder:text-[#8BA5BF] focus:border-[#0284C7] focus:outline-none transition-colors"
                     />
                     {essayValidationMsg && (
