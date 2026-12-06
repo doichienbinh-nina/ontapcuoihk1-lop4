@@ -14,11 +14,21 @@ import { PipiMascot } from './SkyLabArt';
 
 interface AdminDashboardProps {
   bank: QuestionBankData;
+  adminToken: string | null;
+  onAdminTokenChange: (nextToken: string | null) => void;
   onBankUpdated: (nextBank: QuestionBankData) => void;
   onBackHome: () => void;
 }
 
-const TOKEN_STORAGE_KEY = 'skylab_owner_token';
+async function safeReadJson<T = Record<string, unknown>>(res: Response): Promise<T | null> {
+  const text = await res.text();
+  if (!text.trim()) return null;
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    return null;
+  }
+}
 
 const DIAGRAM_OPTIONS: Array<{ value: '' | DiagramType; label: string }> = [
   { value: '', label: 'Không có hình vẽ' },
@@ -36,15 +46,17 @@ const DIAGRAM_OPTIONS: Array<{ value: '' | DiagramType; label: string }> = [
 
 export function AdminDashboard({
   bank,
+  adminToken,
+  onAdminTokenChange,
   onBankUpdated,
   onBackHome,
 }: AdminDashboardProps) {
-  const [token, setToken] = useState<string | null>(() =>
-    typeof window !== 'undefined' ? sessionStorage.getItem(TOKEN_STORAGE_KEY) : null
-  );
+  const token = adminToken;
   const [isOwner, setIsOwner] = useState(false);
+  const [authConfigured, setAuthConfigured] = useState<boolean>(true);
   const [verifying, setVerifying] = useState(true);
   const [passcode, setPasscode] = useState('');
+  const [confirmPasscode, setConfirmPasscode] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
   const [loginBusy, setLoginBusy] = useState(false);
 
@@ -83,30 +95,42 @@ export function AdminDashboard({
   const [filterSubject, setFilterSubject] = useState<'all' | SubjectId>('all');
 
   useEffect(() => {
-    const verify = async () => {
-      if (!token) {
-        setIsOwner(false);
-        setVerifying(false);
-        return;
-      }
+    let cancelled = false;
+    const checkStatusAndSession = async () => {
       try {
-        const res = await fetch('/api/admin/verify', {
+        const statusRes = await fetch('/api/admin/status');
+        const statusData = await safeReadJson<{ configured?: boolean }>(statusRes);
+        if (!cancelled && statusRes.ok && statusData && typeof statusData.configured === 'boolean') {
+          setAuthConfigured(statusData.configured);
+        }
+
+        if (!token) {
+          if (!cancelled) setIsOwner(false);
+          return;
+        }
+
+        const verifyRes = await fetch('/api/admin/verify', {
           headers: { Authorization: `Bearer ${token}` },
         });
-        const data = await res.json();
-        setIsOwner(Boolean(data.authenticated));
-        if (!data.authenticated) {
-          sessionStorage.removeItem(TOKEN_STORAGE_KEY);
-          setToken(null);
+        const verifyData = await safeReadJson<{ authenticated?: boolean }>(verifyRes);
+        const authed = Boolean(verifyRes.ok && verifyData?.authenticated);
+        if (!cancelled) {
+          setIsOwner(authed);
+          if (!authed) {
+            onAdminTokenChange(null);
+          }
         }
       } catch {
-        setIsOwner(false);
+        if (!cancelled) setIsOwner(false);
       } finally {
-        setVerifying(false);
+        if (!cancelled) setVerifying(false);
       }
     };
-    verify();
-  }, [token]);
+    checkStatusAndSession();
+    return () => {
+      cancelled = true;
+    };
+  }, [token, onAdminTokenChange]);
 
   // Keep subject-scoped dropdowns synced
   useEffect(() => {
@@ -117,6 +141,50 @@ export function AdminDashboard({
     setMTopicId(topics[0]?.id ?? '');
     setMLessonId(lessons[0]?.id ?? '');
   }, [mSubject, bank.examSets, bank.topics, bank.lessons]);
+
+  const handleSetup = async (e: FormEvent) => {
+    e.preventDefault();
+    setAuthError(null);
+    const trimmed = passcode.trim();
+    if (trimmed.length < 8) {
+      setAuthError('Mật mã quản trị cần có ít nhất 8 ký tự.');
+      return;
+    }
+    if (trimmed !== confirmPasscode.trim()) {
+      setAuthError('Mật mã xác nhận không khớp.');
+      return;
+    }
+    setLoginBusy(true);
+    try {
+      const res = await fetch('/api/admin/setup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ passcode: trimmed, confirmPasscode: confirmPasscode.trim() }),
+      });
+      const data = await safeReadJson<{ token?: string; error?: string }>(res);
+      if (!data) {
+        throw new Error('Máy chủ quản trị tạm thời không phản hồi. Vui lòng thử lại sau giây lát.');
+      }
+      if (!res.ok) {
+        if (res.status === 403) {
+          setAuthConfigured(true);
+        }
+        throw new Error(data.error || 'Thiết lập mật mã không thành công.');
+      }
+      if (!data.token) {
+        throw new Error('Không nhận được phiên xác thực từ máy chủ.');
+      }
+      setAuthConfigured(true);
+      onAdminTokenChange(data.token);
+      setIsOwner(true);
+      setPasscode('');
+      setConfirmPasscode('');
+    } catch (err: unknown) {
+      setAuthError(err instanceof Error ? err.message : 'Lỗi thiết lập mật mã chủ sở hữu.');
+    } finally {
+      setLoginBusy(false);
+    }
+  };
 
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
@@ -132,12 +200,20 @@ export function AdminDashboard({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode }),
       });
-      const data = await res.json();
+      const data = await safeReadJson<{ token?: string; error?: string; needsSetup?: boolean }>(res);
+      if (!data) {
+        throw new Error('Máy chủ quản trị tạm thời không phản hồi. Vui lòng thử lại sau giây lát.');
+      }
       if (!res.ok) {
+        if (data.needsSetup) {
+          setAuthConfigured(false);
+        }
         throw new Error(data.error || 'Đăng nhập không thành công.');
       }
-      sessionStorage.setItem(TOKEN_STORAGE_KEY, data.token);
-      setToken(data.token);
+      if (!data.token) {
+        throw new Error('Không nhận được phiên xác thực từ máy chủ.');
+      }
+      onAdminTokenChange(data.token);
       setIsOwner(true);
       setPasscode('');
     } catch (err: unknown) {
@@ -154,8 +230,7 @@ export function AdminDashboard({
         headers: { Authorization: `Bearer ${token}` },
       }).catch(() => {});
     }
-    sessionStorage.removeItem(TOKEN_STORAGE_KEY);
-    setToken(null);
+    onAdminTokenChange(null);
     setIsOwner(false);
   };
 
@@ -181,8 +256,21 @@ export function AdminDashboard({
         headers: { Authorization: `Bearer ${token}` },
         body: formData,
       });
-      const data = await res.json();
-      if (!res.ok) {
+      const data = await safeReadJson<{
+        bank?: QuestionBankData;
+        examSet?: { title: string };
+        addedCount?: number;
+        error?: string;
+      }>(res);
+      if (!data) {
+        throw new Error('Máy chủ tạm thời không phản hồi khi tải tệp. Vui lòng thử lại.');
+      }
+      if (res.status === 401) {
+        onAdminTokenChange(null);
+        setIsOwner(false);
+        throw new Error(data.error || 'Phiên quản trị đã hết hạn. Vui lòng đăng nhập lại.');
+      }
+      if (!res.ok || !data.bank || !data.examSet) {
         throw new Error(data.error || 'Không thể xử lý tệp tải lên.');
       }
       onBankUpdated(data.bank);
@@ -190,7 +278,7 @@ export function AdminDashboard({
       setUploadTitle('');
       setUploadStatus({
         type: 'ok',
-        text: `Đã tạo bộ đề “${data.examSet.title}” và thêm thành công ${data.addedCount} câu hỏi vào ngân hàng!`,
+        text: `Đã tạo bộ đề “${data.examSet.title}” và thêm thành công ${data.addedCount ?? 0} câu hỏi vào ngân hàng!`,
       });
     } catch (err: unknown) {
       setUploadStatus({
@@ -247,8 +335,16 @@ export function AdminDashboard({
           difficulty: 'co-ban',
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
+      const data = await safeReadJson<{ bank?: QuestionBankData; error?: string }>(res);
+      if (!data) {
+        throw new Error('Máy chủ tạm thời không phản hồi. Vui lòng thử lại.');
+      }
+      if (res.status === 401) {
+        onAdminTokenChange(null);
+        setIsOwner(false);
+        throw new Error(data.error || 'Phiên quản trị đã hết hạn. Vui lòng đăng nhập lại.');
+      }
+      if (!res.ok || !data.bank) {
         throw new Error(data.error || 'Không thể lưu câu hỏi mới.');
       }
       onBankUpdated(data.bank);
@@ -278,8 +374,13 @@ export function AdminDashboard({
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
-      const data = await res.json();
-      if (res.ok && data.bank) {
+      const data = await safeReadJson<{ bank?: QuestionBankData }>(res);
+      if (res.status === 401) {
+        onAdminTokenChange(null);
+        setIsOwner(false);
+        return;
+      }
+      if (res.ok && data?.bank) {
         onBankUpdated(data.bank);
       }
     } catch {
@@ -299,7 +400,7 @@ export function AdminDashboard({
     );
   }
 
-  // OWNER-ONLY GATE
+  // OWNER-ONLY GATE (First-run claim OR Locked login — zero leaked passcodes or hints)
   if (!isOwner) {
     return (
       <section className="relative z-10 max-w-lg mx-auto px-4 py-10">
@@ -308,61 +409,125 @@ export function AdminDashboard({
             <PipiMascot mood="idle" size={76} />
             <div>
               <h1 className="font-display font-extrabold text-2xl text-[#0F2440]">
-                Khu vực Quản trị Chủ sở hữu
+                {authConfigured
+                  ? 'Khu vực Quản trị Chủ sở hữu'
+                  : 'Thiết lập Mật mã Chủ sở hữu'}
               </h1>
               <p className="text-sm text-[#4B6B8A]">
-                Chỉ chủ sở hữu (Fb Sương Bạch) mới có quyền cập nhật ngân hàng câu hỏi và tải bộ đề PDF/Word.
+                {authConfigured
+                  ? 'Chỉ chủ sở hữu (Fb Sương Bạch) mới có quyền cập nhật ngân hàng câu hỏi và tải bộ đề PDF/Word.'
+                  : 'Tạo mật mã bí mật lần đầu để bảo vệ khu vực quản trị (chỉ thực hiện một lần duy nhất).'}
               </p>
             </div>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label
-                htmlFor="owner-passcode"
-                className="block text-sm font-bold text-[#0F2440] mb-1.5"
-              >
-                Mật mã chủ sở hữu
-              </label>
-              <input
-                id="owner-passcode"
-                type="password"
-                value={passcode}
-                onChange={(e) => setPasscode(e.target.value)}
-                placeholder="Nhập mật mã quản trị..."
-                className="w-full rounded-xl border-2 border-[#BBD9F5] bg-white px-4 py-2.5 text-base text-[#0F2440] focus:border-[#0284C7] focus:outline-none"
-                autoComplete="current-password"
-              />
-              <p className="mt-1.5 text-xs text-[#5B7A99]">
-                Mật mã mặc định cho chủ sở hữu khi cài đặt ban đầu:{' '}
-                <code className="font-mono font-bold text-[#0369A1]">suongbach2026</code> (có thể đổi bằng biến môi trường <code className="font-mono">ADMIN_PASSCODE</code>).
-              </p>
-            </div>
+          {!authConfigured ? (
+            <form onSubmit={handleSetup} className="space-y-4">
+              <div>
+                <label
+                  htmlFor="owner-setup-passcode"
+                  className="block text-sm font-bold text-[#0F2440] mb-1.5"
+                >
+                  Tạo mật mã chủ sở hữu (tối thiểu 8 ký tự)
+                </label>
+                <input
+                  id="owner-setup-passcode"
+                  type="password"
+                  value={passcode}
+                  onChange={(e) => setPasscode(e.target.value)}
+                  placeholder="Nhập mật mã quản trị mới..."
+                  className="w-full rounded-xl border-2 border-[#BBD9F5] bg-white px-4 py-2.5 text-base text-[#0F2440] focus:border-[#0284C7] focus:outline-none"
+                  autoComplete="new-password"
+                />
+              </div>
 
-            {authError && (
-              <p className="text-sm font-semibold text-[#BE123C]" role="alert">
-                {authError}
-              </p>
-            )}
+              <div>
+                <label
+                  htmlFor="owner-setup-confirm"
+                  className="block text-sm font-bold text-[#0F2440] mb-1.5"
+                >
+                  Xác nhận mật mã chủ sở hữu
+                </label>
+                <input
+                  id="owner-setup-confirm"
+                  type="password"
+                  value={confirmPasscode}
+                  onChange={(e) => setConfirmPasscode(e.target.value)}
+                  placeholder="Nhập lại mật mã quản trị..."
+                  className="w-full rounded-xl border-2 border-[#BBD9F5] bg-white px-4 py-2.5 text-base text-[#0F2440] focus:border-[#0284C7] focus:outline-none"
+                  autoComplete="new-password"
+                />
+              </div>
 
-            <div className="flex items-center gap-3 pt-1">
-              <button
-                type="submit"
-                disabled={loginBusy}
-                className="skylab-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-bold text-sm cursor-pointer"
-              >
-                <Lock className="w-4 h-4" />
-                <span>{loginBusy ? 'Đang xác thực...' : 'Mở khóa quản trị'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={onBackHome}
-                className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#F0F8FF] text-[#2A507A] font-semibold text-sm border-2 border-[#CBE0F5] cursor-pointer"
-              >
-                Quay lại
-              </button>
-            </div>
-          </form>
+              {authError && (
+                <p className="text-sm font-semibold text-[#BE123C]" role="alert">
+                  {authError}
+                </p>
+              )}
+
+              <div className="flex items-center gap-3 pt-1">
+                <button
+                  type="submit"
+                  disabled={loginBusy}
+                  className="skylab-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-bold text-sm cursor-pointer disabled:opacity-60"
+                >
+                  <Lock className="w-4 h-4" />
+                  <span>{loginBusy ? 'Đang thiết lập...' : 'Thiết lập & Mở khóa'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onBackHome}
+                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#F0F8FF] text-[#2A507A] font-semibold text-sm border-2 border-[#CBE0F5] cursor-pointer"
+                >
+                  Quay lại
+                </button>
+              </div>
+            </form>
+          ) : (
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div>
+                <label
+                  htmlFor="owner-passcode"
+                  className="block text-sm font-bold text-[#0F2440] mb-1.5"
+                >
+                  Mật mã chủ sở hữu
+                </label>
+                <input
+                  id="owner-passcode"
+                  type="password"
+                  value={passcode}
+                  onChange={(e) => setPasscode(e.target.value)}
+                  placeholder="Nhập mật mã quản trị..."
+                  className="w-full rounded-xl border-2 border-[#BBD9F5] bg-white px-4 py-2.5 text-base text-[#0F2440] focus:border-[#0284C7] focus:outline-none"
+                  autoComplete="current-password"
+                />
+              </div>
+
+              {authError && (
+                <p className="text-sm font-semibold text-[#BE123C]" role="alert">
+                  {authError}
+                </p>
+              )}
+
+              <div className="flex items-center gap-3 pt-1">
+                <button
+                  type="submit"
+                  disabled={loginBusy}
+                  className="skylab-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-bold text-sm cursor-pointer disabled:opacity-60"
+                >
+                  <Lock className="w-4 h-4" />
+                  <span>{loginBusy ? 'Đang xác thực...' : 'Mở khóa quản trị'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onBackHome}
+                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#F0F8FF] text-[#2A507A] font-semibold text-sm border-2 border-[#CBE0F5] cursor-pointer"
+                >
+                  Quay lại
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </section>
     );

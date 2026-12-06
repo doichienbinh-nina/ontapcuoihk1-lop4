@@ -1,34 +1,34 @@
-import type { QuestionBankData } from '../types';
+import type { QuestionBankData } from '../types.ts';
 import {
   CONG_NGHE_EXAM_SETS,
   CONG_NGHE_LESSONS,
   CONG_NGHE_QUESTIONS,
   CONG_NGHE_TOPICS,
-} from './congNgheBank';
+} from './congNgheBank.ts';
 import {
   KHOA_HOC_EXAM_SETS,
   KHOA_HOC_LESSONS,
   KHOA_HOC_QUESTIONS,
   KHOA_HOC_TOPICS,
-} from './khoaHocBank';
+} from './khoaHocBank.ts';
 import {
   LSDL_EXAM_SETS,
   LSDL_LESSONS,
   LSDL_QUESTIONS,
   LSDL_TOPICS,
-} from './lichSuDiaLyBank';
+} from './lichSuDiaLyBank.ts';
 import {
   TIENG_VIET_EXAM_SETS,
   TIENG_VIET_LESSONS,
   TIENG_VIET_QUESTIONS,
   TIENG_VIET_TOPICS,
-} from './tiengVietBank';
+} from './tiengVietBank.ts';
 import {
   TOAN_EXAM_SETS,
   TOAN_LESSONS,
   TOAN_QUESTIONS,
   TOAN_TOPICS,
-} from './toanBank';
+} from './toanBank.ts';
 
 export const SEED_QUESTION_BANK: QuestionBankData = {
   seedVersion: 9,

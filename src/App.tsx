@@ -63,11 +63,21 @@ export default function App() {
   const [session, setSession] = useState<ActiveSession | null>(null);
   const [muted, setMuted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [adminToken, setAdminToken] = useState<string | null>(null);
   const [totalStars, setTotalStars] = useState<number>(() => {
     if (typeof window === 'undefined') return 0;
     const saved = Number(localStorage.getItem(STARS_STORAGE_KEY) || '0');
     return Number.isFinite(saved) ? saved : 0;
   });
+
+  // Purge any legacy token previously saved in sessionStorage
+  useEffect(() => {
+    try {
+      sessionStorage.removeItem('skylab_owner_token');
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, []);
 
   // Sync live question bank from server API
   useEffect(() => {
@@ -852,6 +862,8 @@ export default function App() {
         {view === 'admin' && (
           <AdminDashboard
             bank={bank}
+            adminToken={adminToken}
+            onAdminTokenChange={setAdminToken}
             onBankUpdated={setBank}
             onBackHome={() => setView('home')}
           />

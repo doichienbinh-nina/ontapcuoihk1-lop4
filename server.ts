@@ -1,4 +1,3 @@
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import dotenv from 'dotenv';
@@ -6,55 +5,20 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import mammoth from 'mammoth';
 import multer from 'multer';
-import { createServer as createViteServer } from 'vite';
-import { SEED_QUESTION_BANK } from './src/data/seedQuestionBank';
-import type { ExamSet, Question, QuestionBankData, SubjectId } from './src/types';
+import { SEED_QUESTION_BANK } from './src/data/seedQuestionBank.ts';
+import type { ExamSet, Question, QuestionBankData, SubjectId } from './src/types.ts';
+import { createAdminAuthManager } from './src/utils/adminAuth.ts';
 
 dotenv.config();
 
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const DATA_FILE = path.join(DATA_DIR, 'question-bank.json');
-const ADMIN_PASSCODE = process.env.ADMIN_PASSCODE || 'suongbach2026';
-const SESSION_SECRET =
-  process.env.ADMIN_SESSION_SECRET || 'skylab-grade4-owner-hmac-secret-2026';
+const ADMIN_AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
 
-// In-memory store for valid active tokens (plus HMAC verification so restarts stay predictable)
-const activeSessions = new Set<string>();
-
-function createSessionToken(): string {
-  const issuedAt = Date.now().toString();
-  const nonce = crypto.randomBytes(12).toString('hex');
-  const payload = `owner:${issuedAt}:${nonce}`;
-  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('hex');
-  const token = Buffer.from(`${payload}:${sig}`).toString('base64url');
-  activeSessions.add(token);
-  return token;
-}
-
-function verifySessionToken(token: string | undefined): boolean {
-  if (!token) return false;
-  if (activeSessions.has(token)) return true;
-  try {
-    const decoded = Buffer.from(token, 'base64url').toString('utf8');
-    const parts = decoded.split(':');
-    if (parts.length !== 4 || parts[0] !== 'owner') return false;
-    const payload = `${parts[0]}:${parts[1]}:${parts[2]}`;
-    const expectedSig = crypto
-      .createHmac('sha256', SESSION_SECRET)
-      .update(payload)
-      .digest('hex');
-    const providedBuf = Buffer.from(parts[3], 'utf8');
-    const expectedBuf = Buffer.from(expectedSig, 'utf8');
-    if (providedBuf.length !== expectedBuf.length) return false;
-    if (!crypto.timingSafeEqual(providedBuf, expectedBuf)) return false;
-    const issuedAt = Number(parts[1]);
-    // Valid for 12 hours
-    return Number.isFinite(issuedAt) && Date.now() - issuedAt < 12 * 60 * 60 * 1000;
-  } catch {
-    return false;
-  }
-}
+const adminAuth = createAdminAuthManager({
+  authFilePath: ADMIN_AUTH_FILE,
+});
 
 function extractBearer(req: Request): string | undefined {
   const header = req.headers.authorization;
@@ -64,7 +28,7 @@ function extractBearer(req: Request): string | undefined {
 
 function requireOwner(req: Request, res: Response, next: NextFunction): void {
   const token = extractBearer(req);
-  if (!verifySessionToken(token)) {
+  if (!adminAuth.verifySessionToken(token)) {
     res.status(401).json({
       error: 'Chỉ chủ sở hữu mới có quyền truy cập khu vực quản trị.',
     });
@@ -147,6 +111,7 @@ const VALID_SUBJECTS: SubjectId[] = [
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '4mb' }));
 
   // 1. Public Question Bank API
@@ -155,38 +120,83 @@ async function startServer() {
     res.json(bank);
   });
 
-  // 2. Owner-only Admin Auth APIs
+  // 2. Owner-only Admin Auth APIs (no hardcoded passcodes; server-verified only)
+  app.get('/api/admin/status', (_req, res) => {
+    res.json({ configured: adminAuth.isConfigured() });
+  });
+
+  app.post('/api/admin/setup', (req, res) => {
+    const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode : '';
+    const confirmPasscode =
+      typeof req.body?.confirmPasscode === 'string' ? req.body.confirmPasscode : '';
+
+    if (passcode.trim() !== confirmPasscode.trim()) {
+      res.status(400).json({ error: 'Mật mã xác nhận không khớp.' });
+      return;
+    }
+
+    try {
+      const result = adminAuth.claimInitialPasscode(passcode);
+      if (!result.ok) {
+        res.status(result.status).json({ error: result.error });
+        return;
+      }
+      const token = adminAuth.createSessionToken();
+      res.status(201).json({ token, ownerName: 'Fb Sương Bạch' });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Unknown error';
+      console.error('Admin Setup Error:', msg);
+      res.status(500).json({ error: 'Không thể lưu thiết lập mật mã quản trị lúc này.' });
+    }
+  });
+
   app.post('/api/admin/login', (req, res) => {
+    const clientKey = req.ip || 'unknown';
+    const rateCheck = adminAuth.checkRateLimit(clientKey);
+    if (!rateCheck.allowed) {
+      res.status(429).json({
+        error: 'Thử sai mật mã quá nhiều lần. Vui lòng đợi ít phút rồi thử lại.',
+      });
+      return;
+    }
+
+    if (!adminAuth.isConfigured()) {
+      res.status(409).json({
+        error: 'Chủ sở hữu chưa thiết lập mật mã quản trị. Vui lòng hoàn tất thiết lập lần đầu.',
+        needsSetup: true,
+      });
+      return;
+    }
+
     const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode.trim() : '';
     if (!passcode) {
       res.status(400).json({ error: 'Vui lòng nhập mật mã chủ sở hữu.' });
       return;
     }
-    const inputBuf = Buffer.from(passcode, 'utf8');
-    const targetBuf = Buffer.from(ADMIN_PASSCODE, 'utf8');
-    const valid =
-      inputBuf.length === targetBuf.length && crypto.timingSafeEqual(inputBuf, targetBuf);
 
+    const valid = adminAuth.verifyPasscode(passcode);
     if (!valid) {
+      adminAuth.recordFailedAttempt(clientKey);
       res.status(403).json({
         error: 'Mật mã không đúng. Chỉ chủ sở hữu mới được vào khu vực quản trị.',
       });
       return;
     }
 
-    const token = createSessionToken();
+    adminAuth.clearFailedAttempts(clientKey);
+    const token = adminAuth.createSessionToken();
     res.json({ token, ownerName: 'Fb Sương Bạch' });
   });
 
   app.get('/api/admin/verify', (req, res) => {
     const token = extractBearer(req);
-    const authenticated = verifySessionToken(token);
+    const authenticated = adminAuth.verifySessionToken(token);
     res.json({ authenticated, ownerName: authenticated ? 'Fb Sương Bạch' : null });
   });
 
   app.post('/api/admin/logout', (req, res) => {
     const token = extractBearer(req);
-    if (token) activeSessions.delete(token);
+    adminAuth.revokeSessionToken(token);
     res.json({ ok: true });
   });
 
@@ -641,8 +651,24 @@ Trích xuất tối đa 15 câu hỏi tiêu biểu rõ ràng nhất từ tài li
     res.status(201).json({ examSet: newSet, bank });
   });
 
+  // Catch-all JSON 404 & error handler for /api/* so API routes never leak HTML
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'Đường dẫn API không tồn tại.' });
+  });
+
+  app.use('/api', (err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    if (err instanceof SyntaxError && 'body' in err) {
+      res.status(400).json({ error: 'Dữ liệu gửi lên không hợp lệ.' });
+      return;
+    }
+    const msg = err instanceof Error ? err.message : 'Lỗi máy chủ nội bộ.';
+    console.error('API Error:', msg);
+    res.status(500).json({ error: 'Đã xảy ra lỗi khi xử lý yêu cầu. Vui lòng thử lại.' });
+  });
+
   // Vite middleware in development; static dist in production
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
