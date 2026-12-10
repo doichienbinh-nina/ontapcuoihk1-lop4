@@ -6,14 +6,14 @@ export const TIENG_ANH_TOPICS: TopicItem[] = [
     subjectId: 'tieng-anh',
     title: 'Vocabulary & Spelling (Từ vựng & Chính tả)',
     description:
-      'Quốc gia, giờ giấc, các ngày trong tuần, môn học, hoạt động thường ngày và chính tả (Part 1, 4, 5, 6, 8, 9, 19, 22).',
+      'Ghép tên quốc gia, điền chữ cái thiếu, tìm từ khác loại và sắp xếp chữ cái tạo từ (Part 1, 6, 8, 9, 19).',
   },
   {
     id: 'ta-topic-grammar',
     subjectId: 'tieng-anh',
     title: 'Grammar & Sentence Structure (Ngữ pháp & Cấu trúc câu)',
     description:
-      'Sắp xếp câu, dịch câu, trắc nghiệm ngữ pháp, to be, số ít/số nhiều, quá khứ was/were và sửa lỗi sai (Part 2, 3, 7, 13, 14, 15, 18, 20, 21, 23, 25).',
+      'Sắp xếp câu, dịch Anh – Việt, trắc nghiệm ngữ pháp, to be, số ít/số nhiều và sửa lỗi sai (Part 2, 3, 7, 13, 14, 15, 18, 20, 21, 25).',
   },
   {
     id: 'ta-topic-reading',
@@ -27,7 +27,7 @@ export const TIENG_ANH_TOPICS: TopicItem[] = [
     subjectId: 'tieng-anh',
     title: 'Look & Comprehend (Quan sát tranh đề cương)',
     description:
-      'Nhìn hình gốc trong đề cương để hoàn thành câu, đánh số tranh, chọn was/were và đánh dấu ✓ / × (Part 1, 4, 5, 10, 22, 23, 24).',
+      'Xem và vẽ giờ đồng hồ, nhìn tranh điền câu, đánh số tranh, chọn was/were và đánh dấu ✓ / × (Part 4, 5, 10, 22, 23, 24).',
   },
 ];
 

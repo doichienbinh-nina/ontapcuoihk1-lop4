@@ -45,9 +45,29 @@ export function SummaryView({
   onBackHome,
 }: SummaryViewProps) {
   const [fireworkReplayNonce, setFireworkReplayNonce] = useState(0);
+  const [rowFilter, setRowFilter] = useState<'all' | 'wrong' | 'essay'>('all');
   const sortedRows = buildSortedSummaryRows(questions, answers, shownOptionsMap);
   const stats = computeSessionStats(questions, answers);
   const wrongRowsCount = sortedRows.filter((r) => r.status === 'wrong').length;
+  const essayRowsCount = sortedRows.filter((r) => r.status === 'essay').length;
+
+  const isTiengVietDualScale =
+    questions.length === 11 &&
+    questions[0]?.subjectId === 'tieng-viet' &&
+    stats.maxMatrixPoints === 18;
+  const tvReadingStats = isTiengVietDualScale
+    ? computeSessionStats(questions.slice(0, 10), answers)
+    : null;
+  const tvWritingStats = isTiengVietDualScale
+    ? computeSessionStats(questions.slice(10), answers)
+    : null;
+
+  const visibleRows =
+    rowFilter === 'wrong'
+      ? sortedRows.filter((r) => r.status === 'wrong')
+      : rowFilter === 'essay'
+        ? sortedRows.filter((r) => r.status === 'essay')
+        : sortedRows;
 
   useEffect(() => {
     if (stats.isPerfectScore) {
@@ -127,7 +147,9 @@ export function SummaryView({
                     className="ml-2 text-base font-extrabold text-[#0369A1] tabular-nums"
                     data-testid="summary-matrix-score"
                   >
-                    {earnedFormatted} / {maxFormatted} điểm ma trận
+                    {isTiengVietDualScale && tvReadingStats && tvWritingStats
+                      ? `Đọc & LTVC ${formatMatrixPoints(tvReadingStats.earnedMatrixPoints)}/8đ · Viết ${formatMatrixPoints(tvWritingStats.earnedMatrixPoints)}/10đ`
+                      : `${earnedFormatted} / ${maxFormatted} điểm ma trận`}
                   </span>
                   <span className="text-sm font-semibold text-[#5B7A99] tabular-nums">
                     ({stats.accuracyPercent}%)
@@ -181,54 +203,91 @@ export function SummaryView({
         {/* Clean Unboxed Matrix KPI Strip */}
         <div
           className={`mt-6 pt-5 border-t grid grid-cols-2 ${
-            stats.mcqTotal > 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+            isTiengVietDualScale
+              ? 'lg:grid-cols-3'
+              : stats.mcqTotal > 0
+                ? 'lg:grid-cols-4'
+                : 'lg:grid-cols-3'
           } gap-4 tabular-nums ${
             stats.isPerfectScore ? 'border-[#FDE68A]' : 'border-[#E1EEF9]'
           }`}
         >
-          <div>
-            <p className="text-xs font-medium text-[#5B7A99]">Tổng điểm theo ma trận</p>
-            <p className="font-display font-extrabold text-2xl text-[#0369A1]">
-              {earnedFormatted} / {maxFormatted} đ
-            </p>
-          </div>
-          {stats.mcqTotal > 0 && (
-            <div>
-              <p className="text-xs font-medium text-[#5B7A99]">
-                Phần Trắc nghiệm ({stats.mcqCorrect}/{stats.mcqTotal} câu)
-              </p>
-              <p className="font-display font-extrabold text-2xl text-[#059669]">
-                {formatMatrixPoints(stats.mcqEarnedMatrix)} / {formatMatrixPoints(stats.mcqMaxMatrix)} đ
-              </p>
-            </div>
+          {isTiengVietDualScale && tvReadingStats && tvWritingStats ? (
+            <>
+              <div>
+                <p className="text-xs font-medium text-[#5B7A99]">
+                  Phần A-II · Đọc hiểu &amp; LTVC
+                </p>
+                <p className="font-display font-extrabold text-2xl text-[#0369A1]">
+                  {formatMatrixPoints(tvReadingStats.earnedMatrixPoints)} / 8 đ
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-[#5B7A99]">
+                  Phần B · Kiểm tra Viết (Tập làm văn)
+                </p>
+                <p className="font-display font-extrabold text-2xl text-[#D97706]">
+                  {formatMatrixPoints(tvWritingStats.earnedMatrixPoints)} / 10 đ
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-[#5B7A99]">Câu sai cần ôn lại</p>
+                <p
+                  className={`font-display font-extrabold text-2xl ${
+                    wrongRowsCount > 0 ? 'text-[#E11D48]' : 'text-[#059669]'
+                  }`}
+                >
+                  {wrongRowsCount} câu
+                </p>
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <p className="text-xs font-medium text-[#5B7A99]">Tổng điểm theo ma trận</p>
+                <p className="font-display font-extrabold text-2xl text-[#0369A1]">
+                  {earnedFormatted} / {maxFormatted} đ
+                </p>
+              </div>
+              {stats.mcqTotal > 0 && (
+                <div>
+                  <p className="text-xs font-medium text-[#5B7A99]">
+                    Phần Trắc nghiệm ({stats.mcqCorrect}/{stats.mcqTotal} câu)
+                  </p>
+                  <p className="font-display font-extrabold text-2xl text-[#059669]">
+                    {formatMatrixPoints(stats.mcqEarnedMatrix)} / {formatMatrixPoints(stats.mcqMaxMatrix)} đ
+                  </p>
+                </div>
+              )}
+              <div>
+                <p className="text-xs font-medium text-[#5B7A99]">
+                  {stats.mcqTotal > 0
+                    ? `Phần Tự luận (${stats.essayCompleted}/${stats.essayTotal} câu)`
+                    : `Đã hoàn thành (${stats.essayCompleted}/${stats.essayTotal} bài)`}
+                </p>
+                <p className="font-display font-extrabold text-2xl text-[#D97706]">
+                  {formatMatrixPoints(stats.essayEarnedMatrix)} /{' '}
+                  {formatMatrixPoints(stats.essayMaxMatrix)} đ
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-[#5B7A99]">Câu sai cần ôn lại</p>
+                <p
+                  className={`font-display font-extrabold text-2xl ${
+                    wrongRowsCount > 0 ? 'text-[#E11D48]' : 'text-[#059669]'
+                  }`}
+                >
+                  {wrongRowsCount} câu
+                </p>
+              </div>
+            </>
           )}
-          <div>
-            <p className="text-xs font-medium text-[#5B7A99]">
-              {stats.mcqTotal > 0
-                ? `Phần Tự luận (${stats.essayCompleted}/${stats.essayTotal} câu)`
-                : `Đã hoàn thành (${stats.essayCompleted}/${stats.essayTotal} bài)`}
-            </p>
-            <p className="font-display font-extrabold text-2xl text-[#D97706]">
-              {formatMatrixPoints(stats.essayEarnedMatrix)} /{' '}
-              {formatMatrixPoints(stats.essayMaxMatrix)} đ
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-medium text-[#5B7A99]">Câu sai cần ôn lại</p>
-            <p
-              className={`font-display font-extrabold text-2xl ${
-                wrongRowsCount > 0 ? 'text-[#E11D48]' : 'text-[#059669]'
-              }`}
-            >
-              {wrongRowsCount} câu
-            </p>
-          </div>
         </div>
       </div>
 
       {/* QUESTION-BY-QUESTION SUMMARY TABLE — WRONG ANSWERS ALWAYS ON TOP */}
       <div className="skylab-panel rounded-3xl p-5 sm:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
           <div>
             <h2 className="font-display font-bold text-xl text-[#0F2440]">
               Bảng tổng kết từng câu theo ma trận
@@ -239,9 +298,63 @@ export function SummaryView({
                 : 'Tuyệt vời! Em không làm sai câu nào trong lượt này.'}
             </p>
           </div>
-          <p className="text-xs text-[#5B7A99]">
-            Khi nhấn “Luyện lại từ đầu”, thứ tự A/B/C/D sẽ đổi mới hoàn toàn.
-          </p>
+
+          <div
+            role="tablist"
+            aria-label="Lọc bảng tổng kết"
+            className="flex items-center gap-1 p-1 rounded-xl bg-[#EEF6FF] border border-[#CBE0F5] self-start md:self-auto shrink-0"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={rowFilter === 'all'}
+              onClick={() => {
+                soundFx.click();
+                setRowFilter('all');
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                rowFilter === 'all'
+                  ? 'bg-[#0284C7] text-white shadow-xs'
+                  : 'text-[#2A507A] hover:text-[#0F2440]'
+              }`}
+            >
+              Tất cả ({sortedRows.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={rowFilter === 'wrong'}
+              onClick={() => {
+                soundFx.click();
+                setRowFilter('wrong');
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                rowFilter === 'wrong'
+                  ? 'bg-[#E11D48] text-white shadow-xs'
+                  : 'text-[#2A507A] hover:text-[#0F2440]'
+              }`}
+            >
+              Câu sai ({wrongRowsCount})
+            </button>
+            {essayRowsCount > 0 && (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={rowFilter === 'essay'}
+                onClick={() => {
+                  soundFx.click();
+                  setRowFilter('essay');
+                }}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                  rowFilter === 'essay'
+                    ? 'bg-[#D97706] text-white shadow-xs'
+                    : 'text-[#2A507A] hover:text-[#0F2440]'
+                }`}
+              >
+                Tự luận ({essayRowsCount})
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="overflow-x-auto">
@@ -260,7 +373,14 @@ export function SummaryView({
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E8F2FC] text-sm">
-              {sortedRows.map((row) => {
+              {visibleRows.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="py-8 text-center text-sm text-[#4B6B8A]">
+                    Không có câu nào thuộc mục lọc này.
+                  </td>
+                </tr>
+              ) : (
+                visibleRows.map((row) => {
                 const isWrong = row.status === 'wrong';
                 const isCorrect = row.status === 'correct';
                 const isEssay = row.status === 'essay';
@@ -495,7 +615,8 @@ export function SummaryView({
                     </td>
                   </tr>
                 );
-              })}
+                })
+              )}
             </tbody>
           </table>
         </div>

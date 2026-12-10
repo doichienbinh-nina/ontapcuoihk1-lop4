@@ -13,7 +13,7 @@ export const TOAN_TOPICS: TopicItem[] = [
     subjectId: 'toan',
     title: 'Hình học & Đại lượng đo lường',
     description:
-      'Nhận diện góc nhọn, góc vuông, góc tù, góc bẹt; đổi đơn vị diện tích ($\\text{m}^2$, $\\text{dm}^2$), khối lượng, thời gian và giải toán diện tích.',
+      'Nhận diện góc nhọn, góc vuông, góc tù, góc bẹt; đổi đơn vị diện tích (m², dm²), khối lượng, thời gian và giải toán diện tích.',
   },
   {
     id: 'toan-cd-thongke-xacsuat',
@@ -26,18 +26,18 @@ export const TOAN_TOPICS: TopicItem[] = [
 
 export const TOAN_LESSONS: TextbookLesson[] = [
   {
-    id: 'toan-bai-so-nhieu-chu-so',
-    subjectId: 'toan',
-    chapter: 'Chủ đề 1: Số có nhiều chữ số',
-    lessonCode: 'Bài 10 - 15',
-    title: 'Đọc, viết, hàng và lớp, so sánh và làm tròn số đến hàng nghìn',
-  },
-  {
     id: 'toan-bai-goc',
     subjectId: 'toan',
-    chapter: 'Chủ đề 2: Góc và đơn vị đo góc',
+    chapter: 'Chủ đề 1: Góc và đơn vị đo góc',
     lessonCode: 'Bài 7 - 8',
     title: 'Góc nhọn, góc vuông, góc tù, góc bẹt và đo góc',
+  },
+  {
+    id: 'toan-bai-so-nhieu-chu-so',
+    subjectId: 'toan',
+    chapter: 'Chủ đề 2: Số có nhiều chữ số',
+    lessonCode: 'Bài 10 - 15',
+    title: 'Đọc, viết, hàng và lớp, so sánh và làm tròn số đến hàng nghìn',
   },
   {
     id: 'toan-bai-don-vi-do',
@@ -70,21 +70,21 @@ export const TOAN_LESSONS: TextbookLesson[] = [
 ];
 
 export const TOAN_EXAM_SETS: ExamSet[] = [
-  { id: 'toan-de-01', subjectId: 'toan', title: 'Toán 4 – Đề số 01', subtitle: '', durationMinutes: 40, level: 'Đề số 01' },
-  { id: 'toan-de-02', subjectId: 'toan', title: 'Toán 4 – Đề số 02', subtitle: '', durationMinutes: 40, level: 'Đề số 02' },
-  { id: 'toan-de-03', subjectId: 'toan', title: 'Toán 4 – Đề số 03', subtitle: '', durationMinutes: 40, level: 'Đề số 03' },
-  { id: 'toan-de-04', subjectId: 'toan', title: 'Toán 4 – Đề số 04', subtitle: '', durationMinutes: 40, level: 'Đề số 04' },
-  { id: 'toan-de-05', subjectId: 'toan', title: 'Toán 4 – Đề số 05', subtitle: '', durationMinutes: 40, level: 'Đề số 05' },
-  { id: 'toan-de-06', subjectId: 'toan', title: 'Toán 4 – Đề số 06', subtitle: '', durationMinutes: 40, level: 'Đề số 06' },
-  { id: 'toan-de-07', subjectId: 'toan', title: 'Toán 4 – Đề số 07', subtitle: '', durationMinutes: 40, level: 'Đề số 07' },
-  { id: 'toan-de-08', subjectId: 'toan', title: 'Toán 4 – Đề số 08', subtitle: '', durationMinutes: 40, level: 'Đề số 08' },
-  { id: 'toan-de-09', subjectId: 'toan', title: 'Toán 4 – Đề số 09', subtitle: '', durationMinutes: 40, level: 'Đề số 09' },
-  { id: 'toan-de-10', subjectId: 'toan', title: 'Toán 4 – Đề số 10', subtitle: '', durationMinutes: 40, level: 'Đề số 10' },
-  { id: 'toan-de-11', subjectId: 'toan', title: 'Toán 4 – Đề số 11', subtitle: '', durationMinutes: 40, level: 'Đề số 11' },
-  { id: 'toan-de-12', subjectId: 'toan', title: 'Toán 4 – Đề số 12', subtitle: '', durationMinutes: 40, level: 'Đề số 12' },
-  { id: 'toan-de-13', subjectId: 'toan', title: 'Toán 4 – Đề số 13', subtitle: '', durationMinutes: 40, level: 'Đề số 13' },
-  { id: 'toan-de-14', subjectId: 'toan', title: 'Toán 4 – Đề số 14', subtitle: '', durationMinutes: 40, level: 'Đề số 14' },
-  { id: 'toan-de-15', subjectId: 'toan', title: 'Toán 4 – Đề số 15', subtitle: '', durationMinutes: 40, level: 'Đề số 15' },
+  { id: 'toan-de-01', subjectId: 'toan', title: 'Toán 4 – Đề số 01', subtitle: 'Số tự nhiên, Góc, Đặt tính, Đổi đơn vị & Diện tích', durationMinutes: 40, level: 'Đề số 01' },
+  { id: 'toan-de-02', subjectId: 'toan', title: 'Toán 4 – Đề số 02', subtitle: 'Số tự nhiên, Góc, Đặt tính, Đổi đơn vị & Diện tích', durationMinutes: 40, level: 'Đề số 02' },
+  { id: 'toan-de-03', subjectId: 'toan', title: 'Toán 4 – Đề số 03', subtitle: 'Số tự nhiên, Góc, Đặt tính, Đổi đơn vị & Diện tích', durationMinutes: 40, level: 'Đề số 03' },
+  { id: 'toan-de-04', subjectId: 'toan', title: 'Toán 4 – Đề số 04', subtitle: 'Số tự nhiên, Góc, Đặt tính, Đổi đơn vị & Diện tích', durationMinutes: 40, level: 'Đề số 04' },
+  { id: 'toan-de-05', subjectId: 'toan', title: 'Toán 4 – Đề số 05', subtitle: 'Số tự nhiên, Góc, Đặt tính, Đổi đơn vị & Diện tích', durationMinutes: 40, level: 'Đề số 05' },
+  { id: 'toan-de-06', subjectId: 'toan', title: 'Toán 4 – Đề số 06', subtitle: 'Số tự nhiên, Góc, Đặt tính, Đổi đơn vị & Diện tích', durationMinutes: 40, level: 'Đề số 06' },
+  { id: 'toan-de-07', subjectId: 'toan', title: 'Toán 4 – Đề số 07', subtitle: 'Số tự nhiên, Góc, Đặt tính, Đổi đơn vị & Diện tích', durationMinutes: 40, level: 'Đề số 07' },
+  { id: 'toan-de-08', subjectId: 'toan', title: 'Toán 4 – Đề số 08', subtitle: 'Số tự nhiên, Góc, Đặt tính, Đổi đơn vị & Diện tích', durationMinutes: 40, level: 'Đề số 08' },
+  { id: 'toan-de-09', subjectId: 'toan', title: 'Toán 4 – Đề số 09', subtitle: 'Số tự nhiên, Góc, Đặt tính, Đổi đơn vị & Diện tích', durationMinutes: 40, level: 'Đề số 09' },
+  { id: 'toan-de-10', subjectId: 'toan', title: 'Toán 4 – Đề số 10', subtitle: 'Số tự nhiên, Góc, Đặt tính, Đổi đơn vị & Diện tích', durationMinutes: 40, level: 'Đề số 10' },
+  { id: 'toan-de-11', subjectId: 'toan', title: 'Toán 4 – Đề số 11', subtitle: 'Số tự nhiên, Tính thuận tiện, Xác suất & Giải toán', durationMinutes: 40, level: 'Đề số 11' },
+  { id: 'toan-de-12', subjectId: 'toan', title: 'Toán 4 – Đề số 12', subtitle: 'Số tự nhiên, Tính thuận tiện, Xác suất & Giải toán', durationMinutes: 40, level: 'Đề số 12' },
+  { id: 'toan-de-13', subjectId: 'toan', title: 'Toán 4 – Đề số 13', subtitle: 'Số tự nhiên, Tính thuận tiện, Xác suất & Giải toán', durationMinutes: 40, level: 'Đề số 13' },
+  { id: 'toan-de-14', subjectId: 'toan', title: 'Toán 4 – Đề số 14', subtitle: 'Số tự nhiên, Tính thuận tiện, Xác suất & Giải toán', durationMinutes: 40, level: 'Đề số 14' },
+  { id: 'toan-de-15', subjectId: 'toan', title: 'Toán 4 – Đề số 15', subtitle: 'Số tự nhiên, Tính thuận tiện, Đổi tạ/kg & Giải toán', durationMinutes: 40, level: 'Đề số 15' },
 ];
 
 type CorrectLetter = 'A' | 'B' | 'C' | 'D';

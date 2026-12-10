@@ -37,7 +37,7 @@ import {
 } from './toanBank.ts';
 
 export const SEED_QUESTION_BANK: QuestionBankData = {
-  seedVersion: 20,
+  seedVersion: 23,
   subjects: [
     {
       id: 'toan',
@@ -71,8 +71,8 @@ export const SEED_QUESTION_BANK: QuestionBankData = {
     },
     {
       id: 'lich-su-dia-ly',
-      name: 'Lịch sử & Địa lý',
-      shortName: 'Lịch sử - Địa lý',
+      name: 'Lịch sử & Địa lí',
+      shortName: 'Lịch sử - Địa lí',
       tagline: 'Bản đồ 2025, Địa phương TP.HCM, Trung du Bắc Bộ, Đền Hùng & Thăng Long – Hà Nội',
       accentHex: '#D97706',
       darkAccentHex: '#92400E',

@@ -688,156 +688,260 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* MODE 1: EXAM SETS (Danh sách chia gọn theo số đề) */}
-                {directoryMode === 'sets' && (
-                  <div className="space-y-4">
-                    {subjectExamSets.length >= 6 && (
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <p className="text-sm font-bold text-[#2A507A] tabular-nums">
-                          Danh sách theo số đề ({filteredExamSets.length}/{subjectExamSets.length} đề)
-                        </p>
+                {/* MODE 1: EXAM SETS (Danh sách chia gọn, phân nhóm rõ ràng) */}
+                {directoryMode === 'sets' && (() => {
+                  const tvSpeakingSets =
+                    selectedSubject === 'tieng-viet'
+                      ? generalExamSets.filter((s) => s.id === 'tv-doc-thanh-tieng')
+                      : [];
+                  const regularGeneralSets =
+                    selectedSubject === 'tieng-viet'
+                      ? generalExamSets.filter((s) => s.id !== 'tv-doc-thanh-tieng')
+                      : generalExamSets;
 
-                        <div className="relative w-full sm:w-64 shrink-0">
-                          <Search
-                            className="w-4 h-4 text-[#5B7A99] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                            aria-hidden="true"
-                          />
-                          <input
-                            type="search"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            aria-label="Tìm bộ đề theo số đề"
-                            placeholder="Tìm theo số đề (VD: 05)..."
-                            className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F8FBFF] border border-[#CBE0F5] text-xs sm:text-sm text-[#0F2440] placeholder:text-[#7B97B2] focus:border-[#0284C7] focus:bg-white focus:outline-none"
-                          />
-                        </div>
-                      </div>
-                    )}
+                  const summaryLabel = (() => {
+                    if (searchQuery.trim()) {
+                      return `Tìm thấy ${filteredExamSets.length}/${subjectExamSets.length} mục phù hợp`;
+                    }
+                    if (hasOfficialSourceOutline) {
+                      return `${allOfficialSourceOutlineSets.length} đề cương chính thức · ${allOfficialOutlineSets.length} đề thi thử · ${allGeneralExamSets.length} đề mở rộng`;
+                    }
+                    if (selectedSubject === 'tieng-viet') {
+                      const mainCount = subjectExamSets.filter((s) => s.id !== 'tv-doc-thanh-tieng').length;
+                      return `${mainCount} bộ đề đọc hiểu & viết · 1 phiếu luyện đọc thành tiếng`;
+                    }
+                    return `${subjectExamSets.length} bộ đề ôn luyện HK1`;
+                  })();
 
-                    {filteredExamSets.length === 0 ? (
-                      <div className="py-10 text-center text-sm text-[#4B6B8A]">
-                        Không tìm thấy bộ đề phù hợp với từ khóa “{searchQuery}”.{' '}
-                        <button
-                          type="button"
-                          onClick={() => setSearchQuery('')}
-                          className="font-bold text-[#0284C7] underline cursor-pointer"
-                        >
-                          Xem tất cả bộ đề
-                        </button>
-                      </div>
-                    ) : (
-                      <div className="space-y-6">
-                        {/* PRIORITY STEP 1: ĐỀ CƯƠNG CHÍNH THỨC (Học sinh ưu tiên ôn phần này trước) */}
-                        {officialSourceOutlineSets.length > 0 && (
-                          <div
-                            className="rounded-2xl bg-[#FFFDF2] border border-[#FCD34D] p-4 sm:p-5 space-y-3.5"
-                            data-testid="official-source-outline-section"
+                  const renderCompactGeneralGrid = (sets: typeof regularGeneralSets) => (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {sets.map((set) => {
+                        const qs = bank.questions.filter((q) => q.examSetId === set.id);
+                        const generalIdx = allGeneralExamSets.findIndex((s) => s.id === set.id);
+                        const setNumber = String((generalIdx >= 0 ? generalIdx : 0) + 1).padStart(
+                          2,
+                          '0'
+                        );
+                        const shortTitle =
+                          set.level?.trim() ||
+                          set.title.replace(/^[^–—]+[–—]\s*/, '').trim() ||
+                          set.title;
+                        const metaPointsText =
+                          set.subjectId === 'tieng-viet'
+                            ? 'Đọc 8đ + Viết 10đ'
+                            : '10 điểm';
+
+                        return (
+                          <article
+                            key={set.id}
+                            className="rounded-xl bg-white border border-[#D4E6F8] px-3.5 py-3 flex items-center justify-between gap-3 hover:border-[#38BDF8] hover:shadow-[0_6px_16px_-8px_rgba(2,132,199,0.22)] transition-all"
                           >
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#FDE68A] pb-3">
-                              <div>
-                                <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#B45309]">
-                                  Bước 1 · Ưu tiên ôn trước
+                            <div className="flex items-start gap-3 min-w-0 flex-1">
+                              <span className="w-9 h-9 rounded-xl bg-[#EEF6FF] border border-[#CBE0F5] text-[#0369A1] font-mono font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 tabular-nums mt-0.5">
+                                {setNumber}
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <h4 className="font-display font-bold text-sm sm:text-base text-[#0F2440] leading-snug truncate">
+                                  {shortTitle}
+                                </h4>
+                                <p className="text-xs text-[#5B7A99] mt-0.5 tabular-nums">
+                                  {qs.length} câu · {set.durationMinutes} phút · {metaPointsText}
                                 </p>
-                                <h3 className="font-display font-extrabold text-base sm:text-lg text-[#78350F] mt-0.5">
-                                  Đề cương chính thức ({officialSourceOutlineSets.length} mục)
-                                </h3>
-                                <p className="text-xs sm:text-sm text-[#92400E] mt-0.5">
-                                  Ôn nắm chắc toàn bộ kiến thức trọng tâm và hình ảnh gốc trước khi làm bộ đề thi thử
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="space-y-2.5">
-                              {officialSourceOutlineSets.map((set) => {
-                                const qs = bank.questions.filter((q) => q.examSetId === set.id);
-                                return (
-                                  <article
-                                    key={set.id}
-                                    data-exam-category="de-cuong-goc"
-                                    className="rounded-xl bg-white border border-[#FDE68A] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 hover:border-[#F59E0B] hover:shadow-[0_6px_16px_-8px_rgba(217,119,6,0.25)] transition-all"
-                                  >
-                                    <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
-                                      <span className="w-10 h-10 rounded-xl bg-[#FEF3C7] border border-[#FCD34D] text-[#B45309] flex items-center justify-center shrink-0">
-                                        <BookOpen className="w-5 h-5" aria-hidden="true" />
-                                      </span>
-                                      <div className="min-w-0 flex-1">
-                                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                                          <h4 className="font-display font-extrabold text-base text-[#0F2440] leading-snug">
-                                            {set.title}
-                                          </h4>
-                                          <span className="text-xs font-semibold text-[#B45309] tabular-nums">
-                                            · {qs.length} câu · {set.durationMinutes} phút · 10 điểm
-                                          </span>
-                                        </div>
-                                        {set.subtitle && (
-                                          <p className="text-xs sm:text-[13px] text-[#476788] leading-relaxed mt-0.5">
-                                            {set.subtitle}
-                                          </p>
-                                        )}
-                                      </div>
-                                    </div>
-
-                                    <button
-                                      type="button"
-                                      disabled={qs.length === 0}
-                                      onClick={() =>
-                                        startSession({
-                                          id: set.id,
-                                          title: set.title,
-                                          subtitle:
-                                            set.categoryLabel ?? 'Đề cương chính thức',
-                                          subjectId: set.subjectId,
-                                          questions: qs,
-                                        })
-                                      }
-                                      className="skylab-btn-amber w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-[#451A03] font-bold text-sm cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
-                                    >
-                                      <span>Ôn đề cương ngay</span>
-                                      <ChevronRight className="w-4 h-4" />
-                                    </button>
-                                  </article>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        )}
-
-                        {/* PRIORITY STEP 2: BỘ ĐỀ THI THỬ / ÔN TẬP DỰA THEO ĐỀ CƯƠNG CHÍNH THỨC */}
-                        {officialOutlineSets.length > 0 && (
-                          <div
-                            className="rounded-2xl bg-[#F4FBF8] border border-[#A7F3D0] p-4 sm:p-5 space-y-4"
-                            data-testid="official-outline-sets-section"
-                          >
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D1FAE5] pb-3">
-                              <div>
-                                {hasOfficialSourceOutline && (
-                                  <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#047857]">
-                                    Bước 2 · Luyện đề bám sát đề cương
+                                {set.subtitle && (
+                                  <p className="text-xs text-[#476788] mt-1 line-clamp-1">
+                                    {set.subtitle}
                                   </p>
                                 )}
-                                <h3 className="font-display font-extrabold text-base sm:text-lg text-[#065F46] mt-0.5">
-                                  {hasOfficialSourceOutline
-                                    ? `Bộ đề thi thử dựa theo đề cương chính thức (${officialOutlineSets.length} đề)`
-                                    : `Đề Ôn tập dựa theo đề cương chính thức (${officialOutlineSets.length} đề)`}
-                                </h3>
-                                <p className="text-xs sm:text-sm text-[#047857] mt-0.5">
-                                  {(() => {
-                                    if (selectedSubject === 'tieng-anh') {
-                                      return 'Trọn bộ 25 dạng bài (Part 1 – Part 25) bám sát đề cương HK1 · Hình ảnh gốc có phóng to';
-                                    }
-                                    const sampleQs = bank.questions.filter(
-                                      (q) => q.examSetId === officialOutlineSets[0]?.id
-                                    );
-                                    const matrix = computeMatrixStructure(sampleQs);
-                                    return hasOfficialSourceOutline
-                                      ? `Làm tiếp sau khi ôn xong Đề cương chính thức · Trắc nghiệm ${formatMatrixPoints(matrix.mcqMatrixPoints)} điểm & Tự luận ${formatMatrixPoints(matrix.essayMatrixPoints)} điểm`
-                                      : `Biên soạn sát theo đề cương ôn tập chính thức · Trắc nghiệm ${formatMatrixPoints(matrix.mcqMatrixPoints)} điểm & Tự luận ${formatMatrixPoints(matrix.essayMatrixPoints)} điểm`;
-                                  })()}
-                                </p>
                               </div>
                             </div>
 
-                            {selectedSubject === 'tieng-anh' ? (
+                            <button
+                              type="button"
+                              disabled={qs.length === 0}
+                              onClick={() =>
+                                startSession({
+                                  id: set.id,
+                                  title: set.title,
+                                  subtitle:
+                                    set.subjectId === 'tieng-viet'
+                                      ? 'Đọc hiểu & LTVC (8 điểm) · Kiểm tra Viết (10 điểm)'
+                                      : set.subtitle || '',
+                                  subjectId: set.subjectId,
+                                  questions: qs,
+                                })
+                              }
+                              className="skylab-btn-primary inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl text-white font-bold text-xs sm:text-sm cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
+                            >
+                              <span>Bắt đầu</span>
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            </button>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  );
+
+                  return (
+                    <div className="space-y-4">
+                      {subjectExamSets.length >= 6 && (
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <p className="text-xs sm:text-sm font-semibold text-[#2A507A] tabular-nums">
+                            {summaryLabel}
+                          </p>
+
+                          <div className="relative w-full sm:w-64 shrink-0">
+                            <Search
+                              className="w-4 h-4 text-[#5B7A99] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                              aria-hidden="true"
+                            />
+                            <input
+                              type="search"
+                              value={searchQuery}
+                              onChange={(e) => setSearchQuery(e.target.value)}
+                              aria-label="Tìm bộ đề theo tên hoặc số đề"
+                              placeholder="Tìm đề (VD: 05, thi thử)..."
+                              className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F8FBFF] border border-[#CBE0F5] text-xs sm:text-sm text-[#0F2440] placeholder:text-[#7B97B2] focus:border-[#0284C7] focus:bg-white focus:outline-none"
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      {filteredExamSets.length === 0 ? (
+                        <div className="py-10 text-center text-sm text-[#4B6B8A]">
+                          Không tìm thấy bộ đề phù hợp với từ khóa “{searchQuery}”.{' '}
+                          <button
+                            type="button"
+                            onClick={() => setSearchQuery('')}
+                            className="font-bold text-[#0284C7] underline cursor-pointer"
+                          >
+                            Xem tất cả bộ đề
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="space-y-6">
+                          {/* PRIORITY STEP 1: ĐỀ CƯƠNG CHÍNH THỨC (Học sinh ưu tiên ôn phần này trước) */}
+                          {officialSourceOutlineSets.length > 0 && (
+                            <div
+                              className="rounded-2xl bg-[#FFFDF2] border border-[#FCD34D] p-4 sm:p-5 space-y-3.5"
+                              data-testid="official-source-outline-section"
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#FDE68A] pb-3">
+                                <div>
+                                  <p className="text-xs font-bold text-[#B45309]">
+                                    Bước 1 · Ưu tiên ôn trước
+                                  </p>
+                                  <h3 className="font-display font-extrabold text-base sm:text-lg text-[#78350F] mt-0.5">
+                                    Đề cương chính thức
+                                  </h3>
+                                  <p className="text-xs sm:text-sm text-[#92400E] mt-0.5">
+                                    {(() => {
+                                      const hasOriginalImages = officialSourceOutlineSets.some(
+                                        (set) =>
+                                          bank.questions.some(
+                                            (q) =>
+                                              q.examSetId === set.id &&
+                                              (Boolean(q.imageUrl) ||
+                                                Boolean(q.blanks?.some((b) => b.imageUrl)))
+                                          )
+                                      );
+                                      return hasOriginalImages
+                                        ? 'Ôn nắm chắc toàn bộ kiến thức trọng tâm và hình ảnh gốc trước khi làm bộ đề thi thử'
+                                        : 'Ôn nắm chắc toàn bộ kiến thức trọng tâm, bảng nối và câu hỏi tự luận gốc trước khi làm bộ đề thi thử';
+                                    })()}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="space-y-2.5">
+                                {officialSourceOutlineSets.map((set) => {
+                                  const qs = bank.questions.filter((q) => q.examSetId === set.id);
+                                  return (
+                                    <article
+                                      key={set.id}
+                                      data-exam-category="de-cuong-goc"
+                                      className="rounded-xl bg-white border border-[#FDE68A] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 hover:border-[#F59E0B] hover:shadow-[0_6px_16px_-8px_rgba(217,119,6,0.25)] transition-all"
+                                    >
+                                      <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                                        <span className="w-10 h-10 rounded-xl bg-[#FEF3C7] border border-[#FCD34D] text-[#B45309] flex items-center justify-center shrink-0">
+                                          <BookOpen className="w-5 h-5" aria-hidden="true" />
+                                        </span>
+                                        <div className="min-w-0 flex-1">
+                                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                                            <h4 className="font-display font-extrabold text-base text-[#0F2440] leading-snug">
+                                              {set.title}
+                                            </h4>
+                                            <span className="text-xs font-semibold text-[#B45309] tabular-nums">
+                                              · {qs.length} câu · {set.durationMinutes} phút · 10 điểm
+                                            </span>
+                                          </div>
+                                          {set.subtitle && (
+                                            <p className="text-xs sm:text-[13px] text-[#476788] leading-relaxed mt-0.5">
+                                              {set.subtitle}
+                                            </p>
+                                          )}
+                                        </div>
+                                      </div>
+
+                                      <button
+                                        type="button"
+                                        disabled={qs.length === 0}
+                                        onClick={() =>
+                                          startSession({
+                                            id: set.id,
+                                            title: set.title,
+                                            subtitle:
+                                              set.categoryLabel ?? 'Đề cương chính thức',
+                                            subjectId: set.subjectId,
+                                            questions: qs,
+                                          })
+                                        }
+                                        className="skylab-btn-amber w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-[#451A03] font-bold text-sm cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
+                                      >
+                                        <span>Ôn đề cương ngay</span>
+                                        <ChevronRight className="w-4 h-4" />
+                                      </button>
+                                    </article>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* PRIORITY STEP 2: BỘ ĐỀ THI THỬ / ÔN TẬP DỰA THEO ĐỀ CƯƠNG CHÍNH THỨC (Hàng ngang gọn đồng bộ) */}
+                          {officialOutlineSets.length > 0 && (
+                            <div
+                              className="rounded-2xl bg-[#F4FBF8] border border-[#A7F3D0] p-4 sm:p-5 space-y-3.5"
+                              data-testid="official-outline-sets-section"
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D1FAE5] pb-3">
+                                <div>
+                                  {hasOfficialSourceOutline && (
+                                    <p className="text-xs font-bold text-[#047857]">
+                                      Bước 2 · Luyện đề bám sát đề cương
+                                    </p>
+                                  )}
+                                  <h3 className="font-display font-extrabold text-base sm:text-lg text-[#065F46] mt-0.5">
+                                    {hasOfficialSourceOutline
+                                      ? `Bộ đề thi thử dựa theo đề cương chính thức (${officialOutlineSets.length} đề)`
+                                      : `Đề Ôn tập dựa theo đề cương chính thức (${officialOutlineSets.length} đề)`}
+                                  </h3>
+                                  <p className="text-xs sm:text-sm text-[#047857] mt-0.5">
+                                    {(() => {
+                                      if (selectedSubject === 'tieng-anh') {
+                                        return 'Trọn bộ 25 dạng bài (Part 1 – Part 25) bám sát đề cương HK1 · Hình ảnh gốc có phóng to';
+                                      }
+                                      const sampleQs = bank.questions.filter(
+                                        (q) => q.examSetId === officialOutlineSets[0]?.id
+                                      );
+                                      const matrix = computeMatrixStructure(sampleQs);
+                                      return hasOfficialSourceOutline
+                                        ? `Làm tiếp sau khi ôn xong Đề cương chính thức · Trắc nghiệm ${formatMatrixPoints(matrix.mcqMatrixPoints)} điểm & Tự luận ${formatMatrixPoints(matrix.essayMatrixPoints)} điểm`
+                                        : `Biên soạn sát theo đề cương ôn tập chính thức · Trắc nghiệm ${formatMatrixPoints(matrix.mcqMatrixPoints)} điểm & Tự luận ${formatMatrixPoints(matrix.essayMatrixPoints)} điểm`;
+                                    })()}
+                                  </p>
+                                </div>
+                              </div>
+
                               <div className="space-y-2.5">
                                 {officialOutlineSets.map((set) => {
                                   const qs = bank.questions.filter((q) => q.examSetId === set.id);
@@ -847,10 +951,15 @@ export default function App() {
                                   const setNumber = String(
                                     (outlineIdx >= 0 ? outlineIdx : 0) + 1
                                   ).padStart(2, '0');
-                                  const partMatch = set.title.match(/\((Part[^)]+)\)/i);
+                                  const partMatch =
+                                    selectedSubject === 'tieng-anh'
+                                      ? set.title.match(/\((Part[^)]+)\)/i)
+                                      : null;
                                   const partRange = partMatch ? partMatch[1] : null;
                                   const shortTitle =
-                                    set.level?.trim() || `Đề số ${setNumber}`;
+                                    set.level?.trim() ||
+                                    set.title.replace(/^[^–—]+[–—]\s*/, '').trim() ||
+                                    `Đề thi thử ${setNumber}`;
 
                                   return (
                                     <article
@@ -873,7 +982,9 @@ export default function App() {
                                               </span>
                                             )}
                                             <span className="text-xs font-medium text-[#5B7A99] tabular-nums">
-                                              · 5 phần · {set.durationMinutes} phút · 10 điểm
+                                              {selectedSubject === 'tieng-anh'
+                                                ? `· 5 phần · ${set.durationMinutes} phút · 10 điểm`
+                                                : `· ${qs.length} câu · ${set.durationMinutes} phút · 10 điểm`}
                                             </span>
                                           </div>
                                           {set.subtitle && (
@@ -907,109 +1018,100 @@ export default function App() {
                                   );
                                 })}
                               </div>
-                            ) : (
-                              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                                {officialOutlineSets.map((set) => {
-                                  const qs = bank.questions.filter((q) => q.examSetId === set.id);
-                                  const outlineIdx = allOfficialOutlineSets.findIndex(
-                                    (s) => s.id === set.id
-                                  );
-                                  const setNumber = String(
-                                    (outlineIdx >= 0 ? outlineIdx : 0) + 1
-                                  ).padStart(2, '0');
+                            </div>
+                          )}
 
-                                  return (
-                                    <article
-                                      key={set.id}
-                                      data-exam-category="de-cuong-chinh-thuc"
-                                      className="rounded-2xl bg-white border border-[#A7F3D0] p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-[#10B981] hover:shadow-[0_8px_20px_-10px_rgba(5,150,105,0.22)] transition-all"
-                                    >
-                                      <div className="space-y-2.5">
-                                        <div className="flex items-start gap-3">
-                                          <span className="w-10 h-10 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] font-mono font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">
-                                            {setNumber}
-                                          </span>
-                                          <div className="min-w-0">
-                                            <h4 className="font-display font-bold text-base sm:text-lg text-[#0F2440] leading-snug">
-                                              {set.title}
-                                            </h4>
-                                            <p className="text-xs text-[#476788] mt-1 tabular-nums">
-                                              {qs.length} câu · {set.durationMinutes} phút · 10 điểm
-                                            </p>
-                                          </div>
-                                        </div>
-                                      </div>
+                          {/* PRIORITY STEP 3: BỘ ĐỀ ÔN LUYỆN MỞ RỘNG (hoặc Bộ đề chuẩn Toán / Tiếng Việt) */}
+                          {regularGeneralSets.length > 0 && (
+                            <div className="space-y-4" data-testid="general-exam-sets-section">
+                              {(officialOutlineSets.length > 0 ||
+                                officialSourceOutlineSets.length > 0) && (
+                                <div>
+                                  {hasOfficialSourceOutline && (
+                                    <p className="text-xs font-bold text-[#0369A1]">
+                                      Bước 3 · Ôn luyện mở rộng bám sát SGK
+                                    </p>
+                                  )}
+                                  <h3 className="font-display font-bold text-base sm:text-lg text-[#0F2440] mt-0.5">
+                                    Bộ đề ôn luyện mở rộng ({regularGeneralSets.length} đề)
+                                  </h3>
+                                  {hasOfficialSourceOutline && (
+                                    <p className="text-xs sm:text-sm text-[#476788] mt-0.5">
+                                      Củng cố thêm kiến thức cuối HK1 theo đúng chương trình SGK
+                                    </p>
+                                  )}
+                                </div>
+                              )}
 
-                                      <button
-                                        type="button"
-                                        disabled={qs.length === 0}
-                                        onClick={() =>
-                                          startSession({
-                                            id: set.id,
-                                            title: set.title,
-                                            subtitle:
-                                              set.categoryLabel ??
-                                              'Ôn tập dựa theo đề cương chính thức',
-                                            subjectId: set.subjectId,
-                                            questions: qs,
-                                          })
-                                        }
-                                        className="skylab-btn-emerald w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-white font-bold text-sm cursor-pointer disabled:opacity-50 whitespace-nowrap"
-                                      >
-                                        <span>Luyện đề theo đề cương</span>
-                                        <ChevronRight className="w-4 h-4" />
-                                      </button>
-                                    </article>
-                                  );
-                                })}
-                              </div>
-                            )}
-                          </div>
-                        )}
+                              {selectedSubject === 'toan' ? (
+                                <div className="space-y-2.5">
+                                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                                    <h3 className="font-display font-bold text-base text-[#0F2440]">
+                                      Bộ đề ôn luyện cuối HK1 ({regularGeneralSets.length} đề)
+                                    </h3>
+                                    <span className="text-xs text-[#5B7A99]">
+                                      Trắc nghiệm 3 điểm · Tự luận 7 điểm
+                                    </span>
+                                  </div>
+                                  {renderCompactGeneralGrid(regularGeneralSets)}
+                                </div>
+                              ) : selectedSubject === 'tieng-viet' ? (
+                                <div className="space-y-2.5">
+                                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                                    <h3 className="font-display font-bold text-base text-[#0F2440]">
+                                      Bộ đề Đọc hiểu &amp; Kiểm tra Viết ({regularGeneralSets.length} đề)
+                                    </h3>
+                                    <span className="text-xs text-[#5B7A99]">
+                                      Phần A-II Đọc hiểu &amp; LTVC (8đ) · Phần B Viết văn (10đ)
+                                    </span>
+                                  </div>
+                                  {renderCompactGeneralGrid(regularGeneralSets)}
+                                </div>
+                              ) : (
+                                renderCompactGeneralGrid(regularGeneralSets)
+                              )}
+                            </div>
+                          )}
 
-                        {/* PRIORITY STEP 3: BỘ ĐỀ ÔN LUYỆN MỞ RỘNG */}
-                        {generalExamSets.length > 0 && (
-                          <div className="space-y-3" data-testid="general-exam-sets-section">
-                            {(officialOutlineSets.length > 0 || officialSourceOutlineSets.length > 0) && (
-                              <div>
-                                {hasOfficialSourceOutline && (
-                                  <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#0369A1]">
-                                    Bước 3 · Luyện thêm nâng cao phản xạ
-                                  </p>
-                                )}
-                                <h3 className="font-display font-bold text-base text-[#2A507A]">
-                                  {hasOfficialSourceOutline
-                                    ? `Bộ đề ôn luyện mở rộng (${generalExamSets.length} đề)`
-                                    : `Bộ đề ôn luyện mở rộng (${generalExamSets.length} đề)`}
+                          {/* TIẾNG VIỆT DEDICATED SPEAKING / READING ALOUD BLOCK */}
+                          {tvSpeakingSets.length > 0 && (
+                            <div
+                              className="rounded-2xl bg-[#FFF5F7] border border-[#FECDD3] p-4 sm:p-5 space-y-3"
+                              data-testid="tv-speaking-section"
+                            >
+                              <div className="border-b border-[#FFE4E6] pb-2.5">
+                                <p className="text-xs font-bold text-[#BE123C]">
+                                  Phần A-I · Luyện đọc diễn cảm (2 điểm)
+                                </p>
+                                <h3 className="font-display font-extrabold text-base sm:text-lg text-[#881337] mt-0.5">
+                                  Phiếu luyện Đọc thành tiếng
                                 </h3>
                               </div>
-                            )}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                              {generalExamSets.map((set) => {
+                              {tvSpeakingSets.map((set) => {
                                 const qs = bank.questions.filter((q) => q.examSetId === set.id);
-                                const generalIdx = allGeneralExamSets.findIndex(
-                                  (s) => s.id === set.id
-                                );
-                                const setNumber = String(
-                                  (generalIdx >= 0 ? generalIdx : 0) + 1
-                                ).padStart(2, '0');
-
                                 return (
                                   <article
                                     key={set.id}
-                                    className="rounded-2xl bg-white border border-[#D4E6F8] p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-[#38BDF8] hover:shadow-[0_8px_20px_-10px_rgba(2,132,199,0.22)] transition-all"
+                                    className="rounded-xl bg-white border border-[#FECDD3] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 hover:border-[#FB7185] transition-all"
                                   >
-                                    <div className="flex items-start gap-3">
-                                      <span className="w-10 h-10 rounded-xl bg-[#EEF6FF] border border-[#CBE0F5] text-[#0369A1] font-mono font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">
-                                        {setNumber}
+                                    <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                                      <span className="w-10 h-10 rounded-xl bg-[#FFE4E6] border border-[#FDA4AF] text-[#BE123C] flex items-center justify-center shrink-0">
+                                        <BookOpen className="w-5 h-5" aria-hidden="true" />
                                       </span>
-                                      <div className="min-w-0">
-                                        <h3 className="font-display font-bold text-base sm:text-lg text-[#0F2440] leading-snug">
-                                          {set.title}
-                                        </h3>
-                                        <p className="text-xs text-[#5B7A99] mt-1 tabular-nums">
-                                          {qs.length} câu · {set.durationMinutes} phút
-                                        </p>
+                                      <div className="min-w-0 flex-1">
+                                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                                          <h4 className="font-display font-extrabold text-base text-[#0F2440]">
+                                            {set.title}
+                                          </h4>
+                                          <span className="text-xs font-semibold text-[#BE123C] tabular-nums">
+                                            · {qs.length} phiếu · {set.durationMinutes} phút
+                                          </span>
+                                        </div>
+                                        {set.subtitle && (
+                                          <p className="text-xs sm:text-[13px] text-[#476788] mt-0.5">
+                                            {set.subtitle}
+                                          </p>
+                                        )}
                                       </div>
                                     </div>
 
@@ -1020,79 +1122,294 @@ export default function App() {
                                         startSession({
                                           id: set.id,
                                           title: set.title,
-                                          subtitle: '',
+                                          subtitle: 'Phần A-I · Luyện đọc thành tiếng & Trả lời câu hỏi',
                                           subjectId: set.subjectId,
                                           questions: qs,
                                         })
                                       }
-                                      className="skylab-btn-primary w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-white font-bold text-sm cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-bold text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
                                     >
-                                      <span>Luyện bộ đề này</span>
+                                      <span>Luyện đọc ngay</span>
                                       <ChevronRight className="w-4 h-4" />
                                     </button>
                                   </article>
                                 );
                               })}
                             </div>
-                          </div>
-                        )}
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
+
+                {/* MODE 2: TOPICS (Luyện theo chuyên đề — đồng bộ 6 môn, cân đối lưới 3/4 thẻ, có Ôn phần Đề cương & Luyện nhanh 10 câu) */}
+                {directoryMode === 'topics' && (() => {
+                  const officialSourceSetIds = new Set(
+                    subjectExamSets
+                      .filter((s) => s.category === 'de-cuong-goc')
+                      .map((s) => s.id)
+                  );
+                  const subjectHasOfficialOutline = officialSourceSetIds.size > 0;
+                  const subjectTotalTopicQs = subjectTopics.reduce(
+                    (sum, topic) =>
+                      sum + bank.questions.filter((q) => q.topicId === topic.id).length,
+                    0
+                  );
+                  const isThreeTopicSubject = subjectTopics.length === 3;
+
+                  const topicSummaryText =
+                    selectedSubject === 'tieng-anh'
+                      ? `${subjectTopics.length} chuyên đề · 25 Part (${subjectTotalTopicQs} câu/bài)`
+                      : `${subjectTopics.length} chuyên đề · ${subjectTotalTopicQs} câu ôn tập`;
+
+                  const topicTipText = subjectHasOfficialOutline
+                    ? 'Ưu tiên ôn phần Đề cương trước, hoặc chọn Luyện nhanh 10 câu mỗi ngày'
+                    : 'Chọn Luyện nhanh 10 câu để ôn ngắn gọn mỗi ngày';
+
+                  return (
+                    <div className="space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                        <p className="text-xs sm:text-sm font-semibold text-[#2A507A] tabular-nums">
+                          {topicSummaryText}
+                        </p>
+                        <p className="text-xs text-[#5B7A99]">{topicTipText}</p>
                       </div>
-                    )}
-                  </div>
-                )}
 
-                {/* MODE 2: TOPICS (Luyện theo chuyên đề) */}
-                {directoryMode === 'topics' && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {subjectTopics.map((topic, idx) => {
-                      const qs = bank.questions.filter((q) => q.topicId === topic.id);
-                      const matrix = computeMatrixStructure(qs);
-                      const isEnglishTopic = topic.subjectId === 'tieng-anh';
-                      return (
-                        <article
-                          key={topic.id}
-                          className="rounded-2xl bg-white border border-[#D4E6F8] p-5 flex flex-col justify-between gap-4 hover:border-[#34D399] hover:shadow-[0_8px_20px_-10px_rgba(5,150,105,0.2)] transition-all"
-                        >
-                          <div>
-                            <p className="text-xs font-bold text-[#047857] tabular-nums mb-1">
-                              {isEnglishTopic
-                                ? `Chuyên đề ${String(idx + 1).padStart(2, '0')} · ${qs.length} phần bài tập`
-                                : `Chuyên đề ${String(idx + 1).padStart(2, '0')} · ${qs.length} câu · Tổng ${formatMatrixPoints(matrix.totalMatrixPoints)} điểm`}
-                            </p>
-                            <h3 className="font-display font-bold text-lg text-[#0F2440]">
-                              {topic.title}
-                            </h3>
-                            <p className="text-sm text-[#476788] mt-1.5 leading-relaxed">
-                              {topic.description}
-                            </p>
-                          </div>
+                      <div
+                        className={
+                          isThreeTopicSubject
+                            ? 'grid grid-cols-1 lg:grid-cols-3 gap-4'
+                            : 'grid grid-cols-1 md:grid-cols-2 gap-4'
+                        }
+                      >
+                        {subjectTopics.map((topic, idx) => {
+                          const qs = bank.questions.filter((q) => q.topicId === topic.id);
+                          const isEnglishTopic = topic.subjectId === 'tieng-anh';
+                          const officialOutlineQs = subjectHasOfficialOutline
+                            ? qs.filter((q) => q.examSetId && officialSourceSetIds.has(q.examSetId))
+                            : [];
+                          const canQuickTen = qs.length > 15;
 
-                          <button
-                            type="button"
-                            disabled={qs.length === 0}
-                            onClick={() =>
-                              startSession({
-                                id: topic.id,
-                                title: `Chuyên đề: ${topic.title}`,
-                                subtitle: `Môn ${activeSubjectMeta.name} · Luyện sâu theo chuyên đề`,
-                                subjectId: topic.subjectId,
-                                questions: qs,
-                              })
+                          // Accurate unit label per subject / topic
+                          const distinctEnglishParts = isEnglishTopic
+                            ? new Set(
+                                qs.map((q) => {
+                                  const m = q.prompt.match(/Part\s+\d+/i);
+                                  return m ? m[0].toLowerCase() : q.id;
+                                })
+                              ).size
+                            : 0;
+
+                          const unitWord =
+                            topic.id === 'tv-cd-tap-lam-van'
+                              ? 'đề văn'
+                              : topic.id === 'tv-cd-doc-thanh-tieng'
+                              ? 'bài đọc'
+                              : isEnglishTopic
+                              ? 'câu/bài'
+                              : 'câu';
+
+                          const countBadgeLabel = isEnglishTopic
+                            ? distinctEnglishParts === qs.length
+                              ? `${distinctEnglishParts} Part`
+                              : `${distinctEnglishParts} Part (${qs.length} câu/bài)`
+                            : topic.id === 'tv-cd-tap-lam-van'
+                            ? `${qs.length} đề văn`
+                            : topic.id === 'tv-cd-doc-thanh-tieng'
+                            ? `${qs.length} bài đọc`
+                            : `${qs.length} câu luyện tập`;
+
+                          // Compact breakdown of question formats inside this topic
+                          const structureSummary = (() => {
+                            if (topic.id === 'tv-cd-tap-lam-van') {
+                              return 'Viết bài văn · Chấm theo Rubric 10 điểm';
                             }
-                            className="skylab-btn-emerald w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-white font-bold text-sm cursor-pointer disabled:opacity-45 whitespace-nowrap"
-                          >
-                            <Layers className="w-4 h-4" />
-                            <span>
-                              Luyện chuyên đề ({qs.length} {isEnglishTopic ? 'phần' : 'câu'})
-                            </span>
-                          </button>
-                        </article>
-                      );
-                    })}
-                  </div>
-                )}
+                            if (topic.id === 'tv-cd-doc-thanh-tieng') {
+                              return 'Đọc diễn cảm · Trả lời câu hỏi hiểu bài';
+                            }
+                            let mcqCount = 0;
+                            let tfCount = 0;
+                            let interactiveCount = 0;
+                            let openEssayCount = 0;
+                            for (const q of qs) {
+                              if (q.kind === 'mcq') mcqCount++;
+                              else if (q.kind === 'true-false') tfCount++;
+                              else if (
+                                q.blanks?.length ||
+                                q.matching ||
+                                q.ordering ||
+                                q.pictureDragChips?.length
+                              ) {
+                                interactiveCount++;
+                              } else {
+                                openEssayCount++;
+                              }
+                            }
+                            if (qs.length > 0 && mcqCount === qs.length) {
+                              return '100% trắc nghiệm';
+                            }
+                            const parts: string[] = [];
+                            if (mcqCount > 0) parts.push(`${mcqCount} trắc nghiệm`);
+                            if (tfCount > 0) parts.push(`${tfCount} Đúng/Sai`);
+                            if (interactiveCount > 0) parts.push(`${interactiveCount} tương tác`);
+                            if (openEssayCount > 0) parts.push(`${openEssayCount} tự luận`);
+                            return parts.join(' · ');
+                          })();
 
-                {/* MODE 3: TEXTBOOK LESSONS (Mục lục bài học SGK phân cấp theo Chủ đề/Chương) */}
+                          const startQuickTen = () => {
+                            const pool = [...qs];
+                            for (let i = pool.length - 1; i > 0; i--) {
+                              const j = Math.floor(Math.random() * (i + 1));
+                              [pool[i], pool[j]] = [pool[j], pool[i]];
+                            }
+                            startSession({
+                              id: `${topic.id}-quick10`,
+                              title: `Luyện nhanh: ${topic.title}`,
+                              subtitle: `Môn ${activeSubjectMeta.name} · 10 ${unitWord} chọn lọc ngẫu nhiên`,
+                              subjectId: topic.subjectId,
+                              questions: pool.slice(0, 10),
+                            });
+                          };
+
+                          const startOfficialOutlineTopic = () => {
+                            startSession({
+                              id: `${topic.id}-de-cuong`,
+                              title: `Đề cương · ${topic.title}`,
+                              subtitle: `Môn ${activeSubjectMeta.name} · Phần thuộc Đề cương chính thức (${officialOutlineQs.length} câu)`,
+                              subjectId: topic.subjectId,
+                              questions: officialOutlineQs,
+                            });
+                          };
+
+                          const startAllTopic = () => {
+                            startSession({
+                              id: topic.id,
+                              title: `Chuyên đề: ${topic.title}`,
+                              subtitle: `Môn ${activeSubjectMeta.name} · Luyện sâu theo chuyên đề`,
+                              subjectId: topic.subjectId,
+                              questions: qs,
+                            });
+                          };
+
+                          return (
+                            <article
+                              key={topic.id}
+                              className="rounded-2xl bg-white border border-[#D4E6F8] p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-[#34D399] hover:shadow-[0_8px_20px_-10px_rgba(5,150,105,0.2)] transition-all"
+                            >
+                              <div className="space-y-2.5">
+                                <div className="flex items-start gap-3">
+                                  <span className="w-9 h-9 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] font-mono font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 tabular-nums mt-0.5">
+                                    {String(idx + 1).padStart(2, '0')}
+                                  </span>
+                                  <div className="min-w-0 flex-1">
+                                    <p className="text-xs font-bold text-[#047857] tabular-nums">
+                                      {countBadgeLabel}
+                                    </p>
+                                    <h3 className="font-display font-bold text-base sm:text-[17px] text-[#0F2440] leading-snug mt-0.5">
+                                      {topic.title}
+                                    </h3>
+                                  </div>
+                                </div>
+
+                                <p className="text-xs sm:text-sm text-[#476788] leading-relaxed">
+                                  {topic.description}
+                                </p>
+
+                                <div className="pt-1 border-t border-[#EDF4FC] space-y-1">
+                                  {structureSummary && (
+                                    <p className="text-xs font-medium text-[#5B7A99] tabular-nums">
+                                      {structureSummary}
+                                    </p>
+                                  )}
+                                  {officialOutlineQs.length > 0 && (
+                                    <p className="text-xs font-semibold text-[#B45309] tabular-nums">
+                                      Trong đó có {officialOutlineQs.length} câu thuộc Đề cương chính thức
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
+
+                              <div className="space-y-2">
+                                {officialOutlineQs.length > 0 ? (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={startOfficialOutlineTopic}
+                                      className="skylab-btn-amber w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-[#451A03] font-bold text-xs sm:text-sm cursor-pointer whitespace-nowrap"
+                                    >
+                                      <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                                      <span>Ôn phần Đề cương ({officialOutlineQs.length} câu)</span>
+                                    </button>
+                                    <div className="grid grid-cols-2 gap-2">
+                                      {canQuickTen && (
+                                        <button
+                                          type="button"
+                                          onClick={startQuickTen}
+                                          className="skylab-btn-emerald inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-white font-bold text-xs cursor-pointer whitespace-nowrap"
+                                        >
+                                          <Play className="w-3 h-3 fill-white shrink-0" />
+                                          <span>Nhanh 10 câu</span>
+                                        </button>
+                                      )}
+                                      <button
+                                        type="button"
+                                        disabled={qs.length === 0}
+                                        onClick={startAllTopic}
+                                        className={`${
+                                          canQuickTen ? '' : 'col-span-2'
+                                        } inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-[#EEF6FF] hover:bg-[#DCEEFF] text-[#0369A1] font-bold text-xs border border-[#93C5FD] transition-colors cursor-pointer disabled:opacity-45 whitespace-nowrap`}
+                                      >
+                                        <Layers className="w-3.5 h-3.5 shrink-0" />
+                                        <span>Tất cả ({qs.length})</span>
+                                      </button>
+                                    </div>
+                                  </>
+                                ) : canQuickTen ? (
+                                  <div className="grid grid-cols-2 gap-2">
+                                    <button
+                                      type="button"
+                                      onClick={startQuickTen}
+                                      className="skylab-btn-emerald inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-white font-bold text-xs sm:text-sm cursor-pointer whitespace-nowrap"
+                                    >
+                                      <Play className="w-3.5 h-3.5 fill-white shrink-0" />
+                                      <span>{isThreeTopicSubject ? 'Nhanh 10 câu' : 'Luyện nhanh 10 câu'}</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      disabled={qs.length === 0}
+                                      onClick={startAllTopic}
+                                      className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl bg-[#EEF6FF] hover:bg-[#DCEEFF] text-[#0369A1] font-bold text-xs sm:text-sm border border-[#93C5FD] transition-colors cursor-pointer disabled:opacity-45 whitespace-nowrap"
+                                    >
+                                      <Layers className="w-3.5 h-3.5 shrink-0" />
+                                      <span>
+                                        {isThreeTopicSubject
+                                          ? `Tất cả (${qs.length})`
+                                          : `Tất cả (${qs.length} ${unitWord})`}
+                                      </span>
+                                    </button>
+                                  </div>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    disabled={qs.length === 0}
+                                    onClick={startAllTopic}
+                                    className="skylab-btn-emerald w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-white font-bold text-sm cursor-pointer disabled:opacity-45 whitespace-nowrap"
+                                  >
+                                    <Layers className="w-4 h-4 shrink-0" />
+                                    <span>Luyện chuyên đề ({countBadgeLabel})</span>
+                                  </button>
+                                )}
+                              </div>
+                            </article>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                {/* MODE 3: TEXTBOOK LESSONS (Mục lục bài học SGK phân cấp gọn, có Luyện nhanh 10 câu) */}
                 {directoryMode === 'lessons' && (
                   <div className="space-y-6">
                     {groupedLessons.map(([chapterName, lessons]) => (
@@ -1103,8 +1420,23 @@ export default function App() {
                         <div className="divide-y divide-[#E1EEF9] rounded-2xl border border-[#D4E6F8] bg-white overflow-hidden">
                           {lessons.map((lesson) => {
                             const qs = bank.questions.filter((q) => q.lessonId === lesson.id);
-                            const matrix = computeMatrixStructure(qs);
                             const isEnglishLesson = lesson.subjectId === 'tieng-anh';
+                            const canQuickTen = !isEnglishLesson && qs.length > 15;
+                            const startQuickLesson = () => {
+                              const pool = [...qs];
+                              for (let i = pool.length - 1; i > 0; i--) {
+                                const j = Math.floor(Math.random() * (i + 1));
+                                [pool[i], pool[j]] = [pool[j], pool[i]];
+                              }
+                              startSession({
+                                id: `${lesson.id}-quick10`,
+                                title: `Luyện nhanh · ${lesson.lessonCode}: ${lesson.title}`,
+                                subtitle: `${chapterName} · 10 câu ngẫu nhiên`,
+                                subjectId: lesson.subjectId,
+                                questions: pool.slice(0, 10),
+                              });
+                            };
+
                             return (
                               <div
                                 key={lesson.id}
@@ -1114,29 +1446,40 @@ export default function App() {
                                   <p className="text-xs font-semibold text-[#5B7A99] tabular-nums">
                                     {isEnglishLesson
                                       ? `${lesson.lessonCode} · ${qs.length} phần bài tập`
-                                      : `${lesson.lessonCode} · ${qs.length} câu luyện tập · Tổng ${formatMatrixPoints(matrix.totalMatrixPoints)} điểm`}
+                                      : `${lesson.lessonCode} · ${qs.length} câu luyện tập`}
                                   </p>
                                   <p className="font-bold text-base text-[#0F2440] mt-0.5">
                                     {lesson.title}
                                   </p>
                                 </div>
-                                <button
-                                  type="button"
-                                  disabled={qs.length === 0}
-                                  onClick={() =>
-                                    startSession({
-                                      id: lesson.id,
-                                      title: `${lesson.lessonCode}: ${lesson.title}`,
-                                      subtitle: `${chapterName} · Môn ${activeSubjectMeta.name}`,
-                                      subjectId: lesson.subjectId,
-                                      questions: qs,
-                                    })
-                                  }
-                                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#EEF6FF] hover:bg-[#0284C7] hover:text-white text-[#0369A1] font-bold text-sm border border-[#93C5FD] transition-colors cursor-pointer disabled:opacity-45 whitespace-nowrap shrink-0"
-                                >
-                                  <span>Luyện bài này</span>
-                                  <ChevronRight className="w-4 h-4" />
-                                </button>
+                                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                                  {canQuickTen && (
+                                    <button
+                                      type="button"
+                                      onClick={startQuickLesson}
+                                      className="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                                    >
+                                      <span>Luyện nhanh 10 câu</span>
+                                    </button>
+                                  )}
+                                  <button
+                                    type="button"
+                                    disabled={qs.length === 0}
+                                    onClick={() =>
+                                      startSession({
+                                        id: lesson.id,
+                                        title: `${lesson.lessonCode}: ${lesson.title}`,
+                                        subtitle: `${chapterName} · Môn ${activeSubjectMeta.name}`,
+                                        subjectId: lesson.subjectId,
+                                        questions: qs,
+                                      })
+                                    }
+                                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EEF6FF] hover:bg-[#0284C7] hover:text-white text-[#0369A1] font-bold text-xs sm:text-sm border border-[#93C5FD] transition-colors cursor-pointer disabled:opacity-45 whitespace-nowrap shrink-0"
+                                  >
+                                    <span>{canQuickTen ? `Tất cả (${qs.length})` : 'Luyện bài này'}</span>
+                                    <ChevronRight className="w-4 h-4" />
+                                  </button>
+                                </div>
                               </div>
                             );
                           })}

@@ -587,7 +587,19 @@ export function QuizArena({
     currentQuestion.explanation;
 
   const isEnglishQuestion = currentQuestion.subjectId === 'tieng-anh';
-  const isEnglishReadingSplit = isEnglishQuestion && Boolean(currentQuestion.passage);
+  const isReadingSplit = Boolean(currentQuestion.passage);
+
+  // Tiếng Việt main exam set (11 questions: Phần A-II 8đ + Phần B Viết 10đ = 18đ)
+  const isTiengVietDualScale =
+    questions.length === 11 &&
+    questions[0]?.subjectId === 'tieng-viet' &&
+    liveStats.maxMatrixPoints === 18;
+  const tvReadingStats = isTiengVietDualScale
+    ? computeSessionStats(questions.slice(0, 10), answers)
+    : null;
+  const tvWritingStats = isTiengVietDualScale
+    ? computeSessionStats(questions.slice(10), answers)
+    : null;
 
   const rawPromptText =
     currentIsInteractive && currentQuestion.prompt.includes('\n')
@@ -611,6 +623,25 @@ export function QuizArena({
         promptHeading = parenHintMatch[1].trim();
         promptHint = parenHintMatch[2].trim();
       }
+    }
+  } else {
+    // Cleanly separate "Phần I – Câu 1." / "Phần II – Câu 3." / "Phần B – Kiểm tra Viết:" / duplicate "Câu X."
+    const outlinePartMatch = rawPromptText.match(
+      /^(Phần\s+[IVX0-9]+)\s*[–—-]\s*(Câu\s+\d+(?:\s*\([^)]+\))?)[.:]?\s*([\s\S]+)$/i
+    );
+    const tvWritingPartMatch = rawPromptText.match(
+      /^(Phần\s+[A-Z]\s*[–—-]\s*[^:\n]+):?\s*\n?([\s\S]+)$/i
+    );
+    const duplicateNumMatch = rawPromptText.match(/^Câu\s+\d+[.:]\s*\n?([\s\S]+)$/i);
+
+    if (outlinePartMatch) {
+      promptKicker = `${outlinePartMatch[1].trim()} · ${outlinePartMatch[2].trim()}`;
+      promptHeading = outlinePartMatch[3].trim();
+    } else if (tvWritingPartMatch) {
+      promptKicker = tvWritingPartMatch[1].replace(/\s*[–—-]\s*/, ' · ').trim();
+      promptHeading = tvWritingPartMatch[2].trim();
+    } else if (duplicateNumMatch && duplicateNumMatch[1].trim().length > 0) {
+      promptHeading = duplicateNumMatch[1].trim();
     }
   }
 
@@ -674,14 +705,14 @@ export function QuizArena({
     <details
       open
       className={`rounded-2xl bg-gradient-to-b from-[#FFFDF2] to-[#FFF8DB] border-2 border-[#FDE68A] text-[#3B2F14] overflow-hidden shadow-xs group ${
-        isEnglishReadingSplit ? 'xl:sticky xl:top-20' : 'mb-4'
+        isReadingSplit ? 'xl:sticky xl:top-20' : 'mb-4'
       }`}
     >
       <summary className="cursor-pointer select-none px-4 py-2.5 bg-[#FEF3C7]/70 border-b border-[#FDE68A] flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-[#92400E]">
         <span>
           {isEnglishQuestion
             ? 'Reading Passage · Đoạn văn đọc hiểu'
-            : 'Văn bản đọc thầm (Nhấn để thu gọn / mở rộng)'}
+            : 'Văn bản đọc thầm'}
         </span>
         <span className="text-[11px] font-semibold text-[#B45309] group-open:hidden">
           Xem toàn bài
@@ -692,7 +723,9 @@ export function QuizArena({
       </summary>
       <blockquote
         className={`p-4 text-sm sm:text-base leading-relaxed whitespace-pre-line ${
-          isEnglishReadingSplit ? 'max-h-64 xl:max-h-none overflow-y-auto' : 'max-h-64 overflow-y-auto'
+          isReadingSplit
+            ? 'max-h-64 xl:max-h-[70vh] overflow-y-auto'
+            : 'max-h-64 overflow-y-auto'
         }`}
       >
         <MathText text={currentQuestion.passage} />
@@ -733,10 +766,26 @@ export function QuizArena({
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold tabular-nums">
           <div className="text-[#0369A1]" data-testid="quiz-hud-matrix-score">
-            <span className="text-[#5B7A99] font-normal mr-1">Điểm ma trận:</span>
-            <span className="font-mono font-bold text-base">
-              {formatMatrixPoints(liveStats.earnedMatrixPoints)}/{formatMatrixPoints(liveStats.maxMatrixPoints)}
-            </span>
+            {isTiengVietDualScale && tvReadingStats && tvWritingStats ? (
+              <>
+                <span className="text-[#5B7A99] font-normal mr-1">Đọc &amp; LTVC:</span>
+                <span className="font-mono font-bold text-base">
+                  {formatMatrixPoints(tvReadingStats.earnedMatrixPoints)}/8đ
+                </span>
+                <span className="text-[#94A3B8] mx-1.5" aria-hidden="true">·</span>
+                <span className="text-[#5B7A99] font-normal mr-1">Viết:</span>
+                <span className="font-mono font-bold text-base">
+                  {formatMatrixPoints(tvWritingStats.earnedMatrixPoints)}/10đ
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="text-[#5B7A99] font-normal mr-1">Điểm ma trận:</span>
+                <span className="font-mono font-bold text-base">
+                  {formatMatrixPoints(liveStats.earnedMatrixPoints)}/{formatMatrixPoints(liveStats.maxMatrixPoints)}
+                </span>
+              </>
+            )}
           </div>
           {streak > 0 && (
             <div className="text-[#D97706]">
@@ -805,9 +854,6 @@ export function QuizArena({
             )}
           </div>
 
-          {/* Non-split Reading Passage (e.g. Vietnamese reading comprehension) */}
-          {!isEnglishReadingSplit && passageNode}
-
           {/* Source Worksheet Image with Zoom Lightbox (skipped for Part 22 where it opens via compact button) */}
           {currentQuestion.imageUrl &&
             !(currentQuestion.pictureDragChips && currentQuestion.pictureDragChips.length > 0) && (
@@ -830,23 +876,24 @@ export function QuizArena({
             />
           )}
 
-          {/* Optional English Side-by-Side Split Wrapper for Reading Comprehension (Part 11, 16, 17) */}
+          {/* Side-by-Side Split Wrapper for Reading Comprehension (Tiếng Anh & Tiếng Việt) */}
           <div
             className={
-              isEnglishReadingSplit
+              isReadingSplit
                 ? 'mt-4 grid grid-cols-1 xl:grid-cols-12 gap-5 items-start'
                 : undefined
             }
+            data-reading-split={isReadingSplit ? 'true' : undefined}
           >
-            {isEnglishReadingSplit && (
+            {isReadingSplit && (
               <div className="xl:col-span-5">{passageNode}</div>
             )}
 
-            <div className={isEnglishReadingSplit ? 'xl:col-span-7 min-w-0' : undefined}>
+            <div className={isReadingSplit ? 'xl:col-span-7 min-w-0' : undefined}>
 
           {/* MULTIPLE CHOICE OPTIONS */}
           {currentQuestion.kind === 'mcq' && (
-            <div className="mt-5 space-y-3" data-testid="mcq-options-list">
+            <div className={`${isReadingSplit ? '' : 'mt-5'} space-y-3`} data-testid="mcq-options-list">
               {shownOptions.map((opt, idx) => {
                 const keyLabel = OPTION_KEYS[idx] ?? 'A';
                 const isSelected = currentAnswer?.selectedOptionId === opt.id;
@@ -932,7 +979,7 @@ export function QuizArena({
             const falseLabel = currentQuestion.trueFalseLabels?.falseLabel ?? 'Sai (S)';
             return (
               <div
-                className={`${isEnglishReadingSplit ? '' : 'mt-5'} space-y-3`}
+                className={`${isReadingSplit ? '' : 'mt-5'} space-y-3`}
                 data-testid="true-false-list"
               >
                 {currentQuestion.statements.map((st) => {
@@ -1049,7 +1096,7 @@ export function QuizArena({
 
           {/* ESSAY SECTION — INTERACTIVE FILL-IN-BLANK / DRAG-DROP OR FREE-TEXT */}
           {currentQuestion.kind === 'essay' && (
-            <div className={`${isEnglishReadingSplit ? '' : 'mt-4'} space-y-4`}>
+            <div className={`${isReadingSplit ? '' : 'mt-4'} space-y-4`}>
               {currentIsInteractive ? (
                 <>
                   {/* DRAG-AND-DROP ORDERING BOARD */}
@@ -2067,30 +2114,45 @@ export function QuizArena({
               </span>
             </div>
 
-            {/* Section Matrix Breakdown (shown for non-English subjects with explicit TN/TL split) */}
+            {/* Section Matrix Breakdown (shown for non-English subjects with explicit TN/TL or TV Đọc/Viết split) */}
             {!isEnglishQuestion && (
               <div className="grid grid-cols-2 gap-2 text-xs tabular-nums">
-                <div className="rounded-xl bg-[#F4FAFF] border border-[#D4E6F8] px-2.5 py-1.5">
-                  <p className="text-[#5B7A99]">Trắc nghiệm</p>
-                  <p className="font-mono font-bold text-[#0369A1] text-sm mt-0.5">
-                    {formatMatrixPoints(liveStats.mcqEarnedMatrix)}/{formatMatrixPoints(liveStats.mcqMaxMatrix)}đ
-                  </p>
-                </div>
-                <div className="rounded-xl bg-[#F4FBF8] border border-[#C6F0DF] px-2.5 py-1.5">
-                  <p className="text-[#5B7A99]">Tự luận</p>
-                  <p className="font-mono font-bold text-[#047857] text-sm mt-0.5">
-                    {formatMatrixPoints(liveStats.essayEarnedMatrix)}/{formatMatrixPoints(liveStats.essayMaxMatrix)}đ
-                  </p>
-                </div>
+                {isTiengVietDualScale && tvReadingStats && tvWritingStats ? (
+                  <>
+                    <div className="rounded-xl bg-[#F4FAFF] border border-[#D4E6F8] px-2.5 py-1.5">
+                      <p className="text-[#5B7A99]">Đọc &amp; LTVC</p>
+                      <p className="font-mono font-bold text-[#0369A1] text-sm mt-0.5">
+                        {formatMatrixPoints(tvReadingStats.earnedMatrixPoints)}/8đ
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-[#F4FBF8] border border-[#C6F0DF] px-2.5 py-1.5">
+                      <p className="text-[#5B7A99]">Tập làm văn</p>
+                      <p className="font-mono font-bold text-[#047857] text-sm mt-0.5">
+                        {formatMatrixPoints(tvWritingStats.earnedMatrixPoints)}/10đ
+                      </p>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="rounded-xl bg-[#F4FAFF] border border-[#D4E6F8] px-2.5 py-1.5">
+                      <p className="text-[#5B7A99]">Trắc nghiệm</p>
+                      <p className="font-mono font-bold text-[#0369A1] text-sm mt-0.5">
+                        {formatMatrixPoints(liveStats.mcqEarnedMatrix)}/{formatMatrixPoints(liveStats.mcqMaxMatrix)}đ
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-[#F4FBF8] border border-[#C6F0DF] px-2.5 py-1.5">
+                      <p className="text-[#5B7A99]">Tự luận</p>
+                      <p className="font-mono font-bold text-[#047857] text-sm mt-0.5">
+                        {formatMatrixPoints(liveStats.essayEarnedMatrix)}/{formatMatrixPoints(liveStats.essayMaxMatrix)}đ
+                      </p>
+                    </div>
+                  </>
+                )}
               </div>
             )}
 
-            <div
-              className={`grid gap-1.5 ${
-                questions.length >= 15 ? 'grid-cols-6' : 'grid-cols-5'
-              }`}
-            >
-              {questions.map((q, idx) => {
+            {(() => {
+              const renderMapButton = (q: Question, idx: number, showEssayStar: boolean) => {
                 const ans = answers[q.id];
                 const isCurrent = idx === currentIndex;
                 let btnClass =
@@ -2112,7 +2174,7 @@ export function QuizArena({
                   btnClass = 'bg-[#FEF3C7] border-[#F59E0B] text-[#92400E]';
                 }
 
-                const isEssaySection = !isEnglishQuestion && getQuestionMatrixSection(q) === 'essay';
+                const isEssaySection = showEssayStar && getQuestionMatrixSection(q) === 'essay';
 
                 return (
                   <button
@@ -2132,14 +2194,84 @@ export function QuizArena({
                     {isEssaySection ? '*' : ''}
                   </button>
                 );
-              })}
-            </div>
+              };
+
+              if (isTiengVietDualScale) {
+                return (
+                  <div className="space-y-3" data-testid="grouped-question-map">
+                    <div>
+                      <p className="text-[11px] font-bold text-[#4B6B8A] mb-1.5">
+                        Phần A-II · Đọc hiểu &amp; LTVC (1–10)
+                      </p>
+                      <div className="grid grid-cols-5 gap-1.5">
+                        {questions.slice(0, 10).map((q, idx) => renderMapButton(q, idx, false))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-bold text-[#047857] mb-1.5">
+                        Phần B · Kiểm tra Viết (11)
+                      </p>
+                      <div className="grid grid-cols-5 gap-1.5">
+                        {questions.slice(10).map((q, offset) =>
+                          renderMapButton(q, 10 + offset, false)
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
+              const mcqEntries = questions
+                .map((q, idx) => ({ q, idx }))
+                .filter(({ q }) => getQuestionMatrixSection(q) === 'mcq');
+              const essayEntries = questions
+                .map((q, idx) => ({ q, idx }))
+                .filter(({ q }) => getQuestionMatrixSection(q) === 'essay');
+              const shouldSplitOutlineParts =
+                !isEnglishQuestion &&
+                questions.length >= 15 &&
+                mcqEntries.length > 0 &&
+                essayEntries.length > 0;
+
+              if (shouldSplitOutlineParts) {
+                return (
+                  <div className="space-y-3" data-testid="grouped-question-map">
+                    <div>
+                      <p className="text-[11px] font-bold text-[#0369A1] mb-1.5">
+                        Phần I · Kiến thức &amp; Trắc nghiệm ({mcqEntries.length} câu)
+                      </p>
+                      <div className="grid grid-cols-6 gap-1.5">
+                        {mcqEntries.map(({ q, idx }) => renderMapButton(q, idx, false))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-bold text-[#047857] mb-1.5">
+                        Phần II · Tự luận trọng tâm ({essayEntries.length} câu)
+                      </p>
+                      <div className="grid grid-cols-6 gap-1.5">
+                        {essayEntries.map(({ q, idx }) => renderMapButton(q, idx, false))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <div
+                  className={`grid gap-1.5 ${
+                    questions.length >= 15 ? 'grid-cols-6' : 'grid-cols-5'
+                  }`}
+                >
+                  {questions.map((q, idx) => renderMapButton(q, idx, !isEnglishQuestion))}
+                </div>
+              );
+            })()}
 
             <p className="text-[11px] text-[#5B7A99] leading-relaxed">
               <span className="font-semibold text-[#065F46]">Xanh:</span> Đúng ·{' '}
               <span className="font-semibold text-[#9F1239]">Hồng:</span> Sai ·{' '}
               <span className="font-semibold text-[#92400E]">Vàng:</span> Đã nộp
-              {!isEnglishQuestion && (
+              {!isEnglishQuestion && !isTiengVietDualScale && questions.length < 15 && (
                 <>
                   {' '}· <span className="font-mono font-bold">*</span> Tự luận
                 </>

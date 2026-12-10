@@ -683,13 +683,13 @@ test('Khoa học Mã đề 11–13 are tagged as Ôn tập dựa theo đề cư�
   assert.equal(stats.earnedMatrixPoints, 2);
 });
 
-test('Lịch sử & Địa lý official-outline sets are numbered Đề số 01, 02, 03 with 6đ Trắc nghiệm + 4đ Tự luận', async () => {
+test('Lịch sử & Địa lí official-outline sets are numbered Đề thi thử 01, 02, 03 with 6đ Trắc nghiệm + 4đ Tự luận', async () => {
   const { computeMatrixStructure, evaluateInteractiveEssay } = await import('./quizEngine');
 
   const expectedSets = [
-    { id: 'lsdl-de-dc-01', title: 'Lịch sử & Địa lý 4 – Đề số 01', level: 'Đề số 01' },
-    { id: 'lsdl-de-dc-02', title: 'Lịch sử & Địa lý 4 – Đề số 02', level: 'Đề số 02' },
-    { id: 'lsdl-de-dc-03', title: 'Lịch sử & Địa lý 4 – Đề số 03', level: 'Đề số 03' },
+    { id: 'lsdl-de-dc-01', title: 'Lịch sử & Địa lí 4 – Đề thi thử 01', level: 'Đề thi thử 01' },
+    { id: 'lsdl-de-dc-02', title: 'Lịch sử & Địa lí 4 – Đề thi thử 02', level: 'Đề thi thử 02' },
+    { id: 'lsdl-de-dc-03', title: 'Lịch sử & Địa lí 4 – Đề thi thử 03', level: 'Đề thi thử 03' },
   ];
 
   for (const spec of expectedSets) {
@@ -738,9 +738,9 @@ test('Công nghệ official-outline sets 01–03 have 5đ Trắc nghiệm + 5đ 
   } = await import('./quizEngine');
 
   const expectedSets = [
-    { id: 'cn-de-dc-01', title: 'Công nghệ 4 – Đề số 01', level: 'Đề số 01' },
-    { id: 'cn-de-dc-02', title: 'Công nghệ 4 – Đề số 02', level: 'Đề số 02' },
-    { id: 'cn-de-dc-03', title: 'Công nghệ 4 – Đề số 03', level: 'Đề số 03' },
+    { id: 'cn-de-dc-01', title: 'Công nghệ 4 – Đề thi thử 01', level: 'Đề thi thử 01' },
+    { id: 'cn-de-dc-02', title: 'Công nghệ 4 – Đề thi thử 02', level: 'Đề thi thử 02' },
+    { id: 'cn-de-dc-03', title: 'Công nghệ 4 – Đề thi thử 03', level: 'Đề thi thử 03' },
   ];
 
   for (const spec of expectedSets) {
@@ -1255,6 +1255,98 @@ test('Tiếng Anh 4 refined interactive formats (Parts 2, 4, 6, 8, 11, 12, 13, 1
   for (const b of part23.blanks!) {
     assert.equal(b.noWrapRow, true);
     assert.equal(b.compactInput, true);
+  }
+});
+
+test('Non-English 5-subject audit refinements: unique set titles, GDPT 2018 spelling, drag-and-drop matching, and lesson ordering', () => {
+  // 1. Zero duplicate exam set titles within any subject
+  for (const subject of SEED_QUESTION_BANK.subjects) {
+    const sets = SEED_QUESTION_BANK.examSets.filter((s) => s.subjectId === subject.id);
+    const titles = sets.map((s) => s.title.trim());
+    assert.equal(
+      new Set(titles).size,
+      titles.length,
+      `Duplicate exam set titles detected in subject ${subject.id}`
+    );
+  }
+
+  // 2. Standardized GDPT 2018 spelling "Lịch sử & Địa lí"
+  const lsdl = SEED_QUESTION_BANK.subjects.find((s) => s.id === 'lich-su-dia-ly');
+  assert.equal(lsdl?.name, 'Lịch sử & Địa lí');
+  assert.equal(lsdl?.shortName, 'Lịch sử - Địa lí');
+
+  // 3. All 9 Step 2 pure 1-to-1 matching questions use drag-and-drop
+  const dragDropIds = [
+    'kh-11-q3',
+    'kh-12-q3',
+    'kh-13-q3',
+    'lsdl-dc01-q5',
+    'lsdl-dc02-q5',
+    'lsdl-dc03-q5',
+    'cn-dc01-q4',
+    'cn-dc02-q4',
+    'cn-dc03-q4',
+  ];
+  for (const id of dragDropIds) {
+    const q = SEED_QUESTION_BANK.questions.find((item) => item.id === id);
+    assert.ok(q, `Missing Step 2 matching question ${id}`);
+    assert.equal(q.matching?.dragAndDrop, true, `${id} should enable dragAndDrop`);
+  }
+
+  // 4. Toán lessons ordered logically: Bài 7 - 8 before Bài 10 - 15
+  const toanLessons = SEED_QUESTION_BANK.lessons.filter((l) => l.subjectId === 'toan');
+  const idx78 = toanLessons.findIndex((l) => l.lessonCode.includes('7 - 8'));
+  const idx1015 = toanLessons.findIndex((l) => l.lessonCode.includes('10 - 15'));
+  assert.ok(idx78 >= 0 && idx1015 >= 0 && idx78 < idx1015, 'Toán Bài 7 - 8 should precede Bài 10 - 15');
+
+  // 5. Tiếng Việt lessons ordered logically: Phần A-I Đọc thành tiếng first
+  const tvLessons = SEED_QUESTION_BANK.lessons.filter((l) => l.subjectId === 'tieng-viet');
+  assert.match(tvLessons[0]?.chapter ?? '', /Phần A-I/i, 'Tiếng Việt Phần A-I should be first');
+});
+
+test('Topics tab across all 6 subjects has clean text, no raw LaTeX, and accurate Tiếng Anh Part mapping', () => {
+  // 1. No raw LaTeX delimiters in any topic title or description
+  for (const topic of SEED_QUESTION_BANK.topics) {
+    assert.ok(
+      !topic.title.includes('$') && !topic.description.includes('$'),
+      `Topic ${topic.id} contains raw LaTeX $ syntax`
+    );
+  }
+
+  // 2. Khoa học topics omit redundant "Chủ đề " prefix
+  const khTopics = SEED_QUESTION_BANK.topics.filter((t) => t.subjectId === 'khoa-hoc');
+  for (const topic of khTopics) {
+    assert.ok(
+      !topic.title.startsWith('Chủ đề '),
+      `Khoa học topic ${topic.id} should not repeat "Chủ đề " prefix`
+    );
+  }
+
+  // 3. Tiếng Anh topic descriptions list the exact Part numbers present in their questions
+  const taTopics = SEED_QUESTION_BANK.topics.filter((t) => t.subjectId === 'tieng-anh');
+  for (const topic of taTopics) {
+    const descMatch = topic.description.match(/\(Part\s+([^)]+)\)/i);
+    assert.ok(descMatch, `Tiếng Anh topic ${topic.id} should list its Parts in description`);
+    const listedParts = descMatch[1]
+      .split(',')
+      .map((n) => Number(n.trim()))
+      .sort((a, b) => a - b);
+    const actualParts = Array.from(
+      new Set(
+        SEED_QUESTION_BANK.questions
+          .filter((q) => q.topicId === topic.id)
+          .map((q) => {
+            const m = q.prompt.match(/Part\s+(\d+)/i);
+            return m ? Number(m[1]) : -1;
+          })
+          .filter((n) => n > 0)
+      )
+    ).sort((a, b) => a - b);
+    assert.deepEqual(
+      listedParts,
+      actualParts,
+      `Tiếng Anh topic ${topic.id} description Parts must match actual questions`
+    );
   }
 });
 
