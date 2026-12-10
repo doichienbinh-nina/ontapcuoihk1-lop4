@@ -14,6 +14,7 @@ import type { AttemptAnswer, Question, QuizOption } from '../types';
 import {
   buildSortedSummaryRows,
   computeSessionStats,
+  evaluateInteractiveEssay,
   formatMatrixPoints,
   isInteractiveEssay,
 } from '../utils/quizEngine';
@@ -22,6 +23,7 @@ import { FireworksCanvas } from './FireworksCanvas';
 import { MathText } from './MathText';
 import { PipiMascot } from './SkyLabArt';
 import { triggerSkyLabCelebration } from './SkyLabCanvas';
+import { ZoomableImage } from './ZoomableImage';
 
 interface SummaryViewProps {
   title: string;
@@ -178,7 +180,9 @@ export function SummaryView({
 
         {/* Clean Unboxed Matrix KPI Strip */}
         <div
-          className={`mt-6 pt-5 border-t grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums ${
+          className={`mt-6 pt-5 border-t grid grid-cols-2 ${
+            stats.mcqTotal > 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+          } gap-4 tabular-nums ${
             stats.isPerfectScore ? 'border-[#FDE68A]' : 'border-[#E1EEF9]'
           }`}
         >
@@ -188,17 +192,21 @@ export function SummaryView({
               {earnedFormatted} / {maxFormatted} đ
             </p>
           </div>
+          {stats.mcqTotal > 0 && (
+            <div>
+              <p className="text-xs font-medium text-[#5B7A99]">
+                Phần Trắc nghiệm ({stats.mcqCorrect}/{stats.mcqTotal} câu)
+              </p>
+              <p className="font-display font-extrabold text-2xl text-[#059669]">
+                {formatMatrixPoints(stats.mcqEarnedMatrix)} / {formatMatrixPoints(stats.mcqMaxMatrix)} đ
+              </p>
+            </div>
+          )}
           <div>
             <p className="text-xs font-medium text-[#5B7A99]">
-              Phần Trắc nghiệm ({stats.mcqCorrect}/{stats.mcqTotal} câu)
-            </p>
-            <p className="font-display font-extrabold text-2xl text-[#059669]">
-              {formatMatrixPoints(stats.mcqEarnedMatrix)} / {formatMatrixPoints(stats.mcqMaxMatrix)} đ
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-medium text-[#5B7A99]">
-              Phần Tự luận ({stats.essayCompleted}/{stats.essayTotal} câu)
+              {stats.mcqTotal > 0
+                ? `Phần Tự luận (${stats.essayCompleted}/${stats.essayTotal} câu)`
+                : `Đã hoàn thành (${stats.essayCompleted}/${stats.essayTotal} bài)`}
             </p>
             <p className="font-display font-extrabold text-2xl text-[#D97706]">
               {formatMatrixPoints(stats.essayEarnedMatrix)} /{' '}
@@ -256,6 +264,12 @@ export function SummaryView({
                 const isWrong = row.status === 'wrong';
                 const isCorrect = row.status === 'correct';
                 const isEssay = row.status === 'essay';
+                const isMultiItemInteractive =
+                  isInteractiveEssay(row.question) &&
+                  (row.question.blanks?.length ?? 0) >= 6;
+                const interactiveEval = isMultiItemInteractive
+                  ? evaluateInteractiveEssay(row.question, row.answer)
+                  : null;
 
                 return (
                   <tr
@@ -321,15 +335,35 @@ export function SummaryView({
                       <p className="font-semibold text-[#0F2440] leading-snug whitespace-pre-line">
                         <MathText text={row.question.prompt} />
                       </p>
-                      {(row.question.kind !== 'essay' || isInteractiveEssay(row.question)) && (
-                        <p className="mt-1.5 text-xs text-[#476788] leading-relaxed whitespace-pre-line">
-                          <strong className="text-[#1E3A5F]">Giải thích: </strong>
-                          <MathText text={row.question.explanation} />
-                        </p>
+                      {row.question.imageUrl && (
+                        <div className="mt-2">
+                          <ZoomableImage
+                            src={row.question.imageUrl}
+                            alt={row.question.imageCaption || row.question.prompt}
+                            compact
+                            imgClassName="h-20 w-auto"
+                          />
+                        </div>
                       )}
+                      {(row.question.kind !== 'essay' || isInteractiveEssay(row.question)) &&
+                        (isMultiItemInteractive ? (
+                          <details className="mt-1.5 text-xs text-[#476788]">
+                            <summary className="cursor-pointer font-semibold text-[#0369A1] hover:text-[#0284C7] select-none">
+                              Xem giải thích chi tiết
+                            </summary>
+                            <p className="mt-1 leading-relaxed whitespace-pre-line">
+                              <MathText text={row.question.explanation} />
+                            </p>
+                          </details>
+                        ) : (
+                          <p className="mt-1.5 text-xs text-[#476788] leading-relaxed whitespace-pre-line">
+                            <strong className="text-[#1E3A5F]">Giải thích: </strong>
+                            <MathText text={row.question.explanation} />
+                          </p>
+                        ))}
                     </td>
 
-                    <td className="py-4 px-3 align-top max-w-[190px]">
+                    <td className="py-4 px-3 align-top max-w-[210px]">
                       {row.question.kind === 'mcq' ? (
                         row.selectedLabel ? (
                           <span
@@ -356,6 +390,46 @@ export function SummaryView({
                           </span>
                         ) : (
                           <span className="text-[#64748B] italic">Bỏ trống</span>
+                        )
+                      ) : isMultiItemInteractive && interactiveEval ? (
+                        row.selectedText ? (
+                          <div className="text-xs">
+                            <p
+                              className={`font-bold tabular-nums ${
+                                interactiveEval.allCorrect
+                                  ? 'text-[#047857]'
+                                  : interactiveEval.correctCount > 0
+                                    ? 'text-[#B45309]'
+                                    : 'text-[#BE123C]'
+                              }`}
+                            >
+                              Đúng {interactiveEval.correctCount}/{interactiveEval.totalCount} ý
+                            </p>
+                            <details className="mt-1">
+                              <summary className="cursor-pointer font-semibold text-[#0369A1] hover:text-[#0284C7] select-none">
+                                Xem chi tiết từng ý
+                              </summary>
+                              <ul className="mt-1.5 space-y-1 text-[11px] leading-snug">
+                                {(row.question.blanks ?? []).map((blank) => {
+                                  const ok = interactiveEval.blankResults[blank.id];
+                                  const val = (row.answer?.blankAnswers?.[blank.id] ?? '').trim();
+                                  return (
+                                    <li
+                                      key={blank.id}
+                                      className={ok ? 'text-[#065F46]' : 'text-[#BE123C]'}
+                                    >
+                                      <span className="font-bold mr-1">
+                                        {ok ? '✓' : '✗'} {blank.label || blank.id}:
+                                      </span>
+                                      <span>{val || '(trống)'}</span>
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            </details>
+                          </div>
+                        ) : (
+                          <span className="text-[#64748B] italic">Chưa nộp bài</span>
                         )
                       ) : isInteractiveEssay(row.question) ? (
                         row.selectedText ? (
@@ -390,6 +464,20 @@ export function SummaryView({
                         <span className="font-mono text-xs font-bold text-[#047857]">
                           {row.correctText}
                         </span>
+                      ) : isMultiItemInteractive && interactiveEval ? (
+                        <details className="text-xs">
+                          <summary className="cursor-pointer font-semibold text-[#047857] hover:text-[#059669] select-none">
+                            Xem đáp án ({interactiveEval.totalCount} ý)
+                          </summary>
+                          <ul className="mt-1.5 space-y-1 text-[11px] leading-snug text-[#065F46]">
+                            {(row.question.blanks ?? []).map((blank) => (
+                              <li key={blank.id}>
+                                <span className="font-bold mr-1">{blank.label || blank.id}:</span>
+                                <span>{blank.correctAnswer}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
                       ) : isInteractiveEssay(row.question) && row.correctText ? (
                         <span className="text-xs font-semibold text-[#047857]">
                           {row.correctText}

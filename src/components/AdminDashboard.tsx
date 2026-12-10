@@ -733,7 +733,7 @@ export function AdminDashboard({
                 className="w-full rounded-xl border-2 border-[#BBD9F5] bg-white px-3 py-2 text-sm font-semibold"
               >
                 <option value="mcq">Trắc nghiệm (A/B/C/D)</option>
-                <option value="essay">Tự luận (AI gợi ý 3 bước)</option>
+                <option value="essay">Tự luận</option>
               </select>
             </div>
 

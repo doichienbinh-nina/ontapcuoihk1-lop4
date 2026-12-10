@@ -1,4 +1,8 @@
-import type { DiagramType, ExamSet, Question, TextbookLesson, TopicItem } from '../types';
+import type { DiagramType, ExamSet, Question, TextbookLesson, TopicItem } from '../types.ts';
+import {
+  LSDL_OFFICIAL_SOURCE_OUTLINE_QUESTIONS,
+  LSDL_OFFICIAL_SOURCE_OUTLINE_SET,
+} from './lichSuDiaLyOfficialOutline.ts';
 
 export const LSDL_TOPICS: TopicItem[] = [
   {
@@ -80,6 +84,7 @@ export const LSDL_LESSONS: TextbookLesson[] = [
 ];
 
 export const LSDL_EXAM_SETS: ExamSet[] = [
+  LSDL_OFFICIAL_SOURCE_OUTLINE_SET,
   { id: 'lsdl-de-01', subjectId: 'lich-su-dia-ly', title: 'Lịch sử & Địa lý 4 – Đề số 01', subtitle: '', durationMinutes: 40, level: 'Đề số 01' },
   { id: 'lsdl-de-02', subjectId: 'lich-su-dia-ly', title: 'Lịch sử & Địa lý 4 – Đề số 02', subtitle: '', durationMinutes: 40, level: 'Đề số 02' },
   { id: 'lsdl-de-03', subjectId: 'lich-su-dia-ly', title: 'Lịch sử & Địa lý 4 – Đề số 03', subtitle: '', durationMinutes: 40, level: 'Đề số 03' },
@@ -90,6 +95,36 @@ export const LSDL_EXAM_SETS: ExamSet[] = [
   { id: 'lsdl-de-08', subjectId: 'lich-su-dia-ly', title: 'Lịch sử & Địa lý 4 – Đề số 08', subtitle: '', durationMinutes: 40, level: 'Đề số 08' },
   { id: 'lsdl-de-09', subjectId: 'lich-su-dia-ly', title: 'Lịch sử & Địa lý 4 – Đề số 09', subtitle: '', durationMinutes: 40, level: 'Đề số 09' },
   { id: 'lsdl-de-10', subjectId: 'lich-su-dia-ly', title: 'Lịch sử & Địa lý 4 – Đề số 10', subtitle: '', durationMinutes: 40, level: 'Đề số 10' },
+  {
+    id: 'lsdl-de-dc-01',
+    subjectId: 'lich-su-dia-ly',
+    title: 'Lịch sử & Địa lý 4 – Đề số 01',
+    subtitle: 'Ôn tập dựa theo đề cương chính thức',
+    durationMinutes: 40,
+    level: 'Đề số 01',
+    category: 'de-cuong-chinh-thuc',
+    categoryLabel: 'Ôn tập dựa theo đề cương chính thức',
+  },
+  {
+    id: 'lsdl-de-dc-02',
+    subjectId: 'lich-su-dia-ly',
+    title: 'Lịch sử & Địa lý 4 – Đề số 02',
+    subtitle: 'Ôn tập dựa theo đề cương chính thức',
+    durationMinutes: 40,
+    level: 'Đề số 02',
+    category: 'de-cuong-chinh-thuc',
+    categoryLabel: 'Ôn tập dựa theo đề cương chính thức',
+  },
+  {
+    id: 'lsdl-de-dc-03',
+    subjectId: 'lich-su-dia-ly',
+    title: 'Lịch sử & Địa lý 4 – Đề số 03',
+    subtitle: 'Ôn tập dựa theo đề cương chính thức',
+    durationMinutes: 40,
+    level: 'Đề số 03',
+    category: 'de-cuong-chinh-thuc',
+    categoryLabel: 'Ôn tập dựa theo đề cương chính thức',
+  },
 ];
 
 type CorrectLetter = 'A' | 'B' | 'C' | 'D';
@@ -1031,4 +1066,740 @@ const LSDL_SPECS: LsdlExamSpec[] = [
   },
 ];
 
-export const LSDL_QUESTIONS: Question[] = LSDL_SPECS.flatMap(buildLsdlExam);
+const LSDL_OUTLINE_QUESTIONS: Question[] = [
+  // ==================== ĐỀ SỐ 01 (ÔN TẬP DỰA THEO ĐỀ CƯƠNG CHÍNH THỨC) ====================
+  {
+    id: 'lsdl-dc01-q1',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-01',
+    topicId: 'lsdl-cd-phuongtien',
+    lessonId: 'lsdl-bai-1',
+    kind: 'mcq',
+    prompt: 'Câu 1. Phương tiện nào giúp em biết vị trí các quốc gia trên thế giới?',
+    options: [
+      { id: 'opt-1', text: 'Biểu đồ và hiện vật.' },
+      { id: 'opt-2', text: 'Bản đồ và quả địa cầu.' },
+      { id: 'opt-3', text: 'Tranh ảnh và hiện vật.' },
+      { id: 'opt-4', text: 'Biểu đồ và tranh ảnh.' },
+    ],
+    correctOptionId: 'opt-2',
+    explanation: 'Bản đồ và quả địa cầu giúp xác định vị trí các quốc gia.',
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc01-q2',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-01',
+    topicId: 'lsdl-cd-diaphuong',
+    lessonId: 'lsdl-bai-2-3',
+    kind: 'mcq',
+    prompt: 'Câu 2. Thành phố Hồ Chí Minh thuộc vùng nào của nước ta?',
+    options: [
+      { id: 'opt-1', text: 'Đồng bằng Bắc Bộ.' },
+      { id: 'opt-2', text: 'Trung du và miền núi phía Bắc.' },
+      { id: 'opt-3', text: 'Nam Bộ.' },
+    ],
+    correctOptionId: 'opt-3',
+    explanation: 'Thành phố Hồ Chí Minh thuộc vùng Nam Bộ.',
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc01-q3',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-01',
+    topicId: 'lsdl-cd-trungdu',
+    lessonId: 'lsdl-bai-4-5',
+    kind: 'mcq',
+    prompt: 'Câu 3. Dãy Hoàng Liên Sơn có đỉnh Phan-xi-păng thuộc vùng nào?',
+    options: [
+      { id: 'opt-1', text: 'Trung du và miền núi phía Bắc.' },
+      { id: 'opt-2', text: 'Nam Bộ.' },
+      { id: 'opt-3', text: 'Đồng bằng Bắc Bộ.' },
+    ],
+    correctOptionId: 'opt-1',
+    explanation: 'Dãy Hoàng Liên Sơn thuộc vùng Trung du và miền núi phía Bắc.',
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc01-q4',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-01',
+    topicId: 'lsdl-cd-dongbang',
+    lessonId: 'lsdl-bai-11',
+    kind: 'mcq',
+    prompt: 'Câu 4. Cặp tên gọi nào chỉ cùng một con sông?',
+    options: [
+      { id: 'opt-1', text: 'Sông Thái Bình – sông Hồng.' },
+      { id: 'opt-2', text: 'Sông Thái Bình – sông Cái.' },
+      { id: 'opt-3', text: 'Sông Hồng – sông Cái.' },
+    ],
+    correctOptionId: 'opt-3',
+    explanation: 'Sông Cái là tên gọi khác của sông Hồng.',
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc01-q5',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-01',
+    topicId: 'lsdl-cd-dongbang',
+    lessonId: 'lsdl-bai-8-10',
+    kind: 'essay',
+    matrixSection: 'mcq',
+    prompt: 'Câu 5. Nối thông tin ở cột A với thông tin ở cột B cho phù hợp.',
+    matching: {
+      leftTitle: 'Cột A',
+      rightTitle: 'Cột B',
+      leftItems: [
+        { id: '1', text: 'Hệ thống đê sông Hồng' },
+        { id: '2', text: 'Làng nghề truyền thống Bát Tràng' },
+        { id: '3', text: 'Đời sống của người Việt cổ' },
+        { id: '4', text: 'Quốc Tử Giám' },
+      ],
+      rightItems: [
+        {
+          id: 'a',
+          text: 'Là nơi học tập của các hoàng tử, con gia đình quý tộc, quan lại và những người giỏi trong nước.',
+        },
+        {
+          id: 'b',
+          text: 'Ở nhà sàn, đi lại chủ yếu bằng thuyền, có tục nhuộm răng đen, ăn trầu và thờ cúng tổ tiên.',
+        },
+        {
+          id: 'c',
+          text: 'Ngăn lũ lụt và giúp người dân có thể trồng lúa nhiều vụ trong năm.',
+        },
+        {
+          id: 'd',
+          text: 'Chuyên làm đồ gốm, sứ từ đất sét qua quá trình phơi sấy, nung và tráng men.',
+        },
+      ],
+    },
+    blanks: [
+      {
+        id: 'm1',
+        label: '1.',
+        prefix: 'Hệ thống đê sông Hồng nối với ý',
+        correctAnswer: 'c',
+        acceptedAnswers: ['1-c', '1 - c', '1–c'],
+        answerMode: 'text',
+        placeholder: 'a / b / c / d',
+      },
+      {
+        id: 'm2',
+        label: '2.',
+        prefix: 'Làng nghề truyền thống Bát Tràng nối với ý',
+        correctAnswer: 'd',
+        acceptedAnswers: ['2-d', '2 - d', '2–d'],
+        answerMode: 'text',
+        placeholder: 'a / b / c / d',
+      },
+      {
+        id: 'm3',
+        label: '3.',
+        prefix: 'Đời sống của người Việt cổ nối với ý',
+        correctAnswer: 'b',
+        acceptedAnswers: ['3-b', '3 - b', '3–b'],
+        answerMode: 'text',
+        placeholder: 'a / b / c / d',
+      },
+      {
+        id: 'm4',
+        label: '4.',
+        prefix: 'Quốc Tử Giám nối với ý',
+        correctAnswer: 'a',
+        acceptedAnswers: ['4-a', '4 - a', '4–a'],
+        answerMode: 'text',
+        placeholder: 'a / b / c / d',
+      },
+    ],
+    explanation:
+      '• 1 – c: Hệ thống đê sông Hồng — Ngăn lũ lụt và giúp người dân có thể trồng lúa nhiều vụ trong năm. (0,5 điểm)\n• 2 – d: Làng nghề truyền thống Bát Tràng — Chuyên làm đồ gốm, sứ từ đất sét qua quá trình phơi sấy, nung và tráng men. (0,5 điểm)\n• 3 – b: Đời sống của người Việt cổ — Ở nhà sàn, đi lại chủ yếu bằng thuyền, có tục nhuộm răng đen, ăn trầu và thờ cúng tổ tiên. (0,5 điểm)\n• 4 – a: Quốc Tử Giám — Là nơi học tập của các hoàng tử, con gia đình quý tộc, quan lại và những người giỏi trong nước. (0,5 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Nối đúng 4 cặp thông tin giữa Cột A và Cột B (0,5 điểm/cặp, tổng 2 điểm).',
+      step2Method: 'Liên hệ vai trò của đê sông Hồng, làng nghề Bát Tràng, đời sống người Việt cổ và chức năng Quốc Tử Giám.',
+      step3FinalAnswer:
+        '• 1 – c: Hệ thống đê sông Hồng — Ngăn lũ lụt và giúp người dân có thể trồng lúa nhiều vụ trong năm. (0,5 điểm)\n• 2 – d: Làng nghề truyền thống Bát Tràng — Chuyên làm đồ gốm, sứ từ đất sét qua quá trình phơi sấy, nung và tráng men. (0,5 điểm)\n• 3 – b: Đời sống của người Việt cổ — Ở nhà sàn, đi lại chủ yếu bằng thuyền, có tục nhuộm răng đen, ăn trầu và thờ cúng tổ tiên. (0,5 điểm)\n• 4 – a: Quốc Tử Giám — Là nơi học tập của các hoàng tử, con gia đình quý tộc, quan lại và những người giỏi trong nước. (0,5 điểm)',
+    },
+    points: 20,
+    difficulty: 'van-dung',
+  },
+  {
+    id: 'lsdl-dc01-q6',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-01',
+    topicId: 'lsdl-cd-trungdu',
+    lessonId: 'lsdl-bai-4-5',
+    kind: 'essay',
+    prompt: 'Câu 6. Em hãy kể tên bốn dân tộc sinh sống ở vùng Trung du và miền núi phía Bắc.',
+    explanation:
+      '• Mỗi tên đúng, không trùng: Mường, Thái, Dao, Mông, Tày, Nùng (chọn bốn). (0,25 × 4 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Kể đúng tên bốn dân tộc sinh sống ở vùng Trung du và miền núi phía Bắc (0,25 điểm mỗi tên đúng, không trùng).',
+      step2Method: 'Nhớ lại các dân tộc tiêu biểu ở vùng Trung du và miền núi phía Bắc như Mường, Thái, Dao, Mông, Tày, Nùng.',
+      step3FinalAnswer:
+        '• Mỗi tên đúng, không trùng: Mường, Thái, Dao, Mông, Tày, Nùng (chọn bốn). (0,25 × 4 điểm)',
+    },
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc01-q7',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-01',
+    topicId: 'lsdl-cd-diaphuong',
+    lessonId: 'lsdl-bai-2-3',
+    kind: 'essay',
+    prompt: 'Câu 7. Trình bày hai hoạt động kinh tế nổi bật của Thành phố Hồ Chí Minh.',
+    explanation:
+      '• Công nghiệp: phát triển mạnh với nhiều khu công nghiệp, khu công nghệ cao. (0,5 điểm)\n• Dịch vụ: thương mại, ngân hàng, tài chính, du lịch, giao thông vận tải (nêu được ví dụ phù hợp). (0,5 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Trình bày đủ hai hoạt động kinh tế nổi bật của Thành phố Hồ Chí Minh kèm biểu hiện cụ thể (0,5 điểm/hoạt động).',
+      step2Method: 'Nêu rõ hai lĩnh vực Công nghiệp và Dịch vụ cùng ví dụ đặc trưng.',
+      step3FinalAnswer:
+        '• Công nghiệp: phát triển mạnh với nhiều khu công nghiệp, khu công nghệ cao. (0,5 điểm)\n• Dịch vụ: thương mại, ngân hàng, tài chính, du lịch, giao thông vận tải (nêu được ví dụ phù hợp). (0,5 điểm)',
+    },
+    points: 10,
+    difficulty: 'van-dung',
+  },
+  {
+    id: 'lsdl-dc01-q8',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-01',
+    topicId: 'lsdl-cd-trungdu',
+    lessonId: 'lsdl-bai-4-5',
+    kind: 'essay',
+    prompt:
+      'Câu 8. Ở một sườn đồi dốc thuộc vùng Trung du và miền núi phía Bắc, đất dễ bị xói mòn. Em đề xuất cách làm ruộng vừa trồng được lúa vừa hạn chế xói mòn đất và giải thích.',
+    explanation:
+      '• Đề xuất làm ruộng bậc thang. (0,5 điểm)\n• Giải thích: tận dụng đất ở sườn đồi, sườn núi có độ dốc để trồng lúa và hạn chế xói mòn đất. (0,5 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Nêu đúng cách làm ruộng phù hợp với đất dốc (0,5 điểm) và giải thích tác dụng (0,5 điểm).',
+      step2Method: 'Liên hệ cách khai thác tự nhiên của người dân vùng Trung du và miền núi phía Bắc: làm ruộng bậc thang.',
+      step3FinalAnswer:
+        '• Đề xuất làm ruộng bậc thang. (0,5 điểm)\n• Giải thích: tận dụng đất ở sườn đồi, sườn núi có độ dốc để trồng lúa và hạn chế xói mòn đất. (0,5 điểm)',
+    },
+    points: 10,
+    difficulty: 'nang-cao',
+  },
+  {
+    id: 'lsdl-dc01-q9',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-01',
+    topicId: 'lsdl-cd-dongbang',
+    lessonId: 'lsdl-bai-12-13',
+    kind: 'essay',
+    prompt:
+      'Câu 9. Khi tham quan Văn Miếu – Quốc Tử Giám, em cần làm gì để góp phần giữ gìn di tích? Nêu hai việc làm cụ thể.',
+    explanation:
+      '• Mỗi việc đúng, khác nhau: tuân thủ nội quy; giữ vệ sinh, bỏ rác đúng nơi; không vẽ bậy, khắc chữ; không leo trèo, sờ lên đầu rùa, bia Tiến sĩ hay hiện vật cổ. (0,5 × 2 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Nêu được hai việc làm cụ thể, khác nhau để giữ gìn khu di tích Văn Miếu – Quốc Tử Giám (0,5 điểm/việc).',
+      step2Method: 'Chọn hai hành động văn minh, bảo vệ cảnh quan và hiện vật khi đi tham quan di tích.',
+      step3FinalAnswer:
+        '• Mỗi việc đúng, khác nhau: tuân thủ nội quy; giữ vệ sinh, bỏ rác đúng nơi; không vẽ bậy, khắc chữ; không leo trèo, sờ lên đầu rùa, bia Tiến sĩ hay hiện vật cổ. (0,5 × 2 điểm)',
+    },
+    points: 10,
+    difficulty: 'nang-cao',
+  },
+
+  // ==================== ĐỀ SỐ 02 (ÔN TẬP DỰA THEO ĐỀ CƯƠNG CHÍNH THỨC) ====================
+  {
+    id: 'lsdl-dc02-q1',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-02',
+    topicId: 'lsdl-cd-phuongtien',
+    lessonId: 'lsdl-bai-1',
+    kind: 'mcq',
+    prompt:
+      'Câu 1. Đâu là tên một phương tiện giúp em tìm hiểu bản đồ và hình ảnh địa lí trên thiết bị số?',
+    options: [
+      { id: 'opt-1', text: 'Hiện vật.' },
+      { id: 'opt-2', text: 'Quả địa cầu.' },
+      { id: 'opt-3', text: 'Bản đồ số.' },
+      { id: 'opt-4', text: 'Biểu đồ.' },
+    ],
+    correctOptionId: 'opt-3',
+    explanation:
+      'Bản đồ số là phương tiện giúp tìm hiểu bản đồ và hình ảnh địa lí trên thiết bị số.',
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc02-q2',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-02',
+    topicId: 'lsdl-cd-diaphuong',
+    lessonId: 'lsdl-bai-2-3',
+    kind: 'mcq',
+    prompt: 'Câu 2. Vùng nào là nơi có Thành phố Hồ Chí Minh?',
+    options: [
+      { id: 'opt-1', text: 'Nam Bộ.' },
+      { id: 'opt-2', text: 'Đồng bằng Bắc Bộ.' },
+      { id: 'opt-3', text: 'Trung du và miền núi phía Bắc.' },
+    ],
+    correctOptionId: 'opt-1',
+    explanation: 'Thành phố Hồ Chí Minh thuộc vùng Nam Bộ.',
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc02-q3',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-02',
+    topicId: 'lsdl-cd-trungdu',
+    lessonId: 'lsdl-bai-4-5',
+    kind: 'mcq',
+    prompt:
+      'Câu 3. Nhóm nào dưới đây gồm toàn các dân tộc sinh sống ở vùng Trung du và miền núi phía Bắc?',
+    options: [
+      { id: 'opt-1', text: 'Mường, Thái, Bát Tràng.' },
+      { id: 'opt-2', text: 'Dao, Mông, Tày, Nùng.' },
+      { id: 'opt-3', text: 'Thái, Đông Đô, Dao.' },
+      { id: 'opt-4', text: 'Tày, Nùng, Thăng Long.' },
+    ],
+    correctOptionId: 'opt-2',
+    explanation:
+      'Dao, Mông, Tày và Nùng đều là các dân tộc ở vùng Trung du và miền núi phía Bắc. Các nhóm khác lẫn tên địa danh.',
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc02-q4',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-02',
+    topicId: 'lsdl-cd-dongbang',
+    lessonId: 'lsdl-bai-12-13',
+    kind: 'mcq',
+    prompt: 'Câu 4. Nhóm nào gồm các tên gọi của Hà Nội trong lịch sử?',
+    options: [
+      { id: 'opt-1', text: 'Thăng Long, Đông Đô, Đông Quan, Đông Kinh.' },
+      { id: 'opt-2', text: 'Thăng Long, Đông Đô, Bát Tràng, Đông Kinh.' },
+      { id: 'opt-3', text: 'Đông Quan, Đông Kinh, Bến Nhà Rồng, Đông Đô.' },
+      { id: 'opt-4', text: 'Thăng Long, Đông Quan, chợ Bến Thành, Đông Kinh.' },
+    ],
+    correctOptionId: 'opt-1',
+    explanation:
+      'Bốn tên gọi của Hà Nội trong lịch sử là Thăng Long, Đông Đô, Đông Quan và Đông Kinh.',
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc02-q5',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-02',
+    topicId: 'lsdl-cd-dongbang',
+    lessonId: 'lsdl-bai-8-10',
+    kind: 'essay',
+    matrixSection: 'mcq',
+    prompt: 'Câu 5. Nối thông tin ở cột A với thông tin ở cột B cho phù hợp.',
+    matching: {
+      leftTitle: 'Cột A',
+      rightTitle: 'Cột B',
+      leftItems: [
+        { id: '1', text: 'Địa hình vùng Đồng bằng Bắc Bộ' },
+        { id: '2', text: 'Đình làng ở Đồng bằng Bắc Bộ' },
+        { id: '3', text: 'Thành Đại La' },
+        { id: '4', text: 'Bia Tiến sĩ ở Văn Miếu – Quốc Tử Giám' },
+      ],
+      rightItems: [
+        {
+          id: 'a',
+          text: 'Mặt đất rộng mà bằng phẳng, thế đất cao mà sáng sủa, ở chính giữa Nam Bắc Đông Tây.',
+        },
+        {
+          id: 'b',
+          text: 'Tương đối bằng phẳng, thuận lợi cho giao thông, sinh hoạt và sản xuất của người dân.',
+        },
+        {
+          id: 'c',
+          text: 'Khắc tên những người đỗ Tiến sĩ nhằm khuyến khích tinh thần hiếu học trong nhân dân.',
+        },
+        {
+          id: 'd',
+          text: 'Là nơi thờ Thành hoàng; sân đình là nơi diễn ra các sinh hoạt văn hoá chung của làng.',
+        },
+      ],
+    },
+    blanks: [
+      {
+        id: 'm1',
+        label: '1.',
+        prefix: 'Địa hình vùng Đồng bằng Bắc Bộ nối với ý',
+        correctAnswer: 'b',
+        acceptedAnswers: ['1-b', '1 - b', '1–b'],
+        answerMode: 'text',
+        placeholder: 'a / b / c / d',
+      },
+      {
+        id: 'm2',
+        label: '2.',
+        prefix: 'Đình làng ở Đồng bằng Bắc Bộ nối với ý',
+        correctAnswer: 'd',
+        acceptedAnswers: ['2-d', '2 - d', '2–d'],
+        answerMode: 'text',
+        placeholder: 'a / b / c / d',
+      },
+      {
+        id: 'm3',
+        label: '3.',
+        prefix: 'Thành Đại La nối với ý',
+        correctAnswer: 'a',
+        acceptedAnswers: ['3-a', '3 - a', '3–a'],
+        answerMode: 'text',
+        placeholder: 'a / b / c / d',
+      },
+      {
+        id: 'm4',
+        label: '4.',
+        prefix: 'Bia Tiến sĩ ở Văn Miếu – Quốc Tử Giám nối với ý',
+        correctAnswer: 'c',
+        acceptedAnswers: ['4-c', '4 - c', '4–c'],
+        answerMode: 'text',
+        placeholder: 'a / b / c / d',
+      },
+    ],
+    explanation:
+      '• 1 – b: Địa hình vùng Đồng bằng Bắc Bộ — Tương đối bằng phẳng, thuận lợi cho giao thông, sinh hoạt và sản xuất của người dân. (0,5 điểm)\n• 2 – d: Đình làng ở Đồng bằng Bắc Bộ — Là nơi thờ Thành hoàng; sân đình là nơi diễn ra các sinh hoạt văn hoá chung của làng. (0,5 điểm)\n• 3 – a: Thành Đại La — Mặt đất rộng mà bằng phẳng, thế đất cao mà sáng sủa, ở chính giữa Nam Bắc Đông Tây. (0,5 điểm)\n• 4 – c: Bia Tiến sĩ ở Văn Miếu – Quốc Tử Giám — Khắc tên những người đỗ Tiến sĩ nhằm khuyến khích tinh thần hiếu học trong nhân dân. (0,5 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Nối đúng 4 cặp thông tin giữa Cột A và Cột B (0,5 điểm/cặp, tổng 2 điểm).',
+      step2Method: 'Liên hệ đặc điểm địa hình Đồng bằng Bắc Bộ, chức năng đình làng, địa thế Thành Đại La và ý nghĩa bia Tiến sĩ.',
+      step3FinalAnswer:
+        '• 1 – b: Địa hình vùng Đồng bằng Bắc Bộ — Tương đối bằng phẳng, thuận lợi cho giao thông, sinh hoạt và sản xuất của người dân. (0,5 điểm)\n• 2 – d: Đình làng ở Đồng bằng Bắc Bộ — Là nơi thờ Thành hoàng; sân đình là nơi diễn ra các sinh hoạt văn hoá chung của làng. (0,5 điểm)\n• 3 – a: Thành Đại La — Mặt đất rộng mà bằng phẳng, thế đất cao mà sáng sủa, ở chính giữa Nam Bắc Đông Tây. (0,5 điểm)\n• 4 – c: Bia Tiến sĩ ở Văn Miếu – Quốc Tử Giám — Khắc tên những người đỗ Tiến sĩ nhằm khuyến khích tinh thần hiếu học trong nhân dân. (0,5 điểm)',
+    },
+    points: 20,
+    difficulty: 'van-dung',
+  },
+  {
+    id: 'lsdl-dc02-q6',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-02',
+    topicId: 'lsdl-cd-trungdu',
+    lessonId: 'lsdl-bai-4-5',
+    kind: 'essay',
+    prompt:
+      'Câu 6. Để trồng lúa trên đất dốc ở sườn đồi, sườn núi, người dân vùng Trung du và miền núi phía Bắc thường làm loại ruộng gì?',
+    explanation: '• Ruộng bậc thang. (1,0 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Gọi đúng tên loại ruộng được người dân làm trên đất dốc ở vùng Trung du và miền núi phía Bắc (1,0 điểm).',
+      step2Method: 'Nhớ lại cách thức khai thác tự nhiên đặc trưng của vùng Trung du và miền núi phía Bắc.',
+      step3FinalAnswer: '• Ruộng bậc thang. (1,0 điểm)',
+    },
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc02-q7',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-02',
+    topicId: 'lsdl-cd-diaphuong',
+    lessonId: 'lsdl-bai-2-3',
+    kind: 'essay',
+    prompt:
+      'Câu 7. Hoạt động công nghiệp và dịch vụ ở Thành phố Hồ Chí Minh phát triển như thế nào? Em hãy trình bày một nét tiêu biểu của mỗi hoạt động.',
+    explanation:
+      '• Công nghiệp phát triển mạnh, có nhiều khu công nghiệp hoặc khu công nghệ cao. (0,5 điểm)\n• Dịch vụ phát triển với các hoạt động như thương mại, ngân hàng, tài chính, du lịch, giao thông vận tải (ít nhất một ví dụ phù hợp). (0,5 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Trình bày đủ một nét tiêu biểu của công nghiệp (0,5 điểm) và một nét tiêu biểu của dịch vụ (0,5 điểm).',
+      step2Method: 'Nêu tình hình phát triển kèm ví dụ cụ thể cho từng hoạt động kinh tế ở Thành phố Hồ Chí Minh.',
+      step3FinalAnswer:
+        '• Công nghiệp phát triển mạnh, có nhiều khu công nghiệp hoặc khu công nghệ cao. (0,5 điểm)\n• Dịch vụ phát triển với các hoạt động như thương mại, ngân hàng, tài chính, du lịch, giao thông vận tải (ít nhất một ví dụ phù hợp). (0,5 điểm)',
+    },
+    points: 10,
+    difficulty: 'van-dung',
+  },
+  {
+    id: 'lsdl-dc02-q8',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-02',
+    topicId: 'lsdl-cd-trungdu',
+    lessonId: 'lsdl-bai-7',
+    kind: 'essay',
+    prompt:
+      'Câu 8. Ngày 10 tháng Ba (âm lịch) hằng năm là ngày Quốc lễ giỗ Tổ Hùng Vương. Ngày lễ này nhắc em nhớ đến truyền thống nào? Em có cảm nghĩ gì về truyền thống đó?',
+    explanation:
+      '• Nêu đạo lí “uống nước nhớ nguồn”, biết ơn công lao dựng nước của các Vua Hùng. (0,5 điểm)\n• Bày tỏ niềm tự hào về cội nguồn dân tộc hoặc lòng biết ơn tổ tiên; có thể nêu ý thức học tập, rèn luyện. (0,5 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Trả lời đủ hai ý: tên truyền thống dân tộc (0,5 điểm) và cảm nghĩ của bản thân (0,5 điểm).',
+      step2Method: 'Liên hệ đạo lí “uống nước nhớ nguồn” trong lễ giỗ Tổ Hùng Vương và thể hiện niềm tự hào, lòng biết ơn.',
+      step3FinalAnswer:
+        '• Nêu đạo lí “uống nước nhớ nguồn”, biết ơn công lao dựng nước của các Vua Hùng. (0,5 điểm)\n• Bày tỏ niềm tự hào về cội nguồn dân tộc hoặc lòng biết ơn tổ tiên; có thể nêu ý thức học tập, rèn luyện. (0,5 điểm)',
+    },
+    points: 10,
+    difficulty: 'nang-cao',
+  },
+  {
+    id: 'lsdl-dc02-q9',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-02',
+    topicId: 'lsdl-cd-dongbang',
+    lessonId: 'lsdl-bai-8-10',
+    kind: 'essay',
+    prompt:
+      'Câu 9. Ở một đoạn đê ven sông thuộc vùng Đồng bằng Bắc Bộ, đất bờ đê có nguy cơ bị xói mòn. Em hãy đề xuất hai việc làm để giữ đất và bảo vệ bờ đê.',
+    explanation:
+      '• Không đào, khai thác đất ở gần đê. (0,5 điểm)\n• Trồng cây xanh để giữ đất, bảo vệ bờ đê. (0,5 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Đề xuất hai việc làm thiết thực giúp giữ đất và bảo vệ bờ đê (0,5 điểm/việc).',
+      step2Method: 'Nhớ lại các biện pháp bảo vệ đê điều ở vùng Đồng bằng Bắc Bộ.',
+      step3FinalAnswer:
+        '• Không đào, khai thác đất ở gần đê. (0,5 điểm)\n• Trồng cây xanh để giữ đất, bảo vệ bờ đê. (0,5 điểm)',
+    },
+    points: 10,
+    difficulty: 'nang-cao',
+  },
+
+  // ==================== ĐỀ SỐ 03 (ÔN TẬP DỰA THEO ĐỀ CƯƠNG CHÍNH THỨC) ====================
+  {
+    id: 'lsdl-dc03-q1',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-03',
+    topicId: 'lsdl-cd-phuongtien',
+    lessonId: 'lsdl-bai-1',
+    kind: 'mcq',
+    prompt:
+      'Câu 1. Nhóm nào chỉ gồm các phương tiện hỗ trợ học tập môn Lịch sử và Địa lí?',
+    options: [
+      { id: 'opt-1', text: 'Bản đồ, lược đồ, biểu đồ, tranh ảnh, hiện vật.' },
+      { id: 'opt-2', text: 'Bản đồ, đình làng, tranh ảnh, biểu đồ, lược đồ.' },
+      { id: 'opt-3', text: 'Biểu đồ, sông Hồng, tranh ảnh, hiện vật, lược đồ.' },
+      { id: 'opt-4', text: 'Lược đồ, tranh ảnh, Bát Tràng, hiện vật, bản đồ.' },
+    ],
+    correctOptionId: 'opt-1',
+    explanation:
+      'Bản đồ, lược đồ, biểu đồ, tranh ảnh, hiện vật đều là các phương tiện hỗ trợ học tập môn Lịch sử và Địa lí.',
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc03-q2',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-03',
+    topicId: 'lsdl-cd-diaphuong',
+    lessonId: 'lsdl-bai-2-3',
+    kind: 'mcq',
+    prompt:
+      'Câu 2. Tên vùng nào điền đúng vào chỗ trống: Thành phố Hồ Chí Minh nằm ở vùng … của nước ta?',
+    options: [
+      { id: 'opt-1', text: 'Trung du và miền núi phía Bắc.' },
+      { id: 'opt-2', text: 'Nam Bộ.' },
+      { id: 'opt-3', text: 'Đồng bằng Bắc Bộ.' },
+    ],
+    correctOptionId: 'opt-2',
+    explanation: 'Tên vùng đúng là Nam Bộ.',
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc03-q3',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-03',
+    topicId: 'lsdl-cd-trungdu',
+    lessonId: 'lsdl-bai-4-5',
+    kind: 'mcq',
+    prompt:
+      'Câu 3. Hoạt động nào là một cách khai thác đất dốc để trồng lúa của người dân vùng Trung du và miền núi phía Bắc?',
+    options: [
+      { id: 'opt-1', text: 'Làm đồ gốm, sứ.' },
+      { id: 'opt-2', text: 'Xây dựng đê ven sông.' },
+      { id: 'opt-3', text: 'Làm ruộng bậc thang.' },
+    ],
+    correctOptionId: 'opt-3',
+    explanation: 'Làm ruộng bậc thang giúp người dân tận dụng đất dốc để trồng lúa.',
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc03-q4',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-03',
+    topicId: 'lsdl-cd-dongbang',
+    lessonId: 'lsdl-bai-12-13',
+    kind: 'mcq',
+    prompt: 'Câu 4. Tên nào dưới đây từng là tên gọi của Hà Nội trong lịch sử?',
+    options: [
+      { id: 'opt-1', text: 'Bát Tràng.' },
+      { id: 'opt-2', text: 'Đông Kinh.' },
+      { id: 'opt-3', text: 'Bến Nhà Rồng.' },
+      { id: 'opt-4', text: 'Chợ Bến Thành.' },
+    ],
+    correctOptionId: 'opt-2',
+    explanation: 'Đông Kinh là một trong những tên gọi khác của Hà Nội trong lịch sử.',
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc03-q5',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-03',
+    topicId: 'lsdl-cd-dongbang',
+    lessonId: 'lsdl-bai-8-10',
+    kind: 'essay',
+    matrixSection: 'mcq',
+    prompt: 'Câu 5. Nối thông tin ở cột A với thông tin ở cột B cho phù hợp.',
+    matching: {
+      leftTitle: 'Cột A',
+      rightTitle: 'Cột B',
+      leftItems: [
+        { id: '1', text: 'Đất đai vùng Đồng bằng Bắc Bộ' },
+        { id: '2', text: 'Hệ thống đê điều' },
+        { id: '3', text: 'Đình làng ở Đồng bằng Bắc Bộ' },
+        { id: '4', text: 'Bia Tiến sĩ ở Văn Miếu – Quốc Tử Giám' },
+      ],
+      rightItems: [
+        {
+          id: 'a',
+          text: 'Khắc tên những người đỗ Tiến sĩ qua các kì thi nhằm khuyến khích tinh thần hiếu học trong nhân dân.',
+        },
+        {
+          id: 'b',
+          text: 'Giúp người dân trồng lúa nước rất tốt.',
+        },
+        {
+          id: 'c',
+          text: 'Chống lũ cho người dân sinh sống.',
+        },
+        {
+          id: 'd',
+          text: 'Là nơi thờ Thành hoàng; sân đình là nơi diễn ra các sinh hoạt văn hoá chung của làng.',
+        },
+      ],
+    },
+    blanks: [
+      {
+        id: 'm1',
+        label: '1.',
+        prefix: 'Đất đai vùng Đồng bằng Bắc Bộ nối với ý',
+        correctAnswer: 'b',
+        acceptedAnswers: ['1-b', '1 - b', '1–b'],
+        answerMode: 'text',
+        placeholder: 'a / b / c / d',
+      },
+      {
+        id: 'm2',
+        label: '2.',
+        prefix: 'Hệ thống đê điều nối với ý',
+        correctAnswer: 'c',
+        acceptedAnswers: ['2-c', '2 - c', '2–c'],
+        answerMode: 'text',
+        placeholder: 'a / b / c / d',
+      },
+      {
+        id: 'm3',
+        label: '3.',
+        prefix: 'Đình làng ở Đồng bằng Bắc Bộ nối với ý',
+        correctAnswer: 'd',
+        acceptedAnswers: ['3-d', '3 - d', '3–d'],
+        answerMode: 'text',
+        placeholder: 'a / b / c / d',
+      },
+      {
+        id: 'm4',
+        label: '4.',
+        prefix: 'Bia Tiến sĩ ở Văn Miếu – Quốc Tử Giám nối với ý',
+        correctAnswer: 'a',
+        acceptedAnswers: ['4-a', '4 - a', '4–a'],
+        answerMode: 'text',
+        placeholder: 'a / b / c / d',
+      },
+    ],
+    explanation:
+      '• 1 – b: Đất đai vùng Đồng bằng Bắc Bộ — Giúp người dân trồng lúa nước rất tốt. (0,5 điểm)\n• 2 – c: Hệ thống đê điều — Chống lũ cho người dân sinh sống. (0,5 điểm)\n• 3 – d: Đình làng ở Đồng bằng Bắc Bộ — Là nơi thờ Thành hoàng; sân đình là nơi diễn ra các sinh hoạt văn hoá chung của làng. (0,5 điểm)\n• 4 – a: Bia Tiến sĩ ở Văn Miếu – Quốc Tử Giám — Khắc tên những người đỗ Tiến sĩ qua các kì thi nhằm khuyến khích tinh thần hiếu học trong nhân dân. (0,5 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Nối đúng 4 cặp thông tin giữa Cột A và Cột B (0,5 điểm/cặp, tổng 2 điểm).',
+      step2Method: 'Liên hệ vai trò đất đai vùng Đồng bằng Bắc Bộ, đê điều, đình làng và bia Tiến sĩ.',
+      step3FinalAnswer:
+        '• 1 – b: Đất đai vùng Đồng bằng Bắc Bộ — Giúp người dân trồng lúa nước rất tốt. (0,5 điểm)\n• 2 – c: Hệ thống đê điều — Chống lũ cho người dân sinh sống. (0,5 điểm)\n• 3 – d: Đình làng ở Đồng bằng Bắc Bộ — Là nơi thờ Thành hoàng; sân đình là nơi diễn ra các sinh hoạt văn hoá chung của làng. (0,5 điểm)\n• 4 – a: Bia Tiến sĩ ở Văn Miếu – Quốc Tử Giám — Khắc tên những người đỗ Tiến sĩ qua các kì thi nhằm khuyến khích tinh thần hiếu học trong nhân dân. (0,5 điểm)',
+    },
+    points: 20,
+    difficulty: 'van-dung',
+  },
+  {
+    id: 'lsdl-dc03-q6',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-03',
+    topicId: 'lsdl-cd-trungdu',
+    lessonId: 'lsdl-bai-4-5',
+    kind: 'essay',
+    prompt: 'Câu 6. Kể tên bốn dân tộc ở vùng Trung du và miền núi phía Bắc mà em đã học.',
+    explanation:
+      '• Mỗi tên đúng, không trùng: Mường, Thái, Dao, Mông, Tày, Nùng (chọn bốn). (0,25 × 4 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Kể đúng tên bốn dân tộc sinh sống ở vùng Trung du và miền núi phía Bắc (0,25 điểm/tên, không trùng).',
+      step2Method: 'Chọn bốn dân tộc tiêu biểu như Mường, Thái, Dao, Mông, Tày, Nùng.',
+      step3FinalAnswer:
+        '• Mỗi tên đúng, không trùng: Mường, Thái, Dao, Mông, Tày, Nùng (chọn bốn). (0,25 × 4 điểm)',
+    },
+    points: 10,
+    difficulty: 'co-ban',
+  },
+  {
+    id: 'lsdl-dc03-q7',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-03',
+    topicId: 'lsdl-cd-diaphuong',
+    lessonId: 'lsdl-bai-2-3',
+    kind: 'essay',
+    prompt:
+      'Câu 7. Thành phố Hồ Chí Minh là trung tâm kinh tế quan trọng của cả nước. Nêu một biểu hiện về sự phát triển công nghiệp và một biểu hiện về sự phát triển dịch vụ của thành phố.',
+    explanation:
+      '• Có nhiều khu công nghiệp hoặc khu công nghệ cao. (0,5 điểm)\n• Có các hoạt động dịch vụ như thương mại, ngân hàng, tài chính, du lịch, giao thông vận tải (nêu một ví dụ). (0,5 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Nêu đủ hai biểu hiện: một về công nghiệp (0,5 điểm) và một về dịch vụ (0,5 điểm).',
+      step2Method: 'Liên hệ hoạt động công nghiệp (khu công nghiệp, khu công nghệ cao) và dịch vụ (thương mại, ngân hàng, tài chính, du lịch, giao thông vận tải).',
+      step3FinalAnswer:
+        '• Có nhiều khu công nghiệp hoặc khu công nghệ cao. (0,5 điểm)\n• Có các hoạt động dịch vụ như thương mại, ngân hàng, tài chính, du lịch, giao thông vận tải (nêu một ví dụ). (0,5 điểm)',
+    },
+    points: 10,
+    difficulty: 'van-dung',
+  },
+  {
+    id: 'lsdl-dc03-q8',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-03',
+    topicId: 'lsdl-cd-trungdu',
+    lessonId: 'lsdl-bai-7',
+    kind: 'essay',
+    prompt:
+      'Câu 8. Sau khi tìm hiểu về ngày giỗ Tổ Hùng Vương, một bạn nói rằng mình rất biết ơn các Vua Hùng. Em hãy nêu một việc em có thể làm để thể hiện lòng biết ơn đó và giải thích vì sao.',
+    explanation:
+      '• Nêu việc làm phù hợp: cố gắng học tập hoặc rèn luyện tốt. (0,5 điểm)\n• Giải thích: để góp phần xây dựng quê hương, đất nước, thể hiện lòng biết ơn công lao dựng nước của các Vua Hùng. (0,5 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Nêu một việc làm cụ thể phù hợp với học sinh lớp 4 (0,5 điểm) và giải thích ý nghĩa (0,5 điểm).',
+      step2Method: 'Gắn hành động học tập, rèn luyện tốt với mục tiêu xây dựng quê hương, đất nước, xứng đáng với công lao dựng nước của các Vua Hùng.',
+      step3FinalAnswer:
+        '• Nêu việc làm phù hợp: cố gắng học tập hoặc rèn luyện tốt. (0,5 điểm)\n• Giải thích: để góp phần xây dựng quê hương, đất nước, thể hiện lòng biết ơn công lao dựng nước của các Vua Hùng. (0,5 điểm)',
+    },
+    points: 10,
+    difficulty: 'nang-cao',
+  },
+  {
+    id: 'lsdl-dc03-q9',
+    subjectId: 'lich-su-dia-ly',
+    examSetId: 'lsdl-de-dc-03',
+    topicId: 'lsdl-cd-dongbang',
+    lessonId: 'lsdl-bai-12-13',
+    kind: 'essay',
+    prompt:
+      'Câu 9. Em cùng các bạn tìm hiểu về 82 tấm bia Tiến sĩ ở Văn Miếu – Quốc Tử Giám. Nêu một việc em có thể làm để giữ gìn di tích và một việc để giới thiệu giá trị di tích đến người khác.',
+    explanation:
+      '• Giữ gìn: tuân thủ nội quy, không vẽ bậy, không sờ lên bia hoặc giữ vệ sinh (nêu một việc). (0,5 điểm)\n• Phát huy: tìm hiểu và giới thiệu, tuyên truyền về giá trị di tích tới bạn bè hoặc người thân. (0,5 điểm)',
+    essayGuideReference: {
+      step1Analysis: 'Nêu đủ hai ý: một việc giữ gìn di tích (0,5 điểm) và một việc giới thiệu giá trị di tích (0,5 điểm).',
+      step2Method: 'Phân biệt rõ hành động giữ gìn (bảo vệ hiện vật, giữ vệ sinh) và hành động phát huy (giới thiệu, tuyên truyền cho mọi người).',
+      step3FinalAnswer:
+        '• Giữ gìn: tuân thủ nội quy, không vẽ bậy, không sờ lên bia hoặc giữ vệ sinh (nêu một việc). (0,5 điểm)\n• Phát huy: tìm hiểu và giới thiệu, tuyên truyền về giá trị di tích tới bạn bè hoặc người thân. (0,5 điểm)',
+    },
+    points: 10,
+    difficulty: 'nang-cao',
+  },
+];
+
+export const LSDL_QUESTIONS: Question[] = [
+  ...LSDL_OFFICIAL_SOURCE_OUTLINE_QUESTIONS,
+  ...LSDL_SPECS.flatMap(buildLsdlExam),
+  ...LSDL_OUTLINE_QUESTIONS,
+];

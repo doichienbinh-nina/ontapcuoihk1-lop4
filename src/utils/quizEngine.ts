@@ -145,6 +145,17 @@ export function evaluateMcqSelection(
 }
 
 /**
+ * Resolves whether a question belongs to Phần I. Trắc nghiệm ('mcq') or Phần II. Tự luận ('essay')
+ * according to the official exam matrix.
+ */
+export function getQuestionMatrixSection(
+  question: Pick<Question, 'kind' | 'matrixSection'>
+): 'mcq' | 'essay' {
+  if (question.matrixSection) return question.matrixSection;
+  return question.kind === 'essay' ? 'essay' : 'mcq';
+}
+
+/**
  * Checks whether an essay question has interactive fill-in-the-blank or drag-and-drop ordering fields.
  */
 export function isInteractiveEssay(
@@ -176,6 +187,9 @@ export function normalizeTextAnswer(raw: string, stripDiacritics = false): strin
     .normalize('NFC')
     .trim()
     .toLowerCase()
+    .replace(/[’‘`]/g, "'")
+    .replace(/[–—]/g, '-')
+    .replace(/\s*-\s*/g, '-')
     .replace(/[.,;:!?]+$/g, '')
     .replace(/\s+/g, ' ');
   if (!stripDiacritics) return base;
@@ -230,10 +244,21 @@ export function isInteractiveEssayReadyToSubmit(
   answer: AttemptAnswer | undefined
 ): boolean {
   if (!isInteractiveEssay(question)) return false;
+  const fillableRightItems =
+    question.matching?.rightItems.filter((item) => item.isBlank) ?? [];
+  for (const item of fillableRightItems) {
+    const val = answer?.blankAnswers?.[`right-${item.id}`] ?? '';
+    if (val.trim().length === 0) return false;
+  }
   const blanks = question.blanks ?? [];
   for (const blank of blanks) {
-    const val = answer?.blankAnswers?.[blank.id] ?? '';
-    if (val.trim().length === 0) return false;
+    const val = (answer?.blankAnswers?.[blank.id] ?? '').trim();
+    if (val.length === 0) return false;
+    if (blank.letterTemplate && val.includes('_')) return false;
+    if (blank.mistakeSelect) {
+      const parts = val.split('->').map((p) => p.trim());
+      if (parts.length < 2 || !parts[0] || !parts[1]) return false;
+    }
   }
   return true;
 }
@@ -297,10 +322,37 @@ export function evaluateInteractiveEssay(
     );
   }
 
+  const expectedByBlank = question.matching?.expectedStepTextByBlankId;
+  const effectiveRightTextById = new Map<string, string>();
+  if (expectedByBlank && question.matching) {
+    for (const rightItem of question.matching.rightItems) {
+      const textVal = rightItem.isBlank
+        ? (answer?.blankAnswers?.[`right-${rightItem.id}`] ?? '').trim()
+        : rightItem.text.trim();
+      effectiveRightTextById.set(rightItem.id.toLowerCase(), textVal);
+    }
+  }
+
   for (const blank of blanks) {
     const rawStudent = (answer?.blankAnswers?.[blank.id] ?? '').trim();
     let isMatch = false;
-    if (rawStudent.length > 0) {
+    let resolvedStudentDisplay = rawStudent || '(trống)';
+    let resolvedCorrectDisplay = blank.correctAnswer;
+
+    if (expectedByBlank && expectedByBlank[blank.id]) {
+      const expectedStepText = expectedByBlank[blank.id];
+      const chosenKey = normalizeTextAnswer(rawStudent, true);
+      const resolvedText = effectiveRightTextById.get(chosenKey) ?? '';
+      if (resolvedText.length > 0) {
+        isMatch =
+          normalizeTextAnswer(resolvedText, false) ===
+            normalizeTextAnswer(expectedStepText, false) ||
+          normalizeTextAnswer(resolvedText, true) ===
+            normalizeTextAnswer(expectedStepText, true);
+        resolvedStudentDisplay = `${rawStudent} (${resolvedText})`;
+      }
+      resolvedCorrectDisplay = `${blank.correctAnswer} (${expectedStepText.replace(/\.$/, '')})`;
+    } else if (rawStudent.length > 0) {
       if (blank.answerMode === 'number') {
         const expectedList = [blank.correctAnswer, ...(blank.acceptedAnswers ?? [])];
         const studentNorm = normalizeNumericAnswer(rawStudent);
@@ -322,8 +374,8 @@ export function evaluateInteractiveEssay(
     if (isMatch) correctCount++;
 
     const tag = blank.label ? `${blank.label} ` : '';
-    studentParts.push(`${tag}${rawStudent || '(trống)'}`);
-    correctParts.push(`${tag}${blank.correctAnswer}`);
+    studentParts.push(`${tag}${resolvedStudentDisplay}`);
+    correctParts.push(`${tag}${resolvedCorrectDisplay}`);
   }
 
   if (totalCount === 0) {
@@ -416,6 +468,9 @@ export function computeMatrixStructure(questions: Question[]): MatrixStructureSu
       mcqRaw += q.points;
     } else if (q.kind === 'true-false') {
       trueFalseCount++;
+      mcqRaw += q.points;
+    } else if (getQuestionMatrixSection(q) === 'mcq') {
+      mcqCount++;
       mcqRaw += q.points;
     } else {
       essayCount++;
@@ -572,13 +627,18 @@ export function buildSortedSummaryRows(
       if (answeredAny) {
         status = evalTf.allCorrect ? 'correct' : 'wrong';
       }
+      const trueShort = question.trueFalseLabels?.trueShort ?? 'Đ';
+      const falseShort = question.trueFalseLabels?.falseShort ?? 'S';
       const selectedSummary = answeredAny
         ? statements
-            .map((s) => `${s.label}) ${choices[s.id] === undefined ? '?' : choices[s.id] ? 'Đ' : 'S'}`)
+            .map(
+              (s) =>
+                `${s.label}) ${choices[s.id] === undefined ? '?' : choices[s.id] ? trueShort : falseShort}`
+            )
             .join(' · ')
         : undefined;
       const correctSummary = statements
-        .map((s) => `${s.label}) ${s.isTrue ? 'Đ' : 'S'}`)
+        .map((s) => `${s.label}) ${s.isTrue ? trueShort : falseShort}`)
         .join(' · ');
 
       return {
@@ -699,6 +759,22 @@ export function computeSessionStats(
         earnedMatrixRaw += evalTf.earnedMatrixPoints;
         mcqEarnedMatrixRaw += evalTf.earnedMatrixPoints;
         if (evalTf.allCorrect) {
+          mcqCorrect++;
+        } else {
+          mcqWrong++;
+        }
+      } else {
+        unansweredCount++;
+      }
+    } else if (isInteractiveEssay(q) && getQuestionMatrixSection(q) === 'mcq') {
+      mcqTotal++;
+      mcqMaxMatrixRaw += qMaxMatrix;
+      if (ans?.interactiveSubmitted) {
+        const evalRes = evaluateInteractiveEssay(q, ans);
+        earnedPoints += evalRes.earnedPoints;
+        earnedMatrixRaw += evalRes.earnedMatrixPoints;
+        mcqEarnedMatrixRaw += evalRes.earnedMatrixPoints;
+        if (evalRes.allCorrect) {
           mcqCorrect++;
         } else {
           mcqWrong++;

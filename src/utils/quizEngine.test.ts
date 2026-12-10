@@ -549,11 +549,11 @@ test('source matrix answer keys are present on all essay questions across all 5 
     );
   }
 
-  // 45 sets (Toán 15, Khoa học 10, LSĐL 10, Công nghệ 10) total 100 internal points (10đ matrix)
+  // 62 sets (Toán 15, Khoa học 14, LSĐL 14, Công nghệ 14, Tiếng Anh 5) total 100 internal points (10đ matrix)
   const tenPointSets = SEED_QUESTION_BANK.examSets.filter(
     (s) => s.subjectId !== 'tieng-viet'
   );
-  assert.equal(tenPointSets.length, 45, 'Expected 45 10-point exam sets across 4 subjects');
+  assert.equal(tenPointSets.length, 62, 'Expected 62 10-point exam sets across 5 subjects');
   for (const examSet of tenPointSets) {
     const qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === examSet.id);
     const totalPoints = qs.reduce((sum, q) => sum + q.points, 0);
@@ -625,6 +625,641 @@ test('Tiếng Việt Kiểm tra Viết uses Viết bài văn miêu tả con vậ
     assert.doesNotMatch(combinedText, forbidden, `${id} still contains old writing topic text`);
   }
 });
+
+test('Khoa học Mã đề 11–13 are tagged as Ôn tập dựa theo đề cương chính thức with 6đ Trắc nghiệm + 4đ Tự luận', async () => {
+  const { computeMatrixStructure, evaluateInteractiveEssay } = await import('./quizEngine');
+
+  const outlineSetIds = ['kh-de-11', 'kh-de-12', 'kh-de-13'];
+  for (const setId of outlineSetIds) {
+    const examSet = SEED_QUESTION_BANK.examSets.find((s) => s.id === setId);
+    assert.ok(examSet, `Missing exam set ${setId}`);
+    assert.equal(examSet.category, 'de-cuong-chinh-thuc');
+    assert.equal(examSet.categoryLabel, 'Ôn tập dựa theo đề cương chính thức');
+
+    const qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === setId);
+    assert.equal(qs.length, 11, `${setId} should contain 11 questions`);
+
+    const structure = computeMatrixStructure(qs);
+    assert.equal(structure.totalMatrixPoints, 10, `${setId} total should be 10đ`);
+    assert.equal(structure.mcqMatrixPoints, 6, `${setId} Trắc nghiệm should be 6đ`);
+    assert.equal(structure.essayMatrixPoints, 4, `${setId} Tự luận should be 4đ`);
+  }
+
+  // Verify Đề 11 Câu 3 (matching 4x0.25đ) & Câu 4 (word-bank cloze 4x0.25đ) credit under Trắc nghiệm
+  const de11Qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === 'kh-de-11');
+  const q3 = de11Qs.find((q) => q.id === 'kh-11-q3')!;
+  const q4 = de11Qs.find((q) => q.id === 'kh-11-q4')!;
+
+  const q3Ans: AttemptAnswer = {
+    questionId: q3.id,
+    kind: 'essay',
+    blankAnswers: { m1: 'b', m2: 'd', m3: 'a', m4: 'c' },
+    interactiveSubmitted: true,
+    isCorrect: true,
+  };
+  const q4Ans: AttemptAnswer = {
+    questionId: q4.id,
+    kind: 'essay',
+    blankAnswers: { b1: 'khong khi', b2: 'nhiệt độ', b3: 'phat trien', b4: 'yếu tố' },
+    interactiveSubmitted: true,
+    isCorrect: true,
+  };
+
+  const eval3 = evaluateInteractiveEssay(q3, q3Ans);
+  const eval4 = evaluateInteractiveEssay(q4, q4Ans);
+  assert.equal(eval3.allCorrect, true);
+  assert.equal(eval3.earnedMatrixPoints, 1);
+  assert.equal(eval4.allCorrect, true);
+  assert.equal(eval4.earnedMatrixPoints, 1);
+
+  const stats = computeSessionStats(de11Qs, {
+    [q3.id]: q3Ans,
+    [q4.id]: q4Ans,
+  });
+  assert.equal(stats.mcqMaxMatrix, 6);
+  assert.equal(stats.essayMaxMatrix, 4);
+  assert.equal(stats.mcqEarnedMatrix, 2);
+  assert.equal(stats.essayEarnedMatrix, 0);
+  assert.equal(stats.earnedMatrixPoints, 2);
+});
+
+test('Lịch sử & Địa lý official-outline sets are numbered Đề số 01, 02, 03 with 6đ Trắc nghiệm + 4đ Tự luận', async () => {
+  const { computeMatrixStructure, evaluateInteractiveEssay } = await import('./quizEngine');
+
+  const expectedSets = [
+    { id: 'lsdl-de-dc-01', title: 'Lịch sử & Địa lý 4 – Đề số 01', level: 'Đề số 01' },
+    { id: 'lsdl-de-dc-02', title: 'Lịch sử & Địa lý 4 – Đề số 02', level: 'Đề số 02' },
+    { id: 'lsdl-de-dc-03', title: 'Lịch sử & Địa lý 4 – Đề số 03', level: 'Đề số 03' },
+  ];
+
+  for (const spec of expectedSets) {
+    const examSet = SEED_QUESTION_BANK.examSets.find((s) => s.id === spec.id);
+    assert.ok(examSet, `Missing exam set ${spec.id}`);
+    assert.equal(examSet.title, spec.title);
+    assert.equal(examSet.level, spec.level);
+    assert.equal(examSet.category, 'de-cuong-chinh-thuc');
+    assert.equal(examSet.categoryLabel, 'Ôn tập dựa theo đề cương chính thức');
+
+    const qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === spec.id);
+    assert.equal(qs.length, 9, `${spec.id} should contain 9 questions`);
+
+    const structure = computeMatrixStructure(qs);
+    assert.equal(structure.totalMatrixPoints, 10, `${spec.id} total should be 10đ`);
+    assert.equal(structure.mcqMatrixPoints, 6, `${spec.id} Trắc nghiệm should be 6đ`);
+    assert.equal(structure.essayMatrixPoints, 4, `${spec.id} Tự luận should be 4đ`);
+  }
+
+  // Verify Đề số 01 Câu 5 (4 matching pairs x 0.5đ = 2đ) credits into Trắc nghiệm
+  const de01Qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === 'lsdl-de-dc-01');
+  const q5 = de01Qs.find((q) => q.id === 'lsdl-dc01-q5')!;
+  const q5Ans: AttemptAnswer = {
+    questionId: q5.id,
+    kind: 'essay',
+    blankAnswers: { m1: 'c', m2: 'd', m3: 'b', m4: 'a' },
+    interactiveSubmitted: true,
+    isCorrect: true,
+  };
+  const eval5 = evaluateInteractiveEssay(q5, q5Ans);
+  assert.equal(eval5.allCorrect, true);
+  assert.equal(eval5.earnedMatrixPoints, 2);
+
+  const stats = computeSessionStats(de01Qs, { [q5.id]: q5Ans });
+  assert.equal(stats.mcqMaxMatrix, 6);
+  assert.equal(stats.essayMaxMatrix, 4);
+  assert.equal(stats.mcqEarnedMatrix, 2);
+  assert.equal(stats.essayEarnedMatrix, 0);
+});
+
+test('Công nghệ official-outline sets 01–03 have 5đ Trắc nghiệm + 5đ Tự luận and support swapped blank rows in Câu 6', async () => {
+  const {
+    computeMatrixStructure,
+    evaluateInteractiveEssay,
+    isInteractiveEssayReadyToSubmit,
+  } = await import('./quizEngine');
+
+  const expectedSets = [
+    { id: 'cn-de-dc-01', title: 'Công nghệ 4 – Đề số 01', level: 'Đề số 01' },
+    { id: 'cn-de-dc-02', title: 'Công nghệ 4 – Đề số 02', level: 'Đề số 02' },
+    { id: 'cn-de-dc-03', title: 'Công nghệ 4 – Đề số 03', level: 'Đề số 03' },
+  ];
+
+  for (const spec of expectedSets) {
+    const examSet = SEED_QUESTION_BANK.examSets.find((s) => s.id === spec.id);
+    assert.ok(examSet, `Missing exam set ${spec.id}`);
+    assert.equal(examSet.title, spec.title);
+    assert.equal(examSet.level, spec.level);
+    assert.equal(examSet.category, 'de-cuong-chinh-thuc');
+    assert.equal(examSet.categoryLabel, 'Ôn tập dựa theo đề cương chính thức');
+
+    const qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === spec.id);
+    assert.equal(qs.length, 11, `${spec.id} should contain 11 items`);
+
+    const structure = computeMatrixStructure(qs);
+    assert.equal(structure.totalMatrixPoints, 10, `${spec.id} total should be 10đ`);
+    assert.equal(structure.mcqMatrixPoints, 5, `${spec.id} Trắc nghiệm should be 5đ`);
+    assert.equal(structure.essayMatrixPoints, 5, `${spec.id} Tự luận should be 5đ`);
+  }
+
+  // Verify Đề 01 Câu 3 (word-bank), Câu 4 (2-pair match), Câu 5 (2-item Đ/S), Câu 6 (hybrid fill + match)
+  const de01Qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === 'cn-de-dc-01');
+  const q3 = de01Qs.find((q) => q.id === 'cn-dc01-q3')!;
+  const q4 = de01Qs.find((q) => q.id === 'cn-dc01-q4')!;
+  const q5 = de01Qs.find((q) => q.id === 'cn-dc01-q5')!;
+  const q6 = de01Qs.find((q) => q.id === 'cn-dc01-q6')!;
+
+  // Câu 6 cannot submit if Cột B blank rows are empty
+  assert.equal(
+    isInteractiveEssayReadyToSubmit(q6, {
+      questionId: q6.id,
+      kind: 'essay',
+      blankAnswers: { m1: 'd', m2: 'c', m3: 'a', m4: 'b' },
+      isCorrect: null,
+    }),
+    false
+  );
+
+  // Câu 6 with SWAPPED Cột B rows (b = Cho giá thể vào chậu, c = Tưới nước) and matching links (2->b, 4->c) gets full 1đ!
+  const q6SwappedAns: AttemptAnswer = {
+    questionId: q6.id,
+    kind: 'essay',
+    blankAnswers: {
+      'right-b': 'Cho giá thể vào chậu',
+      'right-c': 'Tưới nước',
+      m1: 'd',
+      m2: 'b',
+      m3: 'a',
+      m4: 'c',
+    },
+    interactiveSubmitted: true,
+    isCorrect: true,
+  };
+  assert.equal(isInteractiveEssayReadyToSubmit(q6, q6SwappedAns), true);
+  const eval6 = evaluateInteractiveEssay(q6, q6SwappedAns);
+  assert.equal(eval6.allCorrect, true);
+  assert.equal(eval6.earnedMatrixPoints, 1);
+
+  const q3Ans: AttemptAnswer = {
+    questionId: q3.id,
+    kind: 'essay',
+    blankAnswers: { b1: 'cắt tỉa', b2: 'phát triển', b3: 'bảo vệ', b4: 'phá hoại' },
+    interactiveSubmitted: true,
+    isCorrect: true,
+  };
+  const q4Ans: AttemptAnswer = {
+    questionId: q4.id,
+    kind: 'essay',
+    blankAnswers: { m1: 'b', m2: 'a' },
+    interactiveSubmitted: true,
+    isCorrect: true,
+  };
+  const q5Ans: AttemptAnswer = {
+    questionId: q5.id,
+    kind: 'true-false',
+    trueFalseChoices: { 'st-a': true, 'st-b': false },
+    trueFalseSubmitted: true,
+    isCorrect: true,
+  };
+
+  const stats = computeSessionStats(de01Qs, {
+    [q3.id]: q3Ans,
+    [q4.id]: q4Ans,
+    [q5.id]: q5Ans,
+    [q6.id]: q6SwappedAns,
+  });
+  assert.equal(stats.mcqMaxMatrix, 5);
+  assert.equal(stats.essayMaxMatrix, 5);
+  assert.equal(stats.mcqEarnedMatrix, 3); // Câu 3 (1đ) + Câu 4 (1đ) + Câu 5 (1đ)
+  assert.equal(stats.essayEarnedMatrix, 1); // Câu 6 (1đ)
+  assert.equal(stats.earnedMatrixPoints, 4);
+});
+
+test('Công nghệ official source outline (Đề cương chính thức) is prioritized first with 31 questions and 5 authentic images', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    computeMatrixStructure,
+    evaluateInteractiveEssay,
+    evaluateTrueFalse,
+    isInteractiveEssayReadyToSubmit,
+  } = await import('./quizEngine');
+
+  const cnSets = SEED_QUESTION_BANK.examSets.filter((s) => s.subjectId === 'cong-nghe');
+  assert.equal(cnSets[0]?.id, 'cn-de-cuong-chinh-thuc');
+  assert.equal(cnSets[0]?.category, 'de-cuong-goc');
+  assert.equal(cnSets[0]?.categoryLabel, 'Đề cương chính thức');
+
+  const outlineQs = SEED_QUESTION_BANK.questions.filter(
+    (q) => q.examSetId === 'cn-de-cuong-chinh-thuc'
+  );
+  assert.equal(outlineQs.length, 31, 'Expected 21 Part 1 + 10 Part 2 questions');
+
+  const structure = computeMatrixStructure(outlineQs);
+  assert.equal(structure.totalMatrixPoints, 10);
+  assert.equal(structure.mcqMatrixPoints, 5);
+  assert.equal(structure.essayMatrixPoints, 5);
+
+  // Verify all 5 extracted images exist on disk
+  const imagePaths = new Set<string>();
+  for (const q of outlineQs) {
+    if (q.imageUrl) imagePaths.add(q.imageUrl);
+    for (const b of q.blanks ?? []) {
+      if (b.imageUrl) imagePaths.add(b.imageUrl);
+    }
+  }
+  assert.equal(imagePaths.size, 5, 'Expected 5 authentic images in Công nghệ Đề cương chính thức');
+  for (const rel of imagePaths) {
+    const abs = path.join(process.cwd(), 'public', rel.replace(/^\//, ''));
+    assert.ok(fs.existsSync(abs), `Missing Công nghệ image asset: ${rel}`);
+  }
+
+  // Verify Câu 16 (7-item ✓/× giá thể)
+  const q16 = outlineQs.find((q) => q.id === 'cn-dcg-p1-q16')!;
+  const eval16 = evaluateTrueFalse(q16, {
+    'st-1': true,
+    'st-2': true,
+    'st-3': false,
+    'st-4': false,
+    'st-5': true,
+    'st-6': true,
+    'st-7': false,
+  });
+  assert.equal(eval16.allCorrect, true);
+
+  // Verify Câu 21 (swapped Cột B blanks)
+  const q21 = outlineQs.find((q) => q.id === 'cn-dcg-p1-q21')!;
+  const q21Ans: AttemptAnswer = {
+    questionId: q21.id,
+    kind: 'essay',
+    blankAnswers: {
+      'right-b': 'Tưới nước',
+      'right-c': 'Cho giá thể vào chậu',
+      m1: 'd',
+      m2: 'c',
+      m3: 'a',
+      m4: 'b',
+    },
+    interactiveSubmitted: true,
+    isCorrect: true,
+  };
+  assert.equal(isInteractiveEssayReadyToSubmit(q21, q21Ans), true);
+  assert.equal(evaluateInteractiveEssay(q21, q21Ans).allCorrect, true);
+
+  // Verify Phần 2 Câu 3 (4 pot picture drag-and-drop)
+  const p2q3 = outlineQs.find((q) => q.id === 'cn-dcg-p2-q3')!;
+  const p2q3Eval = evaluateInteractiveEssay(p2q3, {
+    questionId: p2q3.id,
+    kind: 'essay',
+    blankAnswers: {
+      'pot-1': 'Chậu bằng nhựa',
+      'pot-2': 'Chậu bằng gốm sứ',
+      'pot-3': 'Chậu bằng gỗ',
+      'pot-4': 'Chậu bằng thuỷ tinh',
+    },
+    interactiveSubmitted: true,
+    isCorrect: true,
+  });
+  assert.equal(p2q3Eval.allCorrect, true);
+  assert.equal(p2q3Eval.earnedMatrixPoints, 0.5);
+});
+
+test('Khoa học and Lịch sử & Địa lí official source outlines (Đề cương chính thức) are prioritized first with accurate grading', async () => {
+  const {
+    computeMatrixStructure,
+    evaluateInteractiveEssay,
+    evaluateTrueFalse,
+  } = await import('./quizEngine');
+
+  // 1. Khoa học Đề cương chính thức
+  const khSets = SEED_QUESTION_BANK.examSets.filter((s) => s.subjectId === 'khoa-hoc');
+  assert.equal(khSets[0]?.id, 'kh-de-cuong-chinh-thuc');
+  assert.equal(khSets[0]?.category, 'de-cuong-goc');
+  assert.equal(khSets[0]?.categoryLabel, 'Đề cương chính thức');
+
+  const khQs = SEED_QUESTION_BANK.questions.filter(
+    (q) => q.examSetId === 'kh-de-cuong-chinh-thuc'
+  );
+  assert.equal(khQs.length, 29, 'Expected 18 Part I + 11 Part II questions in Khoa học Đề cương');
+  const khMatrix = computeMatrixStructure(khQs);
+  assert.equal(khMatrix.totalMatrixPoints, 10);
+
+  // Verify Khoa học Câu 17 (Bảng 3 Thực vật / Động vật)
+  const kh17c = khQs.find((q) => q.id === 'kh-dcg-p1-q17c')!;
+  const eval17c = evaluateTrueFalse(kh17c, {
+    'st-1': true,
+    'st-2': false,
+    'st-3': true,
+    'st-4': false,
+  });
+  assert.equal(eval17c.allCorrect, true);
+
+  // 2. Lịch sử & Địa lí Đề cương chính thức
+  const lsdlSets = SEED_QUESTION_BANK.examSets.filter(
+    (s) => s.subjectId === 'lich-su-dia-ly'
+  );
+  assert.equal(lsdlSets[0]?.id, 'lsdl-de-cuong-chinh-thuc');
+  assert.equal(lsdlSets[0]?.category, 'de-cuong-goc');
+  assert.equal(lsdlSets[0]?.categoryLabel, 'Đề cương chính thức');
+
+  const lsdlQs = SEED_QUESTION_BANK.questions.filter(
+    (q) => q.examSetId === 'lsdl-de-cuong-chinh-thuc'
+  );
+  assert.equal(lsdlQs.length, 25, 'Expected 15 Part I + 10 Part 2 questions in LSĐL Đề cương');
+  const lsdlMatrix = computeMatrixStructure(lsdlQs);
+  assert.equal(lsdlMatrix.totalMatrixPoints, 10);
+  assert.equal(lsdlMatrix.mcqMatrixPoints, 6);
+  assert.equal(lsdlMatrix.essayMatrixPoints, 4);
+
+  // Verify LSĐL Câu 13 (Bảng 1 matching)
+  const lsdl13a = lsdlQs.find((q) => q.id === 'lsdl-dcg-p1-q13a')!;
+  const eval13a = evaluateInteractiveEssay(lsdl13a, {
+    questionId: lsdl13a.id,
+    kind: 'essay',
+    blankAnswers: { m1: 'c', m2: 'd', m3: 'b', m4: 'a' },
+    interactiveSubmitted: true,
+    isCorrect: true,
+  });
+  assert.equal(eval13a.allCorrect, true);
+  assert.equal(eval13a.earnedMatrixPoints, 0.8);
+});
+
+test('Tiếng Anh 4 official-outline bank includes all 25 Parts, valid extracted images, and accurate grading', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { evaluateInteractiveEssay, evaluateTrueFalse } = await import('./quizEngine');
+
+  assert.equal(SEED_QUESTION_BANK.subjects.length, 6, 'Expected 6 subjects including Tiếng Anh');
+  const taSubject = SEED_QUESTION_BANK.subjects.find((s) => s.id === 'tieng-anh');
+  assert.ok(taSubject, 'Missing tieng-anh subject');
+
+  const taSets = SEED_QUESTION_BANK.examSets.filter((s) => s.subjectId === 'tieng-anh');
+  assert.equal(taSets.length, 5, 'Expected 5 Tiếng Anh 4 official-outline sets');
+
+  for (const set of taSets) {
+    assert.equal(set.category, 'de-cuong-chinh-thuc');
+    assert.equal(set.categoryLabel, 'Ôn tập dựa theo đề cương chính thức');
+  }
+
+  const taQuestions = SEED_QUESTION_BANK.questions.filter((q) => q.subjectId === 'tieng-anh');
+  assert.ok(taQuestions.length >= 47, 'Expected all 25 Parts (47+ question entries)');
+
+  // Verify every Part 1 .. Part 25 appears in prompts and no school header leaks
+  const allPromptsText = taQuestions.map((q) => `${q.prompt}\n${q.explanation}`).join('\n');
+  for (let p = 1; p <= 25; p++) {
+    assert.match(allPromptsText, new RegExp(`Part ${p}\\b`), `Missing Part ${p} in Tiếng Anh bank`);
+  }
+  assert.doesNotMatch(allPromptsText, /vo van tan|võ văn tần/i, 'School header must not appear');
+
+  // Verify every referenced image asset exists on disk in public/
+  const referencedImages = new Set<string>();
+  for (const q of taQuestions) {
+    if (q.imageUrl) referencedImages.add(q.imageUrl);
+    for (const b of q.blanks ?? []) {
+      if (b.imageUrl) referencedImages.add(b.imageUrl);
+      if (b.answerImageUrl) referencedImages.add(b.answerImageUrl);
+    }
+    for (const st of q.statements ?? []) {
+      if (st.imageUrl) referencedImages.add(st.imageUrl);
+    }
+  }
+  assert.equal(referencedImages.size, 57, 'Expected all 57 extracted PDF image assets referenced');
+  for (const urlPath of referencedImages) {
+    const absPath = path.join(process.cwd(), 'public', urlPath.replace(/^\//, ''));
+    assert.ok(fs.existsSync(absPath), `Missing extracted image asset on disk: ${urlPath}`);
+  }
+
+  // Test Part 3 contraction & curly-apostrophe tolerance
+  const part3 = taQuestions.find((q) => q.id === 'ta-dc1-p3')!;
+  const p3Eval = evaluateInteractiveEssay(part3, {
+    questionId: part3.id,
+    kind: 'essay',
+    blankAnswers: {
+      'p3-1': 'Nice to see you again',
+      'p3-2': 'Where are you from? – I’m from Japan.',
+      'p3-3': 'Where is he from? - He is from Australia.',
+      'p3-4': "Where's she from? - She's from America.",
+      'p3-5': "Where is he from? He's from Singapore",
+    },
+    interactiveSubmitted: true,
+    isCorrect: null,
+  });
+  assert.equal(p3Eval.allCorrect, true);
+  assert.equal(p3Eval.earnedMatrixPoints, 2);
+
+  // Test Part 5 interactive clock drawing grading
+  const part5 = taQuestions.find((q) => q.id === 'ta-dc1-p5')!;
+  const p5Eval = evaluateInteractiveEssay(part5, {
+    questionId: part5.id,
+    kind: 'essay',
+    blankAnswers: {
+      'p5-1': '6:30',
+      'p5-2': '10:00',
+      'p5-3': '7:15',
+      'p5-4': '4:45',
+      'p5-5': '11:00',
+      'p5-6': '9:15',
+    },
+    interactiveSubmitted: true,
+    isCorrect: null,
+  });
+  assert.equal(p5Eval.allCorrect, true);
+  assert.equal(p5Eval.earnedMatrixPoints, 2);
+
+  // Test Part 24 tick (✓) / cross (×) evaluation and summary label formatting
+  const part24 = taQuestions.find((q) => q.id === 'ta-dc5-p24')!;
+  const p24Tf = evaluateTrueFalse(part24, {
+    'p24-1': true,
+    'p24-2': false,
+    'p24-3': false,
+    'p24-4': true,
+  });
+  assert.equal(p24Tf.allCorrect, true);
+  assert.equal(p24Tf.earnedMatrixPoints, 1.5);
+  const summaryRows = buildSortedSummaryRows(
+    [part24],
+    {
+      [part24.id]: {
+        questionId: part24.id,
+        kind: 'true-false',
+        trueFalseChoices: { 'p24-1': true, 'p24-2': false, 'p24-3': false, 'p24-4': true },
+        trueFalseSubmitted: true,
+        isCorrect: true,
+      },
+    },
+    {}
+  );
+  assert.equal(summaryRows[0].correctText, '1) ✓ · 2) × · 3) × · 4) ✓');
+});
+
+test('Tiếng Anh 4 refined interactive formats (Parts 2, 4, 6, 8, 11, 12, 13, 14, 15, 16, 19, 20, 22, 23)', async () => {
+  const { evaluateInteractiveEssay, isInteractiveEssayReadyToSubmit } = await import(
+    './quizEngine'
+  );
+  const byId = (id: string) => {
+    const found = SEED_QUESTION_BANK.questions.find((q) => q.id === id);
+    assert.ok(found, `Missing question ${id}`);
+    return found;
+  };
+
+  // 1. Part 2, 13, 14: wordOrderTokens for drag-or-click sentence building
+  for (const id of ['ta-dc1-p2', 'ta-dc3-p13', 'ta-dc3-p14']) {
+    const q = byId(id);
+    assert.ok((q.blanks?.length ?? 0) >= 5, `${id} should have blanks`);
+    for (const b of q.blanks!) {
+      assert.ok(
+        (b.wordOrderTokens?.length ?? 0) >= 4,
+        `${id}/${b.id} must define wordOrderTokens`
+      );
+    }
+  }
+
+  // 2. Part 6 & 8: exact missing-letter template length === correctAnswer length, rejects incomplete "_"
+  for (const id of ['ta-dc2-p6', 'ta-dc2-p8']) {
+    const q = byId(id);
+    for (const b of q.blanks!) {
+      const tpl = b.letterTemplate ?? '';
+      assert.ok(tpl.length > 0, `${id}/${b.id} must define letterTemplate`);
+      assert.equal(
+        tpl.length,
+        b.correctAnswer.length,
+        `${id}/${b.id} letterTemplate "${tpl}" length must match "${b.correctAnswer}"`
+      );
+      for (let i = 0; i < tpl.length; i++) {
+        const ch = tpl[i];
+        if (ch !== '_') {
+          assert.equal(
+            ch.toLowerCase(),
+            b.correctAnswer[i].toLowerCase(),
+            `${id}/${b.id} template char mismatch at index ${i}`
+          );
+        }
+      }
+    }
+  }
+  const part8 = byId('ta-dc2-p8');
+  assert.equal(
+    isInteractiveEssayReadyToSubmit(part8, {
+      questionId: part8.id,
+      kind: 'essay',
+      blankAnswers: {
+        'p8-1': 'MONDA_',
+        'p8-2': 'SUNDAY',
+        'p8-3': 'PLAY FOOTBALL',
+        'p8-4': 'GO SWIMMING',
+        'p8-5': 'DO HOMEWORK',
+        'p8-6': 'WEDNESDAY',
+        'p8-7': 'ENGLISH',
+        'p8-8': 'DO HOUSEWORK',
+      },
+      isCorrect: null,
+    }),
+    false,
+    'Incomplete letterTemplate containing "_" must block submit'
+  );
+
+  // 3. Part 11: dedicated answer area under each of the 3 questions
+  const part11 = byId('ta-dc3-p11');
+  assert.equal(part11.essaySubQuestions?.length, 3);
+
+  // 4. Part 12: drag-and-drop matching enabled
+  const part12 = byId('ta-dc3-p12');
+  assert.equal(part12.matching?.dragAndDrop, true);
+
+  // 5. Part 15 & 16: source-layout inlineSentences covering every blank
+  for (const [id, expectedLines] of [
+    ['ta-dc3-p15', 6],
+    ['ta-dc4-p16', 4],
+  ] as const) {
+    const q = byId(id);
+    assert.equal(q.inlineSentences?.length, expectedLines);
+    const referencedIds = q.inlineSentences!.flatMap((s) =>
+      s.segments
+        .filter((seg): seg is { blankId: string } => 'blankId' in seg)
+        .map((seg) => seg.blankId)
+    );
+    assert.deepEqual(
+      referencedIds,
+      q.blanks!.map((b) => b.id),
+      `${id} inlineSentences must reference every blank in order`
+    );
+  }
+
+  // 6. Part 19 & Part 4: never leak answers inside graded blank prefixes/placeholders
+  const part19 = byId('ta-dc4-p19');
+  assert.equal(part19.blanks?.length, 5, 'Part 19 should test items 2..6 (item 1 is reference example)');
+  for (const b of part19.blanks!) {
+    assert.doesNotMatch(`${b.prefix} ${b.placeholder ?? ''}`, new RegExp(b.correctAnswer, 'i'));
+  }
+  const part4 = byId('ta-dc1-p4');
+  for (const b of part4.blanks!) {
+    assert.doesNotMatch(`${b.prefix} ${b.placeholder ?? ''}`, /eight o['’]clock/i);
+  }
+
+  // 7. Part 20: clickable mistakeSelect requires both clicked word + full corrected sentence
+  const part20 = byId('ta-dc4-p20');
+  assert.equal(part20.blanks?.length, 5);
+  assert.equal(
+    isInteractiveEssayReadyToSubmit(part20, {
+      questionId: part20.id,
+      kind: 'essay',
+      blankAnswers: {
+        'p20-1': 'are -> ',
+        'p20-2': 'much -> How many buildings are there at your school?',
+        'p20-3': 'is -> There are three computer rooms at my school.',
+        'p20-4': 'does -> When do you have English?',
+        'p20-5': "is -> What's your name?",
+      },
+      isCorrect: null,
+    }),
+    false,
+    'mistakeSelect with empty correction must block submit'
+  );
+  // Single replacement word without full sentence must NOT be graded correct
+  const p20ShortWordEval = evaluateInteractiveEssay(part20, {
+    questionId: part20.id,
+    kind: 'essay',
+    blankAnswers: {
+      'p20-1': 'are -> is',
+      'p20-2': 'much -> many',
+      'p20-3': 'is -> are',
+      'p20-4': 'does -> do',
+      'p20-5': 'is -> bỏ',
+    },
+    interactiveSubmitted: true,
+    isCorrect: null,
+  });
+  assert.equal(p20ShortWordEval.correctCount, 0);
+
+  const p20Eval = evaluateInteractiveEssay(part20, {
+    questionId: part20.id,
+    kind: 'essay',
+    blankAnswers: {
+      'p20-1': 'are -> What is your favorite subject?',
+      'p20-2': 'much -> How many buildings are there at your school?',
+      'p20-3': 'is -> There are three computer rooms at my school.',
+      'p20-4': 'does -> When do you have English?',
+      'p20-5': "What's -> What is your name?",
+    },
+    interactiveSubmitted: true,
+    isCorrect: null,
+  });
+  assert.equal(p20Eval.allCorrect, true);
+  assert.equal(p20Eval.earnedMatrixPoints, 2);
+
+  // 8. Part 22: 16 draggable picture chips
+  const part22 = byId('ta-dc5-p22');
+  assert.equal(part22.pictureDragChips?.length, 16);
+
+  // 9. Part 23: non-wrapping single-line layout flags on all 4 items
+  const part23 = byId('ta-dc5-p23');
+  assert.equal(part23.blanks?.length, 4);
+  for (const b of part23.blanks!) {
+    assert.equal(b.noWrapRow, true);
+    assert.equal(b.compactInput, true);
+  }
+});
+
+
+
 
 
 

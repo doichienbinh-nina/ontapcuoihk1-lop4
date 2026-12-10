@@ -18,6 +18,12 @@ import {
   LSDL_TOPICS,
 } from './lichSuDiaLyBank.ts';
 import {
+  TIENG_ANH_EXAM_SETS,
+  TIENG_ANH_LESSONS,
+  TIENG_ANH_QUESTIONS,
+  TIENG_ANH_TOPICS,
+} from './tiengAnhBank.ts';
+import {
   TIENG_VIET_EXAM_SETS,
   TIENG_VIET_LESSONS,
   TIENG_VIET_QUESTIONS,
@@ -31,7 +37,7 @@ import {
 } from './toanBank.ts';
 
 export const SEED_QUESTION_BANK: QuestionBankData = {
-  seedVersion: 9,
+  seedVersion: 20,
   subjects: [
     {
       id: 'toan',
@@ -83,6 +89,16 @@ export const SEED_QUESTION_BANK: QuestionBankData = {
       softBgHex: '#EDE9FE',
       borderHex: '#C4B5FD',
     },
+    {
+      id: 'tieng-anh',
+      name: 'Tiếng Anh',
+      shortName: 'Tiếng Anh',
+      tagline: 'Ôn tập HK1 (Unit 1 – 10): Từ vựng, Ngữ pháp & Đọc hiểu',
+      accentHex: '#4F46E5',
+      darkAccentHex: '#312E81',
+      softBgHex: '#E0E7FF',
+      borderHex: '#A5B4FC',
+    },
   ],
 
   examSets: [
@@ -91,6 +107,7 @@ export const SEED_QUESTION_BANK: QuestionBankData = {
     ...KHOA_HOC_EXAM_SETS,
     ...LSDL_EXAM_SETS,
     ...CONG_NGHE_EXAM_SETS,
+    ...TIENG_ANH_EXAM_SETS,
   ],
 
   topics: [
@@ -99,6 +116,7 @@ export const SEED_QUESTION_BANK: QuestionBankData = {
     ...KHOA_HOC_TOPICS,
     ...LSDL_TOPICS,
     ...CONG_NGHE_TOPICS,
+    ...TIENG_ANH_TOPICS,
   ],
 
   lessons: [
@@ -107,6 +125,7 @@ export const SEED_QUESTION_BANK: QuestionBankData = {
     ...KHOA_HOC_LESSONS,
     ...LSDL_LESSONS,
     ...CONG_NGHE_LESSONS,
+    ...TIENG_ANH_LESSONS,
   ],
 
   questions: [
@@ -116,13 +135,16 @@ export const SEED_QUESTION_BANK: QuestionBankData = {
     // ==================== TIẾNG VIỆT (6 BỘ ĐỀ + PHIẾU ĐỌC - 69 CÂU) ====================
     ...TIENG_VIET_QUESTIONS,
 
-    // ==================== KHOA HỌC (10 BỘ ĐỀ - 90 CÂU) ====================
+    // ==================== KHOA HỌC (13 BỘ ĐỀ - 123 CÂU) ====================
     ...KHOA_HOC_QUESTIONS,
 
-    // ==================== LỊCH SỬ & ĐỊA LÝ (10 BỘ ĐỀ - 90 CÂU) ====================
+    // ==================== LỊCH SỬ & ĐỊA LÝ (13 BỘ ĐỀ - 117 CÂU) ====================
     ...LSDL_QUESTIONS,
 
-    // ==================== CÔNG NGHỆ (10 BỘ ĐỀ - 90 CÂU) ====================
+    // ==================== CÔNG NGHỆ (13 BỘ ĐỀ - 123 CÂU) ====================
     ...CONG_NGHE_QUESTIONS,
+
+    // ==================== TIẾNG ANH (5 BỘ ĐỀ ĐỀ CƯƠNG CHÍNH THỨC - PART 1..25) ====================
+    ...TIENG_ANH_QUESTIONS,
   ],
 };

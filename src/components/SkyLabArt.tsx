@@ -696,6 +696,50 @@ export function SubjectEmblem3D({
     );
   }
 
+  if (subjectId === 'tieng-anh') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 80 80" aria-hidden="true">
+        <defs>
+          <linearGradient id="taBubble" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#6366F1" />
+            <stop offset="100%" stopColor="#3730A3" />
+          </linearGradient>
+          <linearGradient id="taStar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FEF08A" />
+            <stop offset="100%" stopColor="#F59E0B" />
+          </linearGradient>
+        </defs>
+        <circle cx="40" cy="40" r="36" fill="#E0E7FF" stroke="#A5B4FC" strokeWidth="2.5" />
+        {/* 3D Speech Bubble with ABC */}
+        <path
+          d="M17 24 C17 18 22 15 28 15 L52 15 C58 15 63 18 63 24 L63 44 C63 50 58 53 52 53 L36 53 L24 63 L26 53 L28 53 C22 53 17 50 17 44 Z"
+          fill="url(#taBubble)"
+          stroke="#1E1B4B"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        <text
+          x="40"
+          y="39"
+          textAnchor="middle"
+          fill="#FFFFFF"
+          fontSize="16"
+          fontWeight="800"
+          fontFamily="ui-sans-serif, system-ui, sans-serif"
+          letterSpacing="0.5"
+        >
+          ABC
+        </text>
+        {/* Golden Sparkle Badge */}
+        <circle cx="59" cy="54" r="9" fill="url(#taStar)" stroke="#92400E" strokeWidth="2" />
+        <path
+          d="M59 48.5 L60.6 52.1 L64.5 52.5 L61.5 55 L62.4 58.8 L59 56.8 L55.6 58.8 L56.5 55 L53.5 52.5 L57.4 52.1 Z"
+          fill="#FFFFFF"
+        />
+      </svg>
+    );
+  }
+
   // cong-nghe
   return (
     <svg width={size} height={size} viewBox="0 0 80 80" aria-hidden="true">

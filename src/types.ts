@@ -3,7 +3,8 @@ export type SubjectId =
   | 'tieng-viet'
   | 'khoa-hoc'
   | 'lich-su-dia-ly'
-  | 'cong-nghe';
+  | 'cong-nghe'
+  | 'tieng-anh';
 
 export type QuestionKind = 'mcq' | 'true-false' | 'essay';
 
@@ -35,15 +36,18 @@ export interface QuizOption {
 
 export interface TrueFalseStatement {
   id: string;
-  label: string; // 'a', 'b', 'c', 'd'
+  label: string; // 'a', 'b', 'c', 'd' or '1', '2', '3', '4'
   text: string;
   isTrue: boolean;
   explanation: string;
+  /** Optional source worksheet illustration shown alongside this statement */
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 export interface BlankFieldSpec {
   id: string;
-  /** Optional short item label such as "a)" or "b)" */
+  /** Optional short item label such as "a)" or "1." */
   label?: string;
   /** Prompt expression/text displayed immediately before the input box */
   prefix: string;
@@ -51,10 +55,56 @@ export interface BlankFieldSpec {
   suffix?: string;
   /** Canonical answer shown in feedback and summary table */
   correctAnswer: string;
-  /** Additional accepted text variants (e.g. Khoa học short terms) */
+  /** Additional accepted text variants (e.g. Khoa học short terms or English contractions) */
   acceptedAnswers?: string[];
   answerMode: 'number' | 'text';
   placeholder?: string;
+  /** Optional source worksheet illustration for this sub-item */
+  imageUrl?: string;
+  imageAlt?: string;
+  /** Optional source answer illustration revealed only after submission (e.g. Part 5 clock solutions) */
+  answerImageUrl?: string;
+  /** Interactive analog clock hand drawing mode (e.g. Part 5: Read and draw the time) */
+  clockDraw?: boolean;
+  /** Wider input box for full-sentence translations, word reordering, or error correction */
+  wideInput?: boolean;
+  /** Compact narrow input box for short 1-word blanks (e.g. Part 23 was/were) */
+  compactInput?: boolean;
+  /** Keeps image + prefix + input + suffix on one unbroken horizontal line (e.g. Part 23) */
+  noWrapRow?: boolean;
+  /** Click-or-drag word/punctuation tokens for sentence reordering (Part 2, 13, 14) */
+  wordOrderTokens?: string[];
+  /** Exact inline missing-letter template where each "_" renders 1 letter box (Part 6, 8) */
+  letterTemplate?: string;
+  /** Clickable sentence words for selecting the mistake and typing the correction (Part 20) */
+  mistakeSelect?: {
+    words: string[];
+    allowDeleteWord?: boolean;
+    correctionPlaceholder?: string;
+  };
+}
+
+export type InlineSentenceSegment =
+  | { text: string }
+  | { blankId: string };
+
+export interface InlineSentenceSpec {
+  id: string;
+  label: string;
+  segments: InlineSentenceSegment[];
+}
+
+export interface EssaySubQuestionSpec {
+  id: string;
+  label: string;
+  prompt: string;
+  modelAnswer: string;
+  placeholder?: string;
+}
+
+export interface PictureDragChipSpec {
+  id: string;
+  label: string;
 }
 
 export interface OrderItemSpec {
@@ -73,6 +123,21 @@ export interface OrderingSpec {
   correctOrder: string[];
 }
 
+export interface MatchingSpec {
+  leftTitle?: string;
+  rightTitle?: string;
+  /** Enables direct drag-and-drop (plus click-to-assign) matching board (e.g. Part 12) */
+  dragAndDrop?: boolean;
+  leftItems: Array<{ id: string; text: string }>;
+  rightItems: Array<{ id: string; text: string; isBlank?: boolean }>;
+  /**
+   * Optional map from blankId (e.g. 'm1'..'m4') to the expected resolved Cột B text
+   * when some Cột B rows are student-fillable (allows swapping blank rows while
+   * checking that each step connects to the exact right content).
+   */
+  expectedStepTextByBlankId?: Record<string, string>;
+}
+
 export interface Question {
   id: string;
   subjectId: SubjectId;
@@ -80,18 +145,46 @@ export interface Question {
   topicId: string;
   lessonId: string;
   kind: QuestionKind;
+  /** Optional explicit exam-matrix section override (e.g. matching / fill-in-blank items inside Phần I. Trắc nghiệm) */
+  matrixSection?: 'mcq' | 'essay';
   prompt: string;
   passage?: string;
+  /** Optional source worksheet image shown directly under the prompt (with zoom modal) */
+  imageUrl?: string;
+  imageCaption?: string;
   diagramType?: DiagramType;
   diagramCaption?: string;
   diagramData?: Record<string, string | number>;
   /** Multiple choice options (with stable IDs for derangement shuffling) */
   options?: QuizOption[];
   correctOptionId?: string;
-  /** True/False sub-statements (e.g. Khoa học Câu 5 a, b, c, d) */
+  /** True/False sub-statements (e.g. Khoa học Câu 5 or English True/False, Tick/Cross) */
   statements?: TrueFalseStatement[];
-  /** Fill-in-the-blank fields for short-answer essay questions */
+  /** Optional custom button labels for True/False questions (e.g. True/False or ✓/×) */
+  trueFalseLabels?: {
+    trueLabel: string;
+    falseLabel: string;
+    trueShort: string;
+    falseShort: string;
+  };
+  /** Two-column matching reference table (e.g. Cột A – Cột B) */
+  matching?: MatchingSpec;
+  /** Optional word bank shown above fill-in-the-blank paragraphs */
+  wordBank?: string[];
+  /** When true, wordBank items can be reused across multiple blanks without dimming */
+  wordBankReusable?: boolean;
+  /** Optional paragraph containing numbered blanks (1), (2), (3), (4) */
+  fillParagraph?: string;
+  /** Source-layout inline numbered sentences with embedded blanks (e.g. Part 15, 16) */
+  inlineSentences?: InlineSentenceSpec[];
+  /** Individual sub-questions each rendered with its own answer textarea directly below (e.g. Part 11) */
+  essaySubQuestions?: EssaySubQuestionSpec[];
+  /** Draggable numbered chips to place onto picture cards (e.g. Part 22) */
+  pictureDragChips?: PictureDragChipSpec[];
+  /** Fill-in-the-blank fields for short-answer / matching / cloze questions */
   blanks?: BlankFieldSpec[];
+  /** Optional grid column layout for image-card blank sets (1, 2, 3, or 4 columns) */
+  blanksGridCols?: 1 | 2 | 3 | 4;
   /** Drag-and-drop ordering activity for ordering essay questions */
   ordering?: OrderingSpec;
   /** Model solution or explanation */
@@ -113,6 +206,9 @@ export interface ExamSet {
   subtitle: string;
   durationMinutes: number;
   level: string;
+  /** Optional grouping tag: 'de-cuong-goc' (primary official outline) or 'de-cuong-chinh-thuc' (practice exams based on official outline) */
+  category?: 'de-cuong-goc' | 'de-cuong-chinh-thuc';
+  categoryLabel?: string;
   createdAt?: string;
 }
 
@@ -149,13 +245,6 @@ export interface QuestionBankData {
   topics: TopicItem[];
   lessons: TextbookLesson[];
   questions: Question[];
-}
-
-export interface EssayGuideResponse {
-  step1Analysis: string;
-  step2Method: string;
-  step3FinalAnswer: string;
-  encouragement: string;
 }
 
 export interface AttemptAnswer {

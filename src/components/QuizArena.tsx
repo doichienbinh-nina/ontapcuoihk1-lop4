@@ -4,22 +4,19 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
+  BookOpen,
   CheckCircle2,
-  ChevronRight,
   Flag,
   GripVertical,
-  HelpCircle,
   Keyboard,
   Lock,
   Send,
-  Sparkles,
   Volume2,
   VolumeX,
   XCircle,
 } from 'lucide-react';
 import type {
   AttemptAnswer,
-  EssayGuideResponse,
   Question,
   QuizOption,
   SubjectMeta,
@@ -33,16 +30,27 @@ import {
   evaluateTrueFalse,
   formatMatrixPoints,
   getQuestionMatrixPoints,
+  getQuestionMatrixSection,
   isInteractiveEssay,
   isInteractiveEssayReadyToSubmit,
   keyToOptionIndex,
   reorderItems,
 } from '../utils/quizEngine';
 import { soundFx } from '../utils/soundFx';
+import {
+  DragDropMatchingBoard,
+  InlineSentencesBlock,
+  MissingLetterInlineInput,
+  MistakeSelectInput,
+  PictureDragDropBoard,
+  WordOrderSentenceInput,
+} from './EnglishInteractiveWidgets';
+import { InteractiveClockInput } from './InteractiveClockInput';
 import { MathDiagram } from './MathDiagram';
 import { MathText } from './MathText';
 import { type MascotMood, PipiMascot } from './SkyLabArt';
 import { triggerSkyLabCelebration } from './SkyLabCanvas';
+import { ZoomableImage } from './ZoomableImage';
 
 interface QuizArenaProps {
   title: string;
@@ -80,11 +88,8 @@ export function QuizArena({
     'Chào nhà thám hiểm! Em có thể bấm phím A, B, C, D hoặc nhấn chuột để trả lời nhé.'
   );
 
-  // Per-question AI 3-step guide state for Essay questions
-  const [essayGuides, setEssayGuides] = useState<Record<string, EssayGuideResponse>>({});
-  const [revealedSteps, setRevealedSteps] = useState<Record<string, number>>({});
-  const [guideLoadingId, setGuideLoadingId] = useState<string | null>(null);
-  const [guideError, setGuideError] = useState<string | null>(null);
+  // Per-question reveal state for unlocked essay source answers
+  const [revealedEssayAnswers, setRevealedEssayAnswers] = useState<Record<string, boolean>>({});
   const [essayValidationMsg, setEssayValidationMsg] = useState<string | null>(null);
   const [draggedOrderIndex, setDraggedOrderIndex] = useState<number | null>(null);
   const [dragOverOrderIndex, setDragOverOrderIndex] = useState<number | null>(null);
@@ -93,13 +98,11 @@ export function QuizArena({
   const currentAnswer = currentQuestion ? answers[currentQuestion.id] : undefined;
   const shownOptions = currentQuestion ? shownOptionsMap[currentQuestion.id] ?? currentQuestion.options ?? [] : [];
 
-  // Reset local index & essay guide state when starting a new attempt / retry
+  // Reset local index & essay answer reveal state when starting a new attempt / retry
   useEffect(() => {
     setCurrentIndex(0);
     setStreak(0);
-    setEssayGuides({});
-    setRevealedSteps({});
-    setGuideError(null);
+    setRevealedEssayAnswers({});
     setEssayValidationMsg(null);
     setMascotMood('idle');
     setMascotMessage(
@@ -154,7 +157,6 @@ export function QuizArena({
 
   const handleNext = useCallback(() => {
     soundFx.click();
-    setGuideError(null);
     setEssayValidationMsg(null);
     setDraggedOrderIndex(null);
     setDragOverOrderIndex(null);
@@ -170,7 +172,6 @@ export function QuizArena({
   const handlePrev = useCallback(() => {
     if (currentIndex > 0) {
       soundFx.click();
-      setGuideError(null);
       setEssayValidationMsg(null);
       setDraggedOrderIndex(null);
       setDragOverOrderIndex(null);
@@ -189,6 +190,7 @@ export function QuizArena({
           target.isContentEditable);
 
       if (isTypingField) return;
+      if (document.querySelector('[data-testid="image-zoom-modal"]')) return;
 
       if (e.key === 'm' || e.key === 'M') {
         e.preventDefault();
@@ -264,7 +266,12 @@ export function QuizArena({
     if (!allChosen) {
       soundFx.wrong();
       setMascotMood('encourage');
-      setMascotMessage('Em hãy chọn Đúng (Đ) hoặc Sai (S) cho đủ cả 4 ý a, b, c, d trước khi kiểm tra nhé!');
+      const tfPair = currentQuestion.trueFalseLabels
+        ? `${currentQuestion.trueFalseLabels.trueLabel} hoặc ${currentQuestion.trueFalseLabels.falseLabel}`
+        : 'Đúng (Đ) hoặc Sai (S)';
+      setMascotMessage(
+        `Em hãy chọn ${tfPair} cho đủ cả ${statements.length} ý trước khi kiểm tra nhé!`
+      );
       return;
     }
 
@@ -307,6 +314,25 @@ export function QuizArena({
       blankAnswers: {
         ...(currentAnswer?.blankAnswers ?? {}),
         [blankId]: val,
+      },
+      orderingIds: currentAnswer?.orderingIds ?? defaultOrderIds,
+      interactiveSubmitted: false,
+      isCorrect: null,
+    });
+  };
+
+  const handleBatchBlankChange = (updates: Record<string, string>) => {
+    if (!currentQuestion || currentAnswer?.interactiveSubmitted) return;
+    setEssayValidationMsg(null);
+    const defaultOrderIds = currentQuestion.ordering
+      ? currentQuestion.ordering.items.map((item) => item.id)
+      : undefined;
+    onAnswerChange(currentQuestion.id, {
+      questionId: currentQuestion.id,
+      kind: 'essay',
+      blankAnswers: {
+        ...(currentAnswer?.blankAnswers ?? {}),
+        ...updates,
       },
       orderingIds: currentAnswer?.orderingIds ?? defaultOrderIds,
       interactiveSubmitted: false,
@@ -384,7 +410,7 @@ export function QuizArena({
       setStreak(0);
       setMascotMood('encourage');
       setMascotMessage(
-        `Em làm đúng ${evalRes.correctCount}/${evalRes.totalCount} ý (+${formatMatrixPoints(evalRes.earnedMatrixPoints)}/${formatMatrixPoints(evalRes.maxMatrixPoints)} điểm). Em có thể xem đáp án chuẩn hoặc mở hướng dẫn giải AI 3 bước nhé!`
+        `Em làm đúng ${evalRes.correctCount}/${evalRes.totalCount} ý (+${formatMatrixPoints(evalRes.earnedMatrixPoints)}/${formatMatrixPoints(evalRes.maxMatrixPoints)} điểm). Hãy xem kỹ đáp án chuẩn bên dưới để rút kinh nghiệm nhé!`
       );
     }
   };
@@ -396,6 +422,33 @@ export function QuizArena({
       questionId: currentQuestion.id,
       kind: 'essay',
       essayText: val,
+      blankAnswers: currentAnswer?.blankAnswers,
+      essaySubmitted: currentAnswer?.essaySubmitted ?? false,
+      essaySelfScore: currentAnswer?.essaySelfScore,
+      isCorrect: null,
+    });
+  };
+
+  const handleEssaySubQuestionChange = (subId: string, val: string) => {
+    if (!currentQuestion || !currentQuestion.essaySubQuestions) return;
+    setEssayValidationMsg(null);
+    const nextMap: Record<string, string> = {
+      ...(currentAnswer?.blankAnswers ?? {}),
+      [subId]: val,
+    };
+    const combinedText = currentQuestion.essaySubQuestions
+      .map((sq) => {
+        const ans = (nextMap[sq.id] ?? '').trim();
+        return ans ? `${sq.label} ${ans}` : '';
+      })
+      .filter(Boolean)
+      .join('\n');
+
+    onAnswerChange(currentQuestion.id, {
+      questionId: currentQuestion.id,
+      kind: 'essay',
+      blankAnswers: nextMap,
+      essayText: combinedText,
       essaySubmitted: currentAnswer?.essaySubmitted ?? false,
       essaySelfScore: currentAnswer?.essaySelfScore,
       isCorrect: null,
@@ -404,6 +457,44 @@ export function QuizArena({
 
   const handleSubmitEssay = () => {
     if (!currentQuestion) return;
+
+    if (currentQuestion.essaySubQuestions && currentQuestion.essaySubQuestions.length > 0) {
+      const subMap = currentAnswer?.blankAnswers ?? {};
+      const allAnswered = currentQuestion.essaySubQuestions.every(
+        (sq) => (subMap[sq.id] ?? '').trim().length >= 2
+      );
+      if (!allAnswered) {
+        soundFx.wrong();
+        setEssayValidationMsg(
+          `Em hãy nhập câu trả lời vào đủ cả ${currentQuestion.essaySubQuestions.length} ô bên dưới từng câu hỏi trước khi nộp bài nhé!`
+        );
+        setMascotMood('encourage');
+        setMascotMessage(
+          'Vẫn còn câu hỏi chưa có câu trả lời! Em viết đầy đủ các ý rồi nộp bài nhé.'
+        );
+        return;
+      }
+      const combinedText = currentQuestion.essaySubQuestions
+        .map((sq) => `${sq.label} ${(subMap[sq.id] ?? '').trim()}`)
+        .join('\n');
+      soundFx.unlock();
+      setEssayValidationMsg(null);
+      onAnswerChange(currentQuestion.id, {
+        questionId: currentQuestion.id,
+        kind: 'essay',
+        blankAnswers: subMap,
+        essayText: combinedText,
+        essaySubmitted: true,
+        essaySelfScore: currentAnswer?.essaySelfScore,
+        isCorrect: null,
+      });
+      setMascotMood('happy');
+      setMascotMessage(
+        'Giỏi lắm! Em đã nộp bài tự luận. Giờ em có thể nhấn “Xem đáp án & gợi ý chấm” để đối chiếu từng câu nhé!'
+      );
+      return;
+    }
+
     const text = (currentAnswer?.essayText ?? '').trim();
     if (text.length < 3) {
       soundFx.wrong();
@@ -427,11 +518,11 @@ export function QuizArena({
     });
     setMascotMood('happy');
     setMascotMessage(
-      'Giỏi lắm! Em đã nộp bài tự luận. Giờ em có thể nhấn “Xem hướng dẫn giải” để AI mở từng bước gợi ý!'
+      'Giỏi lắm! Em đã nộp bài tự luận. Giờ em có thể nhấn “Xem đáp án & gợi ý chấm” để đối chiếu bài làm nhé!'
     );
   };
 
-  const handleFetchAiGuide = async () => {
+  const handleToggleEssayAnswer = () => {
     if (!currentQuestion) return;
     if (
       !canUnlockEssayGuide(
@@ -440,68 +531,18 @@ export function QuizArena({
         currentAnswer?.interactiveSubmitted
       )
     ) {
-      setEssayValidationMsg('Em cần nhập và nộp bài làm trước khi xem hướng dẫn giải.');
-      return;
-    }
-
-    // If already fetched, simply ensure Step 1 is revealed
-    if (essayGuides[currentQuestion.id]) {
-      setRevealedSteps((prev) => ({
-        ...prev,
-        [currentQuestion.id]: Math.max(prev[currentQuestion.id] || 0, 1),
-      }));
+      setEssayValidationMsg('Em cần nhập và nộp bài làm trước khi xem đáp án và gợi ý chấm.');
       return;
     }
 
     soundFx.unlock();
-    setGuideLoadingId(currentQuestion.id);
-    setGuideError(null);
-    setMascotMood('thinking');
-    setMascotMessage('Pipi đang cùng Trợ lý AI phân tích bài làm của em thành 3 bước gợi ý...');
-
-    try {
-      const interactiveSummary = isInteractiveEssay(currentQuestion)
-        ? evaluateInteractiveEssay(currentQuestion, currentAnswer).studentSummaryText
-        : '';
-      const res = await fetch('/api/ai/essay-guide', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          questionId: currentQuestion.id,
-          studentAnswer: currentAnswer?.essayText || interactiveSummary,
-          prompt: currentQuestion.prompt,
-          subjectName: subjectMeta?.name || 'Lớp 4 HK1',
-          referenceExplanation: currentQuestion.explanation,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error || 'Không thể tải hướng dẫn giải từ AI.');
-      }
-      setEssayGuides((prev) => ({ ...prev, [currentQuestion.id]: data as EssayGuideResponse }));
-      setRevealedSteps((prev) => ({ ...prev, [currentQuestion.id]: 1 }));
-      setMascotMood('happy');
-      setMascotMessage('Đã mở Bước 1: Phân tích đề bài! Em đọc kỹ rồi tự suy luận trước khi mở Bước 2 nhé.');
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Lỗi kết nối AI.';
-      setGuideError(msg);
-      setMascotMood('encourage');
-      setMascotMessage('Có trục trặc nhỏ khi kết nối AI. Em hãy thử nhấn lại nhé!');
-    } finally {
-      setGuideLoadingId(null);
-    }
-  };
-
-  const handleRevealNextStep = () => {
-    if (!currentQuestion) return;
-    soundFx.unlock();
-    setRevealedSteps((prev) => {
-      const next = Math.min((prev[currentQuestion.id] || 1) + 1, 3);
-      if (next === 2) {
-        setMascotMessage('Đã mở Bước 2: Phương pháp giải! Em thử kiểm tra lại các bước làm của mình xem khớp chưa?');
-      } else if (next === 3) {
-        setMascotMood('celebrate');
-        setMascotMessage('Đã mở Bước 3: Đáp án cuối cùng! Em hãy đối chiếu với bài làm của mình nhé.');
+    setRevealedEssayAnswers((prev) => {
+      const next = !prev[currentQuestion.id];
+      if (next) {
+        setMascotMood('happy');
+        setMascotMessage(
+          'Em hãy đối chiếu kỹ bài làm của mình với đáp án chuẩn theo đề nguồn bên dưới nhé!'
+        );
       }
       return { ...prev, [currentQuestion.id]: next };
     });
@@ -540,11 +581,127 @@ export function QuizArena({
     currentAnswer?.essaySubmitted,
     currentAnswer?.interactiveSubmitted
   );
-  const currentGuide = essayGuides[currentQuestion.id];
-  const currentStepLevel = revealedSteps[currentQuestion.id] || 0;
+  const isEssayAnswerShown = Boolean(revealedEssayAnswers[currentQuestion.id]);
+  const essaySourceAnswer =
+    currentQuestion.essayGuideReference?.step3FinalAnswer?.trim() ||
+    currentQuestion.explanation;
+
+  const isEnglishQuestion = currentQuestion.subjectId === 'tieng-anh';
+  const isEnglishReadingSplit = isEnglishQuestion && Boolean(currentQuestion.passage);
+
+  const rawPromptText =
+    currentIsInteractive && currentQuestion.prompt.includes('\n')
+      ? currentQuestion.prompt.split('\n')[0]
+      : currentQuestion.prompt;
+
+  let promptKicker: string | undefined;
+  let promptHeading = rawPromptText;
+  let promptHint: string | undefined;
+
+  if (isEnglishQuestion) {
+    const mcqSplitMatch = rawPromptText.match(
+      /^(Part\s+\d+\s*\([^)]+\)\s*—\s*[^:\n]+):?\n([\s\S]+)$/
+    );
+    if (mcqSplitMatch) {
+      promptKicker = mcqSplitMatch[1].replace(/\s*—\s*/, ' · ').trim();
+      promptHeading = mcqSplitMatch[2].trim();
+    } else {
+      const parenHintMatch = rawPromptText.match(/^(.+?)\s*\(([^()]{10,})\)\s*$/);
+      if (parenHintMatch) {
+        promptHeading = parenHintMatch[1].trim();
+        promptHint = parenHintMatch[2].trim();
+      }
+    }
+  }
+
+  const questionTypeLabel = (() => {
+    if (isEnglishQuestion) {
+      if (currentQuestion.kind === 'mcq') return 'Trắc nghiệm (Phím A/B/C/D)';
+      if (currentQuestion.kind === 'true-false') {
+        const tfTitle = currentQuestion.trueFalseLabels
+          ? `${currentQuestion.trueFalseLabels.trueLabel} / ${currentQuestion.trueFalseLabels.falseLabel}`
+          : 'True / False';
+        return `${tfTitle} (${currentQuestion.statements?.length ?? 4} ý)`;
+      }
+      if (currentQuestion.matching?.dragAndDrop) return 'Kéo thả nối hỏi – đáp';
+      if (currentQuestion.pictureDragChips?.length) return 'Kéo thả đánh số tranh';
+      if (currentQuestion.blanks?.some((b) => b.wordOrderTokens?.length)) {
+        return 'Sắp xếp từ thành câu';
+      }
+      if (currentQuestion.blanks?.some((b) => b.letterTemplate)) {
+        return 'Điền chữ cái còn thiếu';
+      }
+      if (currentQuestion.blanks?.some((b) => b.mistakeSelect)) {
+        return 'Tìm & sửa lỗi sai';
+      }
+      if (currentQuestion.blanks?.some((b) => b.clockDraw)) {
+        return 'Đọc giờ & vẽ kim đồng hồ';
+      }
+      if (currentQuestion.inlineSentences?.length) {
+        return currentQuestion.passage ? 'Đọc hiểu & điền từ' : 'Điền từ vào câu';
+      }
+      if (currentQuestion.essaySubQuestions?.length) return 'Đọc hiểu trả lời câu hỏi';
+      if (currentQuestion.blanks?.some((b) => b.imageUrl)) return 'Quan sát tranh & hoàn thành';
+      if (currentQuestion.blanks?.length) return 'Hoàn thành câu';
+      return 'Tự luận';
+    }
+
+    if (currentQuestion.kind === 'mcq') return 'Trắc nghiệm (Phím A/B/C/D)';
+    if (currentQuestion.kind === 'true-false') {
+      return `${currentQuestion.trueFalseLabels ? `${currentQuestion.trueFalseLabels.trueLabel} / ${currentQuestion.trueFalseLabels.falseLabel}` : 'Trắc nghiệm Đúng / Sai'} (${currentQuestion.statements?.length ?? 4} ý)`;
+    }
+    if (currentQuestion.matching) {
+      return getQuestionMatrixSection(currentQuestion) === 'mcq'
+        ? 'Trắc nghiệm nối cột A – B'
+        : 'Tự luận nối cột A – B & điền nội dung';
+    }
+    if (currentQuestion.wordBank && getQuestionMatrixSection(currentQuestion) === 'mcq') {
+      return 'Trắc nghiệm điền từ vào chỗ trống';
+    }
+    if (currentQuestion.ordering && (currentQuestion.blanks?.length ?? 0) > 0) {
+      return 'Tự luận kéo thả & điền đáp án';
+    }
+    if (currentQuestion.ordering) return 'Tự luận kéo thả sắp xếp';
+    if ((currentQuestion.blanks?.length ?? 0) > 0) {
+      return getQuestionMatrixSection(currentQuestion) === 'mcq'
+        ? 'Trắc nghiệm điền đáp án'
+        : 'Tự luận điền vào chỗ trống';
+    }
+    return 'Phần Tự luận';
+  })();
+
+  const passageNode = currentQuestion.passage ? (
+    <details
+      open
+      className={`rounded-2xl bg-gradient-to-b from-[#FFFDF2] to-[#FFF8DB] border-2 border-[#FDE68A] text-[#3B2F14] overflow-hidden shadow-xs group ${
+        isEnglishReadingSplit ? 'xl:sticky xl:top-20' : 'mb-4'
+      }`}
+    >
+      <summary className="cursor-pointer select-none px-4 py-2.5 bg-[#FEF3C7]/70 border-b border-[#FDE68A] flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-[#92400E]">
+        <span>
+          {isEnglishQuestion
+            ? 'Reading Passage · Đoạn văn đọc hiểu'
+            : 'Văn bản đọc thầm (Nhấn để thu gọn / mở rộng)'}
+        </span>
+        <span className="text-[11px] font-semibold text-[#B45309] group-open:hidden">
+          Xem toàn bài
+        </span>
+        <span className="text-[11px] font-semibold text-[#B45309] hidden group-open:inline">
+          Thu gọn
+        </span>
+      </summary>
+      <blockquote
+        className={`p-4 text-sm sm:text-base leading-relaxed whitespace-pre-line ${
+          isEnglishReadingSplit ? 'max-h-64 xl:max-h-none overflow-y-auto' : 'max-h-64 overflow-y-auto'
+        }`}
+      >
+        <MathText text={currentQuestion.passage} />
+      </blockquote>
+    </details>
+  ) : null;
 
   return (
-    <section className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
+    <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
       {/* Compact Sky Lab HUD Bar */}
       <div className="skylab-panel rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
@@ -609,71 +766,60 @@ export function QuizArena({
         </div>
       </div>
 
-      {/* Main Split: Question Stage + Companion Side Dock */}
+      {/* Main Split: Wide Question Stage (9 cols) + Sleek Companion Side Dock (3 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Question Card Stage */}
-        <div className="lg:col-span-8 skylab-panel rounded-3xl p-5 sm:p-7">
+        <div className="lg:col-span-9 skylab-panel rounded-3xl p-5 sm:p-6">
           {/* Quiet unboxed metadata line */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#4B6B8A] mb-3 pb-3 border-b border-[#E1EEF9]">
-            <div className="flex items-center gap-2 font-medium">
+            <div className="flex flex-wrap items-center gap-2 font-medium">
               <span className="font-bold text-[#0369A1]">
                 Câu {currentIndex + 1}
               </span>
               <span aria-hidden="true">·</span>
-              <span>
-                {currentQuestion.kind === 'mcq'
-                  ? 'Trắc nghiệm (Phím A/B/C/D)'
-                  : currentQuestion.kind === 'true-false'
-                    ? 'Trắc nghiệm Đúng / Sai (4 ý)'
-                    : currentQuestion.ordering && (currentQuestion.blanks?.length ?? 0) > 0
-                      ? 'Tự luận kéo thả & điền đáp án'
-                      : currentQuestion.ordering
-                        ? 'Tự luận kéo thả sắp xếp'
-                        : (currentQuestion.blanks?.length ?? 0) > 0
-                          ? 'Tự luận điền vào chỗ trống'
-                          : 'Phần Tự luận'}
-              </span>
+              <span>{questionTypeLabel}</span>
               <span aria-hidden="true">·</span>
               <span className="font-mono font-bold text-[#0369A1] tabular-nums">
                 {formatMatrixPoints(currentQuestionMatrixPts)} điểm
               </span>
             </div>
-            <span className="text-xs text-[#5B7A99]">
-              Đã làm {answeredCount}/{questions.length} câu
+            <span className="text-xs text-[#5B7A99] tabular-nums">
+              Đã làm {answeredCount}/{questions.length}
             </span>
           </div>
 
-          {/* Optional Reading Passage (for Vietnamese reading comprehension) */}
-          {currentQuestion.passage && (
-            <details
-              open
-              className="mb-4 rounded-2xl bg-gradient-to-b from-[#FFFDF2] to-[#FFF8DB] border-2 border-[#FDE68A] text-[#3B2F14] overflow-hidden shadow-xs group"
-            >
-              <summary className="cursor-pointer select-none px-4 py-2.5 bg-[#FEF3C7]/70 border-b border-[#FDE68A] flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-[#92400E]">
-                <span>Văn bản đọc thầm (Nhấn để thu gọn / mở rộng)</span>
-                <span className="text-[11px] font-semibold text-[#B45309] group-open:hidden">
-                  Xem toàn bài
-                </span>
-                <span className="text-[11px] font-semibold text-[#B45309] hidden group-open:inline">
-                  Thu gọn
-                </span>
-              </summary>
-              <blockquote className="p-4 max-h-64 overflow-y-auto text-sm sm:text-base leading-relaxed whitespace-pre-line">
-                <MathText text={currentQuestion.passage} />
-              </blockquote>
-            </details>
-          )}
+          {/* Question Prompt Header (Natural Reading Order: Title -> Instruction -> Passage -> Task) */}
+          <div className="mb-4">
+            {promptKicker && (
+              <p className="text-xs sm:text-sm font-bold text-[#0369A1] mb-1">
+                {promptKicker}
+              </p>
+            )}
+            <h2 className="text-lg sm:text-xl font-bold text-[#0F2440] leading-snug whitespace-pre-line">
+              <MathText text={promptHeading} />
+            </h2>
+            {promptHint && (
+              <p className="mt-1 text-xs sm:text-sm text-[#4B6B8A] leading-relaxed">
+                {promptHint}
+              </p>
+            )}
+          </div>
 
-          {/* Question Prompt with KaTeX Math Rendering */}
-          <h2 className="text-lg sm:text-xl font-bold text-[#0F2440] leading-relaxed mb-4 whitespace-pre-line">
-            <MathText
-              text={
-                currentIsInteractive && currentQuestion.prompt.includes('\n')
-                  ? currentQuestion.prompt.split('\n')[0]
-                  : currentQuestion.prompt
-              }
-            />
-          </h2>
+          {/* Non-split Reading Passage (e.g. Vietnamese reading comprehension) */}
+          {!isEnglishReadingSplit && passageNode}
+
+          {/* Source Worksheet Image with Zoom Lightbox (skipped for Part 22 where it opens via compact button) */}
+          {currentQuestion.imageUrl &&
+            !(currentQuestion.pictureDragChips && currentQuestion.pictureDragChips.length > 0) && (
+              <div className="my-4 flex justify-center">
+                <ZoomableImage
+                  src={currentQuestion.imageUrl}
+                  alt={currentQuestion.imageCaption || currentQuestion.prompt}
+                  caption={currentQuestion.imageCaption}
+                  imgClassName="max-h-[380px] w-auto"
+                />
+              </div>
+            )}
 
           {/* Full Vector SVG Diagram when the question needs one */}
           {currentQuestion.diagramType && (
@@ -683,6 +829,20 @@ export function QuizArena({
               data={currentQuestion.diagramData}
             />
           )}
+
+          {/* Optional English Side-by-Side Split Wrapper for Reading Comprehension (Part 11, 16, 17) */}
+          <div
+            className={
+              isEnglishReadingSplit
+                ? 'mt-4 grid grid-cols-1 xl:grid-cols-12 gap-5 items-start'
+                : undefined
+            }
+          >
+            {isEnglishReadingSplit && (
+              <div className="xl:col-span-5">{passageNode}</div>
+            )}
+
+            <div className={isEnglishReadingSplit ? 'xl:col-span-7 min-w-0' : undefined}>
 
           {/* MULTIPLE CHOICE OPTIONS */}
           {currentQuestion.kind === 'mcq' && (
@@ -766,110 +926,130 @@ export function QuizArena({
             </div>
           )}
 
-          {/* TRUE / FALSE 4-STATEMENT QUESTION (ĐÚNG / SAI) */}
-          {currentQuestion.kind === 'true-false' && currentQuestion.statements && (
-            <div className="mt-5 space-y-3" data-testid="true-false-list">
-              {currentQuestion.statements.map((st) => {
-                const chosen = currentAnswer?.trueFalseChoices?.[st.id];
-                const isSubmitted = Boolean(currentAnswer?.trueFalseSubmitted);
-                const isRight = isSubmitted && chosen === st.isTrue;
-                const isWrong = isSubmitted && chosen !== st.isTrue;
+          {/* TRUE / FALSE OR TICK / CROSS STATEMENT QUESTION */}
+          {currentQuestion.kind === 'true-false' && currentQuestion.statements && (() => {
+            const trueLabel = currentQuestion.trueFalseLabels?.trueLabel ?? 'Đúng (Đ)';
+            const falseLabel = currentQuestion.trueFalseLabels?.falseLabel ?? 'Sai (S)';
+            return (
+              <div
+                className={`${isEnglishReadingSplit ? '' : 'mt-5'} space-y-3`}
+                data-testid="true-false-list"
+              >
+                {currentQuestion.statements.map((st) => {
+                  const chosen = currentAnswer?.trueFalseChoices?.[st.id];
+                  const isSubmitted = Boolean(currentAnswer?.trueFalseSubmitted);
+                  const isRight = isSubmitted && chosen === st.isTrue;
+                  const isWrong = isSubmitted && chosen !== st.isTrue;
 
-                return (
-                  <div
-                    key={st.id}
-                    className={`rounded-2xl border-2 p-4 transition-colors ${
-                      isRight
-                        ? 'bg-[#ECFDF5] border-[#10B981]'
-                        : isWrong
-                          ? 'bg-[#FFF1F2] border-[#F43F5E]'
-                          : 'bg-[#F8FBFF] border-[#CBE0F5]'
-                    }`}
-                  >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <p className="text-sm sm:text-base font-medium text-[#0F2440] leading-snug flex-1">
-                        <span className="font-mono font-bold text-[#0369A1] mr-2">
-                          {st.label})
-                        </span>
-                        <MathText text={st.text} />
-                      </p>
-                      <div className="flex items-center gap-2 shrink-0">
-                        <button
-                          type="button"
-                          disabled={isSubmitted}
-                          onClick={() => handleSelectTrueFalseStatement(st.id, true)}
-                          aria-pressed={chosen === true}
-                          aria-label={`Ý ${st.label} chọn Đúng`}
-                          className={`px-4 py-2 rounded-xl font-bold text-sm border-2 transition-all cursor-pointer disabled:cursor-default ${
-                            chosen === true
-                              ? 'bg-[#0284C7] text-white border-[#0369A1] shadow-[0_2px_0_#075985]'
-                              : 'bg-white text-[#2A507A] border-[#BBD9F5] hover:bg-[#EEF6FF]'
-                          }`}
-                        >
-                          Đúng (Đ)
-                        </button>
-                        <button
-                          type="button"
-                          disabled={isSubmitted}
-                          onClick={() => handleSelectTrueFalseStatement(st.id, false)}
-                          aria-pressed={chosen === false}
-                          aria-label={`Ý ${st.label} chọn Sai`}
-                          className={`px-4 py-2 rounded-xl font-bold text-sm border-2 transition-all cursor-pointer disabled:cursor-default ${
-                            chosen === false
-                              ? 'bg-[#D97706] text-white border-[#B45309] shadow-[0_2px_0_#92400E]'
-                              : 'bg-white text-[#2A507A] border-[#BBD9F5] hover:bg-[#FFFBEB]'
-                          }`}
-                        >
-                          Sai (S)
-                        </button>
+                  return (
+                    <div
+                      key={st.id}
+                      className={`rounded-2xl border-2 p-4 transition-colors ${
+                        isRight
+                          ? 'bg-[#ECFDF5] border-[#10B981]'
+                          : isWrong
+                            ? 'bg-[#FFF1F2] border-[#F43F5E]'
+                            : 'bg-[#F8FBFF] border-[#CBE0F5]'
+                      }`}
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="flex items-center gap-3 flex-1 min-w-0">
+                          {st.imageUrl && (
+                            <ZoomableImage
+                              src={st.imageUrl}
+                              alt={st.imageAlt || st.text}
+                              compact
+                              imgClassName="h-20 w-24 sm:h-24 sm:w-28"
+                              className="shrink-0"
+                            />
+                          )}
+                          <p className="text-sm sm:text-base font-medium text-[#0F2440] leading-snug flex-1">
+                            <span className="font-mono font-bold text-[#0369A1] mr-2">
+                              {st.label})
+                            </span>
+                            <MathText text={st.text} />
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            disabled={isSubmitted}
+                            onClick={() => handleSelectTrueFalseStatement(st.id, true)}
+                            aria-pressed={chosen === true}
+                            aria-label={`Ý ${st.label} chọn ${trueLabel}`}
+                            className={`px-4 py-2 rounded-xl font-bold text-sm border-2 transition-all cursor-pointer disabled:cursor-default ${
+                              chosen === true
+                                ? 'bg-[#0284C7] text-white border-[#0369A1] shadow-[0_2px_0_#075985]'
+                                : 'bg-white text-[#2A507A] border-[#BBD9F5] hover:bg-[#EEF6FF]'
+                            }`}
+                          >
+                            {trueLabel}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isSubmitted}
+                            onClick={() => handleSelectTrueFalseStatement(st.id, false)}
+                            aria-pressed={chosen === false}
+                            aria-label={`Ý ${st.label} chọn ${falseLabel}`}
+                            className={`px-4 py-2 rounded-xl font-bold text-sm border-2 transition-all cursor-pointer disabled:cursor-default ${
+                              chosen === false
+                                ? 'bg-[#D97706] text-white border-[#B45309] shadow-[0_2px_0_#92400E]'
+                                : 'bg-white text-[#2A507A] border-[#BBD9F5] hover:bg-[#FFFBEB]'
+                            }`}
+                          >
+                            {falseLabel}
+                          </button>
+                        </div>
                       </div>
+
+                      {isSubmitted && (
+                        <div className="mt-2.5 pt-2.5 border-t border-black/10 flex flex-wrap items-start justify-between gap-2 text-xs sm:text-sm">
+                          <p className="text-[#1E3A5F] flex-1">
+                            <strong className={isRight ? 'text-[#047857]' : 'text-[#BE123C]'}>
+                              {isRight
+                                ? 'Chính xác'
+                                : `Chưa đúng (Đáp án: ${st.isTrue ? trueLabel : falseLabel})`}
+                              :{' '}
+                            </strong>
+                            <MathText text={st.explanation} />
+                          </p>
+                        </div>
+                      )}
                     </div>
+                  );
+                })}
 
-                    {isSubmitted && (
-                      <div className="mt-2.5 pt-2.5 border-t border-black/10 flex flex-wrap items-start justify-between gap-2 text-xs sm:text-sm">
-                        <p className="text-[#1E3A5F] flex-1">
-                          <strong className={isRight ? 'text-[#047857]' : 'text-[#BE123C]'}>
-                            {isRight ? 'Chính xác' : `Chưa đúng (Đáp án: ${st.isTrue ? 'Đúng' : 'Sai'})`}
-                            :{' '}
-                          </strong>
-                          <MathText text={st.explanation} />
-                        </p>
-                      </div>
-                    )}
+                {!currentAnswer?.trueFalseSubmitted ? (
+                  <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-xs sm:text-sm text-[#4B6B8A]">
+                      Đã chọn{' '}
+                      <strong className="font-mono text-[#0369A1]">
+                        {Object.keys(currentAnswer?.trueFalseChoices ?? {}).length}/
+                        {currentQuestion.statements.length}
+                      </strong>{' '}
+                      ý
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleSubmitTrueFalse}
+                      className="skylab-btn-emerald inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-bold text-sm sm:text-base cursor-pointer"
+                    >
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>Kiểm tra đáp án</span>
+                    </button>
                   </div>
-                );
-              })}
+                ) : (
+                  <div className="mt-3 p-4 rounded-2xl border-2 bg-[#F4FAFF] border-[#7DD3FC] text-sm text-[#0F2440]">
+                    <MathText text={currentQuestion.explanation} />
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
-              {!currentAnswer?.trueFalseSubmitted ? (
-                <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs sm:text-sm text-[#4B6B8A]">
-                    Đã chọn{' '}
-                    <strong className="font-mono text-[#0369A1]">
-                      {Object.keys(currentAnswer?.trueFalseChoices ?? {}).length}/
-                      {currentQuestion.statements.length}
-                    </strong>{' '}
-                    ý
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleSubmitTrueFalse}
-                    className="skylab-btn-emerald inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-bold text-sm sm:text-base cursor-pointer"
-                  >
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>Kiểm tra đáp án Đúng/Sai</span>
-                  </button>
-                </div>
-              ) : (
-                <div className="mt-3 p-4 rounded-2xl border-2 bg-[#F4FAFF] border-[#7DD3FC] text-sm text-[#0F2440]">
-                  <MathText text={currentQuestion.explanation} />
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* ESSAY SECTION — INTERACTIVE FILL-IN-BLANK / DRAG-DROP OR FREE-TEXT WITH LOCKED AI 3-STEP GUIDE */}
+          {/* ESSAY SECTION — INTERACTIVE FILL-IN-BLANK / DRAG-DROP OR FREE-TEXT */}
           {currentQuestion.kind === 'essay' && (
-            <div className="mt-4 space-y-4">
+            <div className={`${isEnglishReadingSplit ? '' : 'mt-4'} space-y-4`}>
               {currentIsInteractive ? (
                 <>
                   {/* DRAG-AND-DROP ORDERING BOARD */}
@@ -1053,87 +1233,552 @@ export function QuizArena({
                     );
                   })()}
 
-                  {/* FILL-IN-THE-BLANK INPUT ROWS */}
-                  {currentQuestion.blanks && currentQuestion.blanks.length > 0 && (
-                    <div className="space-y-3" data-testid="blanks-list">
-                      {currentQuestion.blanks.map((blank) => {
-                        const isSubmitted = Boolean(currentAnswer?.interactiveSubmitted);
-                        const rawVal = currentAnswer?.blankAnswers?.[blank.id] ?? '';
-                        const isRight = Boolean(currentInteractiveEval?.blankResults[blank.id]);
-
-                        return (
-                          <div
-                            key={blank.id}
-                            className={`rounded-2xl border-2 p-3.5 sm:p-4 transition-colors ${
-                              isSubmitted
-                                ? isRight
-                                  ? 'bg-[#ECFDF5] border-[#10B981]'
-                                  : 'bg-[#FFF1F2] border-[#F43F5E]'
-                                : 'bg-[#F8FBFF] border-[#CBE0F5]'
-                            }`}
-                          >
-                            <div className="flex flex-wrap items-center gap-2.5">
-                              {blank.label && (
-                                <span className="font-mono font-bold text-sm sm:text-base text-[#0369A1]">
-                                  {blank.label}
-                                </span>
-                              )}
-                              <span className="text-sm sm:text-base font-semibold text-[#0F2440]">
-                                <MathText text={blank.prefix} />
-                              </span>
-                              <input
-                                type="text"
-                                inputMode={blank.answerMode === 'number' ? 'numeric' : 'text'}
-                                disabled={isSubmitted}
-                                value={rawVal}
-                                data-blank-id={blank.id}
-                                aria-label={`Ô điền đáp án ${blank.label ?? blank.id}`}
-                                placeholder={blank.placeholder ?? 'Điền đáp án...'}
-                                onChange={(e) => handleBlankInputChange(blank.id, e.target.value)}
-                                className={`rounded-xl border-2 px-3.5 py-2 text-sm sm:text-base font-bold transition-colors focus:outline-none ${
-                                  blank.answerMode === 'number'
-                                    ? 'w-36 sm:w-44 font-mono tabular-nums'
-                                    : 'w-44 sm:w-56'
-                                } ${
-                                  isSubmitted
-                                    ? isRight
-                                      ? 'bg-white border-[#10B981] text-[#065F46]'
-                                      : 'bg-white border-[#F43F5E] text-[#9F1239]'
-                                    : 'bg-white border-[#93C5FD] text-[#0F2440] placeholder:text-[#8BA5BF] placeholder:font-normal focus:border-[#0284C7] focus:ring-2 focus:ring-[#BAE6FD]'
-                                }`}
-                              />
-                              {blank.suffix && (
-                                <span className="text-sm sm:text-base font-semibold text-[#0F2440]">
-                                  <MathText text={blank.suffix} />
-                                </span>
-                              )}
-
-                              {isSubmitted && (
-                                <div className="ml-auto flex items-center gap-1.5 text-xs sm:text-sm font-bold">
-                                  {isRight ? (
-                                    <span className="inline-flex items-center gap-1 text-[#047857]">
-                                      <CheckCircle2 className="w-4 h-4 shrink-0" />
-                                      <span>Đúng</span>
-                                    </span>
-                                  ) : (
-                                    <span className="inline-flex items-center gap-1 text-[#BE123C]">
-                                      <XCircle className="w-4 h-4 shrink-0" />
-                                      <span>
-                                        Đáp án:{' '}
-                                        <strong className="font-mono text-[#065F46]">
-                                          {blank.correctAnswer}
-                                        </strong>
-                                      </span>
+                  {/* TWO-COLUMN MATCHING — DRAG-AND-DROP BOARD OR REFERENCE TABLE */}
+                  {currentQuestion.matching &&
+                    (currentQuestion.matching.dragAndDrop && currentQuestion.blanks ? (
+                      <DragDropMatchingBoard
+                        matching={currentQuestion.matching}
+                        blanks={currentQuestion.blanks}
+                        blankAnswers={currentAnswer?.blankAnswers ?? {}}
+                        blankResults={currentInteractiveEval?.blankResults}
+                        disabled={Boolean(currentAnswer?.interactiveSubmitted)}
+                        isSubmitted={Boolean(currentAnswer?.interactiveSubmitted)}
+                        onBatchChange={handleBatchBlankChange}
+                      />
+                    ) : (
+                      <div
+                        className="rounded-2xl border-2 border-[#BBD9F5] bg-[#F8FBFF] overflow-hidden"
+                        data-testid="matching-reference-table"
+                      >
+                        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#CBE0F5]">
+                          <div className="p-4">
+                            <p className="font-display font-bold text-sm text-[#0369A1] mb-2.5">
+                              {currentQuestion.matching.leftTitle ?? 'Cột A'}
+                            </p>
+                            <ul className="space-y-2 text-sm sm:text-base text-[#0F2440]">
+                              {currentQuestion.matching.leftItems.map((item) => (
+                                <li key={item.id} className="flex items-start gap-2">
+                                  {item.id !== item.text && (
+                                    <span className="font-mono font-bold text-[#0369A1] shrink-0">
+                                      {item.id}.
                                     </span>
                                   )}
+                                  <span className="font-semibold">
+                                    <MathText text={item.text} />
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          <div className="p-4 bg-white/70">
+                            <p className="font-display font-bold text-sm text-[#047857] mb-2.5">
+                              {currentQuestion.matching.rightTitle ?? 'Cột B'}
+                            </p>
+                            <ul className="space-y-2 text-sm sm:text-base text-[#0F2440]">
+                              {currentQuestion.matching.rightItems.map((item) => {
+                                const isSubmitted = Boolean(currentAnswer?.interactiveSubmitted);
+                                const rightBlankKey = `right-${item.id}`;
+                                const rightVal = currentAnswer?.blankAnswers?.[rightBlankKey] ?? '';
+
+                                return (
+                                  <li key={item.id} className="flex items-center gap-2">
+                                    <span className="font-mono font-bold text-[#047857] shrink-0">
+                                      {item.id}.
+                                    </span>
+                                    {item.isBlank ? (
+                                      <input
+                                        type="text"
+                                        disabled={isSubmitted}
+                                        value={rightVal}
+                                        data-right-blank-id={rightBlankKey}
+                                        aria-label={`Điền nội dung cột B ý ${item.id}`}
+                                        placeholder="Điền nội dung gợi ý còn thiếu..."
+                                        onChange={(e) =>
+                                          handleBlankInputChange(rightBlankKey, e.target.value)
+                                        }
+                                        className={`flex-1 min-w-0 rounded-xl border-2 px-3 py-1.5 text-sm font-semibold transition-colors focus:outline-none ${
+                                          isSubmitted
+                                            ? 'bg-[#F8FAFC] border-[#CBD5E1] text-[#0F2440]'
+                                            : 'bg-white border-[#6EE7B7] text-[#0F2440] placeholder:text-[#7A9BB8] placeholder:font-normal focus:border-[#059669] focus:ring-2 focus:ring-[#A7F3D0]'
+                                        }`}
+                                      />
+                                    ) : (
+                                      <span>
+                                        <MathText text={item.text} />
+                                      </span>
+                                    )}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+
+                  {/* WORD BANK & FILL-IN-THE-BLANK PARAGRAPH / COMPACT EXAMPLE BAR */}
+                  {(currentQuestion.wordBank?.length || currentQuestion.fillParagraph) &&
+                    (!currentQuestion.wordBank?.length &&
+                    currentQuestion.fillParagraph?.startsWith('Ví dụ mẫu') ? (
+                      <div
+                        className="rounded-xl bg-[#FFFDF2] border border-[#FDE68A] px-3.5 py-2.5 text-xs sm:text-sm text-[#78350F] font-semibold"
+                        data-testid="example-banner"
+                      >
+                        <MathText text={currentQuestion.fillParagraph} />
+                      </div>
+                    ) : (
+                      <div
+                        className="rounded-2xl border-2 border-[#CBE0F5] bg-[#F8FBFF] p-3.5 sm:p-4 space-y-3"
+                        data-testid="word-bank-panel"
+                      >
+                        {currentQuestion.wordBank && currentQuestion.wordBank.length > 0 && (
+                          <div>
+                            <p className="text-xs sm:text-sm font-bold text-[#0369A1] mb-2">
+                              Từ gợi ý (bấm chọn nhanh hoặc tự gõ):
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              {currentQuestion.wordBank.map((word) => {
+                                const isSubmitted = Boolean(currentAnswer?.interactiveSubmitted);
+                                const alreadyUsed =
+                                  !currentQuestion.wordBankReusable &&
+                                  Object.values(currentAnswer?.blankAnswers ?? {}).some(
+                                    (val) =>
+                                      val.trim().toLowerCase() === word.trim().toLowerCase()
+                                  );
+
+                                return (
+                                  <button
+                                    key={word}
+                                    type="button"
+                                    disabled={isSubmitted}
+                                    onClick={() => {
+                                      const fillableRightKeys = (
+                                        currentQuestion.matching?.rightItems ?? []
+                                      )
+                                        .filter((item) => item.isBlank)
+                                        .map((item) => `right-${item.id}`);
+                                      const nextEmptyRight = fillableRightKeys.find(
+                                        (key) => !(currentAnswer?.blankAnswers?.[key] ?? '').trim()
+                                      );
+                                      if (nextEmptyRight) {
+                                        soundFx.click();
+                                        handleBlankInputChange(nextEmptyRight, word);
+                                        return;
+                                      }
+                                      const blanksList = currentQuestion.blanks ?? [];
+                                      const nextEmpty = blanksList.find(
+                                        (b) => !(currentAnswer?.blankAnswers?.[b.id] ?? '').trim()
+                                      );
+                                      if (nextEmpty) {
+                                        soundFx.click();
+                                        handleBlankInputChange(nextEmpty.id, word);
+                                      }
+                                    }}
+                                    className={`px-3.5 py-1.5 rounded-xl border-2 text-sm font-bold transition-colors cursor-pointer disabled:cursor-default ${
+                                      alreadyUsed
+                                        ? 'bg-[#E2E8F0] border-[#CBD5E1] text-[#64748B]'
+                                        : 'bg-white border-[#7DD3FC] text-[#0369A1] hover:bg-[#E0F2FE]'
+                                    }`}
+                                  >
+                                    {word}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+
+                        {currentQuestion.fillParagraph && (
+                          <p className="rounded-xl bg-white border border-[#D4E6F8] p-3.5 text-sm sm:text-base text-[#0F2440] leading-relaxed">
+                            <MathText text={currentQuestion.fillParagraph} />
+                          </p>
+                        )}
+                      </div>
+                    ))}
+
+                  {/* FILL-IN-THE-BLANK INPUT ROWS / PICTURE DRAG-DROP / INLINE SENTENCES */}
+                  {currentQuestion.blanks &&
+                    currentQuestion.blanks.length > 0 &&
+                    !currentQuestion.matching?.dragAndDrop &&
+                    (currentQuestion.pictureDragChips &&
+                    currentQuestion.pictureDragChips.length > 0 ? (
+                      <PictureDragDropBoard
+                        chips={currentQuestion.pictureDragChips}
+                        blanks={currentQuestion.blanks}
+                        blankAnswers={currentAnswer?.blankAnswers ?? {}}
+                        blankResults={currentInteractiveEval?.blankResults}
+                        disabled={Boolean(currentAnswer?.interactiveSubmitted)}
+                        isSubmitted={Boolean(currentAnswer?.interactiveSubmitted)}
+                        referenceGridImageUrl={currentQuestion.imageUrl}
+                        referenceGridCaption={currentQuestion.imageCaption}
+                        onBatchChange={handleBatchBlankChange}
+                      />
+                    ) : currentQuestion.inlineSentences &&
+                      currentQuestion.inlineSentences.length > 0 ? (
+                      <InlineSentencesBlock
+                        sentences={currentQuestion.inlineSentences}
+                        blanks={currentQuestion.blanks}
+                        blankAnswers={currentAnswer?.blankAnswers ?? {}}
+                        blankResults={currentInteractiveEval?.blankResults}
+                        disabled={Boolean(currentAnswer?.interactiveSubmitted)}
+                        isSubmitted={Boolean(currentAnswer?.interactiveSubmitted)}
+                        onChange={handleBlankInputChange}
+                      />
+                    ) : (
+                      <div
+                        className={
+                          currentQuestion.blanksGridCols === 4
+                            ? 'grid grid-cols-2 sm:grid-cols-4 gap-3'
+                            : currentQuestion.blanksGridCols === 3
+                              ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3'
+                              : currentQuestion.blanksGridCols === 2
+                                ? 'grid grid-cols-1 md:grid-cols-2 gap-3'
+                                : 'space-y-3'
+                        }
+                        data-testid="blanks-list"
+                      >
+                        {currentQuestion.blanks.map((blank) => {
+                          const isSubmitted = Boolean(currentAnswer?.interactiveSubmitted);
+                          const rawVal = currentAnswer?.blankAnswers?.[blank.id] ?? '';
+                          const isRight = Boolean(currentInteractiveEval?.blankResults[blank.id]);
+                          const matchingChoices = currentQuestion.matching?.rightItems;
+                          const isGridCard =
+                            currentQuestion.blanksGridCols === 4 ||
+                            currentQuestion.blanksGridCols === 3;
+
+                          if (isGridCard) {
+                            return (
+                              <div
+                                key={blank.id}
+                                className={`rounded-2xl border-2 p-2.5 flex flex-col items-center gap-2 transition-colors ${
+                                  isSubmitted
+                                    ? isRight
+                                      ? 'bg-[#ECFDF5] border-[#10B981]'
+                                      : 'bg-[#FFF1F2] border-[#F43F5E]'
+                                    : 'bg-[#F8FBFF] border-[#CBE0F5]'
+                                }`}
+                              >
+                                {blank.imageUrl && (
+                                  <ZoomableImage
+                                    src={blank.imageUrl}
+                                    alt={blank.imageAlt || blank.prefix || `Hình ${blank.label ?? blank.id}`}
+                                    compact
+                                    imgClassName="h-24 w-24 sm:h-28 sm:w-28"
+                                  />
+                                )}
+                                <div className="w-full flex items-center gap-1.5">
+                                  {blank.label && (
+                                    <span className="font-mono font-bold text-xs sm:text-sm text-[#0369A1] shrink-0">
+                                      {blank.label}
+                                    </span>
+                                  )}
+                                  <input
+                                    type="text"
+                                    inputMode={blank.answerMode === 'number' ? 'numeric' : 'text'}
+                                    disabled={isSubmitted}
+                                    value={rawVal}
+                                    data-blank-id={blank.id}
+                                    aria-label={`Ô điền đáp án ${blank.label ?? blank.id}`}
+                                    placeholder={blank.placeholder ?? 'Đáp án...'}
+                                    onChange={(e) => handleBlankInputChange(blank.id, e.target.value)}
+                                    className={`w-full min-w-0 rounded-xl border-2 px-2.5 py-1.5 text-sm font-bold text-center transition-colors focus:outline-none ${
+                                      blank.answerMode === 'number' ? 'font-mono tabular-nums' : ''
+                                    } ${
+                                      isSubmitted
+                                        ? isRight
+                                          ? 'bg-white border-[#10B981] text-[#065F46]'
+                                          : 'bg-white border-[#F43F5E] text-[#9F1239]'
+                                        : 'bg-white border-[#93C5FD] text-[#0F2440] placeholder:text-[#8BA5BF] placeholder:font-normal focus:border-[#0284C7] focus:ring-2 focus:ring-[#BAE6FD]'
+                                    }`}
+                                  />
+                                </div>
+                                {isSubmitted && (
+                                  <div className="text-xs font-bold text-center">
+                                    {isRight ? (
+                                      <span className="inline-flex items-center gap-1 text-[#047857]">
+                                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                                        <span>Đúng</span>
+                                      </span>
+                                    ) : (
+                                      <span className="inline-flex items-center gap-1 text-[#BE123C]">
+                                        <XCircle className="w-3.5 h-3.5 shrink-0" />
+                                        <span className="font-mono text-[#065F46]">
+                                          {blank.correctAnswer}
+                                        </span>
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          }
+
+                          return (
+                            <div
+                              key={blank.id}
+                              className={`rounded-2xl border-2 p-3.5 sm:p-4 transition-colors ${
+                                isSubmitted
+                                  ? isRight
+                                    ? 'bg-[#ECFDF5] border-[#10B981]'
+                                    : 'bg-[#FFF1F2] border-[#F43F5E]'
+                                  : 'bg-[#F8FBFF] border-[#CBE0F5]'
+                              }`}
+                            >
+                              {blank.clockDraw ? (
+                                <div className="space-y-2.5">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2 min-w-0">
+                                      {blank.imageUrl && (
+                                        <ZoomableImage
+                                          src={blank.imageUrl}
+                                          alt={blank.imageAlt || blank.prefix}
+                                          compact
+                                          imgClassName="h-11 w-11"
+                                          className="shrink-0"
+                                        />
+                                      )}
+                                      <div className="min-w-0">
+                                        <div className="flex items-center gap-1.5">
+                                          {blank.label && (
+                                            <span className="font-mono font-bold text-sm text-[#0369A1]">
+                                              {blank.label}
+                                            </span>
+                                          )}
+                                          <span className="text-base font-extrabold text-[#0F2440] truncate">
+                                            <MathText text={blank.prefix} />
+                                          </span>
+                                        </div>
+                                        {isSubmitted && (
+                                          <div className="text-xs font-bold mt-0.5">
+                                            {isRight ? (
+                                              <span className="inline-flex items-center gap-1 text-[#047857]">
+                                                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                                                <span>Đúng ({blank.correctAnswer})</span>
+                                              </span>
+                                            ) : (
+                                              <span className="inline-flex items-center gap-1 text-[#BE123C]">
+                                                <XCircle className="w-3.5 h-3.5 shrink-0" />
+                                                <span>
+                                                  Đáp án:{' '}
+                                                  <strong className="font-mono text-[#065F46]">
+                                                    {blank.correctAnswer}
+                                                  </strong>
+                                                </span>
+                                              </span>
+                                            )}
+                                          </div>
+                                        )}
+                                      </div>
+                                    </div>
+                                    {isSubmitted && blank.answerImageUrl && (
+                                      <ZoomableImage
+                                        src={blank.answerImageUrl}
+                                        alt={`Đáp án đồng hồ ${blank.prefix}`}
+                                        compact
+                                        imgClassName="h-12 w-12"
+                                        className="shrink-0"
+                                      />
+                                    )}
+                                  </div>
+
+                                  <InteractiveClockInput
+                                    blankId={blank.id}
+                                    value={rawVal}
+                                    disabled={isSubmitted}
+                                    isSubmitted={isSubmitted}
+                                    isRight={isRight}
+                                    onChange={(nextVal) =>
+                                      handleBlankInputChange(blank.id, nextVal)
+                                    }
+                                  />
+                                </div>
+                              ) : blank.wordOrderTokens && blank.wordOrderTokens.length > 0 ? (
+                                <WordOrderSentenceInput
+                                  blankId={blank.id}
+                                  label={blank.label}
+                                  tokens={blank.wordOrderTokens}
+                                  value={rawVal}
+                                  disabled={isSubmitted}
+                                  isSubmitted={isSubmitted}
+                                  isRight={isRight}
+                                  correctAnswer={blank.correctAnswer}
+                                  onChange={(nextVal) =>
+                                    handleBlankInputChange(blank.id, nextVal)
+                                  }
+                                />
+                              ) : blank.letterTemplate ? (
+                                <MissingLetterInlineInput
+                                  blankId={blank.id}
+                                  label={blank.label}
+                                  template={blank.letterTemplate}
+                                  value={rawVal}
+                                  disabled={isSubmitted}
+                                  isSubmitted={isSubmitted}
+                                  isRight={isRight}
+                                  correctAnswer={blank.correctAnswer}
+                                  onChange={(nextVal) =>
+                                    handleBlankInputChange(blank.id, nextVal)
+                                  }
+                                />
+                              ) : blank.mistakeSelect ? (
+                                <MistakeSelectInput
+                                  blankId={blank.id}
+                                  label={blank.label}
+                                  words={blank.mistakeSelect.words}
+                                  allowDeleteWord={blank.mistakeSelect.allowDeleteWord}
+                                  correctionPlaceholder={blank.mistakeSelect.correctionPlaceholder}
+                                  value={rawVal}
+                                  disabled={isSubmitted}
+                                  isSubmitted={isSubmitted}
+                                  isRight={isRight}
+                                  correctAnswer={blank.correctAnswer}
+                                  onChange={(nextVal) =>
+                                    handleBlankInputChange(blank.id, nextVal)
+                                  }
+                                />
+                              ) : (
+                                <div
+                                  className={
+                                    blank.noWrapRow
+                                      ? 'flex flex-nowrap items-center gap-3 overflow-x-auto'
+                                      : 'flex flex-wrap items-center gap-3'
+                                  }
+                                  data-nowrap-row={blank.noWrapRow ? 'true' : undefined}
+                                >
+                                  {blank.imageUrl && (
+                                    <ZoomableImage
+                                      src={blank.imageUrl}
+                                      alt={blank.imageAlt || blank.prefix || `Hình ${blank.label ?? blank.id}`}
+                                      compact
+                                      imgClassName={
+                                        blank.noWrapRow
+                                          ? 'h-14 w-20 sm:h-16 sm:w-24'
+                                          : currentQuestion.blanksGridCols === 2
+                                            ? 'h-16 w-20 sm:h-20 sm:w-24'
+                                            : 'h-20 w-24 sm:h-24 sm:w-28'
+                                      }
+                                      className="shrink-0"
+                                    />
+                                  )}
+                                  <div
+                                    className={
+                                      blank.noWrapRow
+                                        ? 'flex flex-nowrap items-center gap-2 flex-1 min-w-0 whitespace-nowrap'
+                                        : 'flex flex-wrap items-center gap-2 flex-1 min-w-[160px]'
+                                    }
+                                  >
+                                    {blank.label && (
+                                      <span className="font-mono font-bold text-sm sm:text-base text-[#0369A1] shrink-0">
+                                        {blank.label}
+                                      </span>
+                                    )}
+                                    {blank.prefix && (
+                                      <span className="text-sm sm:text-base font-semibold text-[#0F2440] shrink-0">
+                                        <MathText text={blank.prefix} />
+                                      </span>
+                                    )}
+
+                                    {matchingChoices && matchingChoices.length > 0 ? (
+                                      <div
+                                        className="flex flex-wrap items-center gap-1.5"
+                                        role="group"
+                                        aria-label={`Chọn ý nối cho ${blank.label ?? blank.id}`}
+                                        data-blank-id={blank.id}
+                                      >
+                                        {matchingChoices.map((choice) => {
+                                          const isChosen =
+                                            rawVal.trim().toLowerCase() === choice.id.toLowerCase();
+                                          return (
+                                            <button
+                                              key={choice.id}
+                                              type="button"
+                                              disabled={isSubmitted}
+                                              data-match-blank={blank.id}
+                                              data-match-choice={choice.id}
+                                              aria-pressed={isChosen}
+                                              onClick={() => {
+                                                soundFx.click();
+                                                handleBlankInputChange(blank.id, choice.id);
+                                              }}
+                                              className={`w-10 h-10 rounded-xl border-2 font-mono font-bold text-sm sm:text-base transition-all cursor-pointer disabled:cursor-default ${
+                                                isChosen
+                                                  ? isSubmitted
+                                                    ? isRight
+                                                      ? 'bg-[#059669] text-white border-[#047857]'
+                                                      : 'bg-[#E11D48] text-white border-[#BE123C]'
+                                                    : 'bg-[#0284C7] text-white border-[#0369A1] shadow-[0_2px_0_#075985]'
+                                                  : 'bg-white text-[#2A507A] border-[#BBD9F5] hover:bg-[#EEF6FF]'
+                                              }`}
+                                            >
+                                              {choice.id}
+                                            </button>
+                                          );
+                                        })}
+                                      </div>
+                                    ) : (
+                                      <input
+                                        type="text"
+                                        inputMode={blank.answerMode === 'number' ? 'numeric' : 'text'}
+                                        disabled={isSubmitted}
+                                        value={rawVal}
+                                        data-blank-id={blank.id}
+                                        aria-label={`Ô điền đáp án ${blank.label ?? blank.id}`}
+                                        placeholder={blank.placeholder ?? 'Điền đáp án...'}
+                                        onChange={(e) => handleBlankInputChange(blank.id, e.target.value)}
+                                        className={`rounded-xl border-2 font-bold transition-colors focus:outline-none ${
+                                          blank.compactInput
+                                            ? 'w-20 sm:w-24 px-2 py-1.5 text-center text-sm sm:text-base shrink-0'
+                                            : blank.wideInput
+                                              ? 'w-full sm:flex-1 sm:min-w-[260px] px-3.5 py-2 text-sm sm:text-base'
+                                              : currentQuestion.blanksGridCols === 2
+                                                ? 'w-36 sm:w-40 px-3 py-1.5 text-sm sm:text-base'
+                                                : blank.answerMode === 'number'
+                                                  ? 'w-36 sm:w-44 px-3.5 py-2 text-sm sm:text-base font-mono tabular-nums'
+                                                  : 'w-44 sm:w-56 px-3.5 py-2 text-sm sm:text-base'
+                                        } ${
+                                          isSubmitted
+                                            ? isRight
+                                              ? 'bg-white border-[#10B981] text-[#065F46]'
+                                              : 'bg-white border-[#F43F5E] text-[#9F1239]'
+                                            : 'bg-white border-[#93C5FD] text-[#0F2440] placeholder:text-[#8BA5BF] placeholder:font-normal focus:border-[#0284C7] focus:ring-2 focus:ring-[#BAE6FD]'
+                                        }`}
+                                      />
+                                    )}
+
+                                    {blank.suffix && (
+                                      <span className="text-sm sm:text-base font-semibold text-[#0F2440] shrink-0">
+                                        <MathText text={blank.suffix} />
+                                      </span>
+                                    )}
+
+                                    {isSubmitted && (
+                                      <div className="ml-auto flex items-center gap-1.5 text-xs sm:text-sm font-bold shrink-0">
+                                        {isRight ? (
+                                          <span className="inline-flex items-center gap-1 text-[#047857]">
+                                            <CheckCircle2 className="w-4 h-4 shrink-0" />
+                                            <span>Đúng</span>
+                                          </span>
+                                        ) : (
+                                          <span className="inline-flex items-center gap-1 text-[#BE123C]">
+                                            <XCircle className="w-4 h-4 shrink-0" />
+                                            <span>
+                                              Đáp án:{' '}
+                                              <strong className="font-mono text-[#065F46]">
+                                                {blank.correctAnswer}
+                                              </strong>
+                                            </span>
+                                          </span>
+                                        )}
+                                      </div>
+                                    )}
+                                  </div>
                                 </div>
                               )}
                             </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
+                          );
+                        })}
+                      </div>
+                    ))}
 
                   {essayValidationMsg && (
                     <p className="text-sm font-semibold text-[#BE123C]" role="alert">
@@ -1142,8 +1787,8 @@ export function QuizArena({
                   )}
 
                   {/* Action Row for Interactive Essay */}
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    {!currentAnswer?.interactiveSubmitted && (
+                  {!currentAnswer?.interactiveSubmitted && (
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
                       <button
                         type="button"
                         data-testid="submit-interactive-essay-btn"
@@ -1153,93 +1798,111 @@ export function QuizArena({
                         <CheckCircle2 className="w-4 h-4" />
                         <span>Kiểm tra &amp; Nộp bài</span>
                       </button>
-                    )}
+                    </div>
+                  )}
 
-                    <button
-                      type="button"
-                      disabled={!essayUnlocked || guideLoadingId === currentQuestion.id}
-                      onClick={handleFetchAiGuide}
-                      aria-disabled={!essayUnlocked}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base whitespace-nowrap transition-all ${
-                        essayUnlocked
-                          ? 'skylab-btn-amber text-[#451A03] cursor-pointer'
-                          : 'bg-[#E2E8F0] text-[#64748B] border-2 border-[#CBD5E1] cursor-not-allowed'
+                  {essayUnlocked && currentInteractiveEval && (
+                    <div
+                      className={`p-4 rounded-2xl border-2 text-sm leading-relaxed ${
+                        currentInteractiveEval.allCorrect
+                          ? 'bg-[#ECFDF5] border-[#6EE7B7] text-[#064E3B]'
+                          : 'bg-[#FFFBEB] border-[#FCD34D] text-[#78350F]'
                       }`}
                     >
-                      {essayUnlocked ? (
-                        <Sparkles className="w-4 h-4" />
-                      ) : (
-                        <Lock className="w-4 h-4" />
-                      )}
-                      <span>
-                        {guideLoadingId === currentQuestion.id
-                          ? 'AI đang chia 3 bước gợi ý...'
-                          : 'Xem hướng dẫn giải'}
-                      </span>
-                    </button>
-                  </div>
-
-                  {!essayUnlocked ? (
-                    <p className="text-xs sm:text-sm text-[#4B6B8A] flex items-center gap-2">
-                      <Lock className="w-4 h-4 text-[#64748B] shrink-0" />
-                      <span>
-                        Chưa thể xem gợi ý khi chưa làm bài. Em hãy hoàn thành và nhấn{' '}
-                        <strong className="text-[#0F2440]">Kiểm tra &amp; Nộp bài</strong> để chấm điểm và mở khóa hướng dẫn giải!
-                      </span>
-                    </p>
-                  ) : (
-                    currentInteractiveEval && (
-                      <div
-                        className={`p-4 rounded-2xl border-2 text-sm leading-relaxed ${
-                          currentInteractiveEval.allCorrect
-                            ? 'bg-[#ECFDF5] border-[#6EE7B7] text-[#064E3B]'
-                            : 'bg-[#FFFBEB] border-[#FCD34D] text-[#78350F]'
-                        }`}
-                      >
-                        <p className="font-bold mb-1">
-                          Kết quả: Đúng {currentInteractiveEval.correctCount}/
-                          {currentInteractiveEval.totalCount} ý (+
-                          {formatMatrixPoints(currentInteractiveEval.earnedMatrixPoints)}/
-                          {formatMatrixPoints(currentInteractiveEval.maxMatrixPoints)} điểm)
-                        </p>
+                      <p className="font-bold mb-1">
+                        Kết quả: Đúng {currentInteractiveEval.correctCount}/
+                        {currentInteractiveEval.totalCount} ý (+
+                        {formatMatrixPoints(currentInteractiveEval.earnedMatrixPoints)}/
+                        {formatMatrixPoints(currentInteractiveEval.maxMatrixPoints)} điểm)
+                      </p>
+                      <div className="whitespace-pre-line">
                         <MathText text={currentQuestion.explanation} />
                       </div>
-                    )
+                    </div>
                   )}
                 </>
               ) : (
                 <>
-                  <div>
-                    <label
-                      htmlFor={`essay-input-${currentQuestion.id}`}
-                      className="block text-sm font-bold text-[#0F2440] mb-2"
-                    >
-                      Bài làm tự luận của em:
-                    </label>
-                    <textarea
-                      id={`essay-input-${currentQuestion.id}`}
-                      rows={
-                        /miêu tả\s+(một\s+)?con vật/i.test(currentQuestion.prompt) ? 7 : 5
-                      }
-                      value={currentAnswer?.essayText ?? ''}
-                      onChange={(e) => handleEssayInputChange(e.target.value)}
-                      placeholder={
-                        currentQuestion.prompt.toLowerCase().includes('thuận tiện')
-                          ? 'Trình bày đầy đủ từng bước tính bằng cách thuận tiện (ví dụ: = a × (b + c) = ...) để chấm đúng thang điểm ma trận...'
-                          : /miêu tả\s+(một\s+)?con vật/i.test(currentQuestion.prompt)
-                            ? 'Viết bài văn miêu tả con vật em yêu thích đủ 3 phần: Mở bài, Thân bài (tả bao quát, ngoại hình, hoạt động), Kết bài...'
-                            : 'Nhập lời giải, phép tính hoặc đoạn văn của em vào đây...'
-                      }
-                      className="w-full rounded-2xl border-2 border-[#BBD9F5] bg-white px-4 py-3 text-base text-[#0F2440] placeholder:text-[#8BA5BF] focus:border-[#0284C7] focus:outline-none transition-colors"
-                    />
-                    {essayValidationMsg && (
-                      <p className="mt-2 text-sm font-semibold text-[#BE123C]" role="alert">
-                        {essayValidationMsg}
-                      </p>
-                    )}
-                  </div>
+                  {currentQuestion.essaySubQuestions &&
+                  currentQuestion.essaySubQuestions.length > 0 ? (
+                    <div className="space-y-3.5" data-testid="essay-sub-questions">
+                      {currentQuestion.essaySubQuestions.map((sq) => {
+                        const subVal = currentAnswer?.blankAnswers?.[sq.id] ?? '';
+                        return (
+                          <div
+                            key={sq.id}
+                            className="rounded-2xl border-2 border-[#CBE0F5] bg-[#F8FBFF] p-3.5 sm:p-4 space-y-2"
+                          >
+                            <label
+                              htmlFor={`essay-sub-${sq.id}`}
+                              className="block text-sm sm:text-base font-bold text-[#0F2440]"
+                            >
+                              <span className="font-mono text-[#0369A1] mr-1.5">
+                                {sq.label}
+                              </span>
+                              <MathText text={sq.prompt} />
+                            </label>
+                            <textarea
+                              id={`essay-sub-${sq.id}`}
+                              data-essay-sub-id={sq.id}
+                              rows={2}
+                              value={subVal}
+                              onChange={(e) =>
+                                handleEssaySubQuestionChange(sq.id, e.target.value)
+                              }
+                              placeholder={
+                                sq.placeholder ?? 'Nhập câu trả lời của em vào đây...'
+                              }
+                              className="w-full rounded-xl border-2 border-[#BBD9F5] bg-white px-3.5 py-2.5 text-sm sm:text-base text-[#0F2440] placeholder:text-[#8BA5BF] focus:border-[#0284C7] focus:outline-none transition-colors"
+                            />
+                            {essayUnlocked && isEssayAnswerShown && (
+                              <div className="rounded-xl bg-[#ECFDF5] border border-[#6EE7B7] px-3 py-2 text-xs sm:text-sm text-[#065F46]">
+                                <strong className="text-[#047857]">Đáp án gợi ý: </strong>
+                                {sq.modelAnswer}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                      {essayValidationMsg && (
+                        <p className="text-sm font-semibold text-[#BE123C]" role="alert">
+                          {essayValidationMsg}
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <div>
+                      <label
+                        htmlFor={`essay-input-${currentQuestion.id}`}
+                        className="block text-sm font-bold text-[#0F2440] mb-2"
+                      >
+                        Bài làm tự luận của em:
+                      </label>
+                      <textarea
+                        id={`essay-input-${currentQuestion.id}`}
+                        rows={
+                          /miêu tả\s+(một\s+)?con vật/i.test(currentQuestion.prompt) ? 7 : 5
+                        }
+                        value={currentAnswer?.essayText ?? ''}
+                        onChange={(e) => handleEssayInputChange(e.target.value)}
+                        placeholder={
+                          currentQuestion.prompt.toLowerCase().includes('thuận tiện')
+                            ? 'Trình bày đầy đủ từng bước tính bằng cách thuận tiện (ví dụ: = a × (b + c) = ...) để chấm đúng thang điểm ma trận...'
+                            : /miêu tả\s+(một\s+)?con vật/i.test(currentQuestion.prompt)
+                              ? 'Viết bài văn miêu tả con vật em yêu thích đủ 3 phần: Mở bài, Thân bài (tả bao quát, ngoại hình, hoạt động), Kết bài...'
+                              : 'Nhập lời giải, phép tính hoặc đoạn văn của em vào đây...'
+                        }
+                        className="w-full rounded-2xl border-2 border-[#BBD9F5] bg-white px-4 py-3 text-base text-[#0F2440] placeholder:text-[#8BA5BF] focus:border-[#0284C7] focus:outline-none transition-colors"
+                      />
+                      {essayValidationMsg && (
+                        <p className="mt-2 text-sm font-semibold text-[#BE123C]" role="alert">
+                          {essayValidationMsg}
+                        </p>
+                      )}
+                    </div>
+                  )}
 
-                  {/* Action Row: Submit Essay + Locked/Unlocked AI 3-Step Guide Button */}
+                  {/* Action Row: Submit Essay + Locked/Unlocked Source Answer Button */}
                   <div className="flex flex-wrap items-center gap-3">
                     <button
                       type="button"
@@ -1254,8 +1917,8 @@ export function QuizArena({
 
                     <button
                       type="button"
-                      disabled={!essayUnlocked || guideLoadingId === currentQuestion.id}
-                      onClick={handleFetchAiGuide}
+                      disabled={!essayUnlocked}
+                      onClick={handleToggleEssayAnswer}
                       aria-disabled={!essayUnlocked}
                       className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base whitespace-nowrap transition-all ${
                         essayUnlocked
@@ -1264,14 +1927,14 @@ export function QuizArena({
                       }`}
                     >
                       {essayUnlocked ? (
-                        <Sparkles className="w-4 h-4" />
+                        <BookOpen className="w-4 h-4" />
                       ) : (
                         <Lock className="w-4 h-4" />
                       )}
                       <span>
-                        {guideLoadingId === currentQuestion.id
-                          ? 'AI đang chia 3 bước gợi ý...'
-                          : 'Xem hướng dẫn giải'}
+                        {isEssayAnswerShown
+                          ? 'Ẩn đáp án & gợi ý chấm'
+                          : 'Xem đáp án & gợi ý chấm'}
                       </span>
                     </button>
                   </div>
@@ -1282,135 +1945,66 @@ export function QuizArena({
                       <Lock className="w-4 h-4 text-[#64748B] shrink-0" />
                       <span>
                         Chưa thể xem gợi ý khi chưa làm bài. Em hãy viết bài làm và nhấn{' '}
-                        <strong className="text-[#0F2440]">Nộp bài tự luận</strong> để mở khóa hướng dẫn AI 3 bước!
+                        <strong className="text-[#0F2440]">Nộp bài tự luận</strong> để mở khóa đáp án chuẩn theo đề nguồn!
                       </span>
                     </p>
+                  )}
+
+                  {/* Unlocked Source Matrix Answer & Self-Check */}
+                  {essayUnlocked && isEssayAnswerShown && (
+                    <div
+                      className="mt-4 rounded-2xl bg-[#ECFDF5] border-2 border-[#6EE7B7] p-4 sm:p-5 space-y-4"
+                      data-testid="essay-source-matrix-answer"
+                    >
+                      <div className="border-b border-[#A7F3D0] pb-2.5">
+                        <h3 className="font-display font-bold text-base sm:text-lg text-[#047857] flex items-center gap-2">
+                          <BookOpen className="w-5 h-5" />
+                          <span>Đáp án chuẩn &amp; hướng dẫn chấm theo đề nguồn</span>
+                        </h3>
+                      </div>
+
+                      <div className="text-sm sm:text-base text-[#064E3B] leading-relaxed whitespace-pre-line">
+                        <MathText text={essaySourceAnswer} />
+                      </div>
+
+                      <div className="pt-3 border-t border-[#A7F3D0] flex flex-wrap items-center justify-between gap-2 text-sm">
+                        <span className="font-semibold text-[#065F46]">
+                          Sau khi đối chiếu, em tự đánh giá bài làm của mình:
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleEssaySelfScore('dat')}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                              currentAnswer?.essaySelfScore !== 'can-co-gang'
+                                ? 'bg-[#059669] text-white border-[#047857]'
+                                : 'bg-white text-[#065F46] border-[#A7F3D0] hover:bg-[#D1FAE5]'
+                            }`}
+                          >
+                            Làm đúng &amp; đã hiểu
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleEssaySelfScore('can-co-gang')}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                              currentAnswer?.essaySelfScore === 'can-co-gang'
+                                ? 'bg-[#E11D48] text-white border-[#BE123C]'
+                                : 'bg-white text-[#9F1239] border-[#FDA4AF] hover:bg-[#FFF1F2]'
+                            }`}
+                          >
+                            Cần ôn lại câu này
+                          </button>
+                        </div>
+                      </div>
+                    </div>
                   )}
                 </>
               )}
-
-              {/* API Error Feedback */}
-              {guideError && (
-                <div
-                  role="alert"
-                  className="p-4 rounded-2xl bg-[#FFF1F2] border-2 border-[#FDA4AF] text-[#9F1239] text-sm font-medium"
-                >
-                  {guideError}
-                </div>
-              )}
-
-              {/* AI 3-STEP PROGRESSIVE GUIDED SOLUTION */}
-              {essayUnlocked && currentGuide && currentStepLevel >= 1 && (
-                <div
-                  className="mt-4 rounded-2xl bg-[#F4FAFF] border-2 border-[#7DD3FC] p-4 sm:p-5 space-y-4"
-                  data-testid="ai-essay-guide-panel"
-                >
-                  <div className="flex items-center justify-between gap-2 border-b border-[#CBE0F5] pb-2.5">
-                    <h3 className="font-display font-bold text-base sm:text-lg text-[#0369A1] flex items-center gap-2">
-                      <HelpCircle className="w-5 h-5" />
-                      <span>Hướng dẫn giải AI 3 bước để em tự suy luận</span>
-                    </h3>
-                    <span className="text-xs font-mono font-bold text-[#0369A1]">
-                      Bước {currentStepLevel}/3
-                    </span>
-                  </div>
-
-                  {/* Step 1: Phân tích đề bài */}
-                  <div className="p-4 rounded-xl bg-white border border-[#CBE0F5]">
-                    <p className="text-sm font-bold text-[#0284C7] mb-1.5">
-                      Bước 1. Phân tích đề bài
-                    </p>
-                    <div className="text-sm sm:text-base text-[#1E3A5F] leading-relaxed whitespace-pre-line">
-                      <MathText text={currentGuide.step1Analysis} />
-                    </div>
-                  </div>
-
-                  {/* Step 2: Phương pháp giải */}
-                  {currentStepLevel >= 2 && (
-                    <div className="p-4 rounded-xl bg-white border border-[#FCD34D]">
-                      <p className="text-sm font-bold text-[#B45309] mb-1.5">
-                        Bước 2. Phương pháp giải
-                      </p>
-                      <div className="text-sm sm:text-base text-[#1E3A5F] leading-relaxed whitespace-pre-line">
-                        <MathText text={currentGuide.step2Method} />
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Step 3: Đáp án chuẩn theo ma trận đề nguồn */}
-                  {currentStepLevel >= 3 && (
-                    <div
-                      className="p-4 rounded-xl bg-[#ECFDF5] border border-[#6EE7B7]"
-                      data-testid="essay-source-matrix-answer"
-                    >
-                      <p className="text-sm font-bold text-[#047857] mb-1.5">
-                        Bước 3. Đáp án chuẩn &amp; thang điểm theo đề nguồn
-                      </p>
-                      <div className="text-sm sm:text-base text-[#064E3B] leading-relaxed mb-2 whitespace-pre-line">
-                        <MathText
-                          text={
-                            currentQuestion.essayGuideReference?.step3FinalAnswer ||
-                            currentGuide.step3FinalAnswer
-                          }
-                        />
-                      </div>
-                      {currentGuide.encouragement && (
-                        <p className="text-sm font-semibold text-[#047857] pt-2 border-t border-[#A7F3D0]">
-                          {currentGuide.encouragement}
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Progressive Step Unlock CTA */}
-                  {currentStepLevel < 3 ? (
-                    <button
-                      type="button"
-                      onClick={handleRevealNextStep}
-                      className="skylab-btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-xl text-white font-bold text-sm cursor-pointer"
-                    >
-                      <span>
-                        {currentStepLevel === 1
-                          ? 'Mở tiếp Bước 2: Phương pháp giải'
-                          : 'Mở tiếp Bước 3: Đáp án cuối cùng'}
-                      </span>
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  ) : !currentIsInteractive ? (
-                    <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
-                      <span className="font-semibold text-[#2A507A]">
-                        Sau khi đối chiếu, em tự đánh giá bài làm của mình:
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handleEssaySelfScore('dat')}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                            currentAnswer?.essaySelfScore !== 'can-co-gang'
-                              ? 'bg-[#059669] text-white border-[#047857]'
-                              : 'bg-white text-[#065F46] border-[#A7F3D0] hover:bg-[#ECFDF5]'
-                          }`}
-                        >
-                          Làm đúng & đã hiểu
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleEssaySelfScore('can-co-gang')}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                            currentAnswer?.essaySelfScore === 'can-co-gang'
-                              ? 'bg-[#E11D48] text-white border-[#BE123C]'
-                              : 'bg-white text-[#9F1239] border-[#FDA4AF] hover:bg-[#FFF1F2]'
-                          }`}
-                        >
-                          Cần ôn lại câu này
-                        </button>
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
-              )}
             </div>
           )}
+
+            </div>
+          </div>
 
           {/* Bottom Navigation Controls */}
           <div className="mt-7 pt-4 border-t border-[#E1EEF9] flex flex-wrap items-center justify-between gap-3">
@@ -1449,47 +2043,53 @@ export function QuizArena({
           </div>
         </div>
 
-        {/* Right Dock: Sticky Pipi Mascot + Matrix Tally + Question Map */}
-        <aside className="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
-          {/* Mascot Speech Panel */}
-          <div className="skylab-panel rounded-3xl p-4 sm:p-5 flex items-center gap-4">
-            <PipiMascot mood={mascotMood} size={76} />
+        {/* Right Dock: Compact Sticky Pipi Mascot + Question Map (3 cols) */}
+        <aside className="lg:col-span-3 lg:sticky lg:top-20 space-y-4">
+          {/* Compact Mascot Speech Panel */}
+          <div className="skylab-panel rounded-2xl p-3.5 flex items-center gap-3">
+            <PipiMascot mood={mascotMood} size={56} />
             <div className="min-w-0">
-              <p className="font-display font-bold text-sm text-[#0369A1] mb-1">
+              <p className="font-display font-bold text-xs text-[#0369A1] mb-0.5">
                 Pipi · Trợ lý Sky Lab
               </p>
-              <p className="text-xs sm:text-sm text-[#244366] leading-snug">{mascotMessage}</p>
+              <p className="text-xs text-[#244366] leading-snug">{mascotMessage}</p>
             </div>
           </div>
 
-          {/* Question Navigator & Matrix Score Dock */}
-          <div className="skylab-panel rounded-3xl p-4 sm:p-5 space-y-4">
-            <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E1EEF9]">
-              <h3 className="font-display font-bold text-base text-[#0F2440]">
+          {/* Question Navigator Dock */}
+          <div className="skylab-panel rounded-2xl p-4 space-y-3.5">
+            <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E1EEF9]">
+              <h3 className="font-display font-bold text-sm sm:text-base text-[#0F2440]">
                 Bản đồ câu hỏi
               </h3>
               <span className="text-xs font-mono font-bold text-[#0369A1] tabular-nums">
-                {formatMatrixPoints(liveStats.earnedMatrixPoints)}/{formatMatrixPoints(liveStats.maxMatrixPoints)}đ
+                {answeredCount}/{questions.length}
               </span>
             </div>
 
-            {/* Section Matrix Breakdown */}
-            <div className="grid grid-cols-2 gap-2 text-xs tabular-nums">
-              <div className="rounded-xl bg-[#F4FAFF] border border-[#D4E6F8] px-3 py-2">
-                <p className="text-[#5B7A99]">Trắc nghiệm</p>
-                <p className="font-mono font-bold text-[#0369A1] text-sm mt-0.5">
-                  {formatMatrixPoints(liveStats.mcqEarnedMatrix)}/{formatMatrixPoints(liveStats.mcqMaxMatrix)}đ
-                </p>
+            {/* Section Matrix Breakdown (shown for non-English subjects with explicit TN/TL split) */}
+            {!isEnglishQuestion && (
+              <div className="grid grid-cols-2 gap-2 text-xs tabular-nums">
+                <div className="rounded-xl bg-[#F4FAFF] border border-[#D4E6F8] px-2.5 py-1.5">
+                  <p className="text-[#5B7A99]">Trắc nghiệm</p>
+                  <p className="font-mono font-bold text-[#0369A1] text-sm mt-0.5">
+                    {formatMatrixPoints(liveStats.mcqEarnedMatrix)}/{formatMatrixPoints(liveStats.mcqMaxMatrix)}đ
+                  </p>
+                </div>
+                <div className="rounded-xl bg-[#F4FBF8] border border-[#C6F0DF] px-2.5 py-1.5">
+                  <p className="text-[#5B7A99]">Tự luận</p>
+                  <p className="font-mono font-bold text-[#047857] text-sm mt-0.5">
+                    {formatMatrixPoints(liveStats.essayEarnedMatrix)}/{formatMatrixPoints(liveStats.essayMaxMatrix)}đ
+                  </p>
+                </div>
               </div>
-              <div className="rounded-xl bg-[#F4FBF8] border border-[#C6F0DF] px-3 py-2">
-                <p className="text-[#5B7A99]">Tự luận</p>
-                <p className="font-mono font-bold text-[#047857] text-sm mt-0.5">
-                  {formatMatrixPoints(liveStats.essayEarnedMatrix)}/{formatMatrixPoints(liveStats.essayMaxMatrix)}đ
-                </p>
-              </div>
-            </div>
+            )}
 
-            <div className="grid grid-cols-5 gap-2">
+            <div
+              className={`grid gap-1.5 ${
+                questions.length >= 15 ? 'grid-cols-6' : 'grid-cols-5'
+              }`}
+            >
               {questions.map((q, idx) => {
                 const ans = answers[q.id];
                 const isCurrent = idx === currentIndex;
@@ -1512,6 +2112,8 @@ export function QuizArena({
                   btnClass = 'bg-[#FEF3C7] border-[#F59E0B] text-[#92400E]';
                 }
 
+                const isEssaySection = !isEnglishQuestion && getQuestionMatrixSection(q) === 'essay';
+
                 return (
                   <button
                     key={q.id}
@@ -1519,26 +2121,29 @@ export function QuizArena({
                     onClick={() => {
                       soundFx.click();
                       setCurrentIndex(idx);
-                      setGuideError(null);
                       setEssayValidationMsg(null);
                     }}
-                    aria-label={`Đi tới câu ${idx + 1}${q.kind === 'essay' ? ' (Tự luận)' : ''}`}
-                    className={`h-10 rounded-xl border-2 font-mono font-bold text-sm transition-all cursor-pointer ${btnClass} ${
-                      isCurrent ? 'ring-2 ring-offset-2 ring-[#0284C7] scale-105' : ''
+                    aria-label={`Đi tới câu ${idx + 1}${isEssaySection ? ' (Tự luận)' : ''}`}
+                    className={`h-9 rounded-lg border-2 font-mono font-bold text-xs sm:text-sm transition-all cursor-pointer ${btnClass} ${
+                      isCurrent ? 'ring-2 ring-offset-1 ring-[#0284C7] scale-105' : ''
                     }`}
                   >
                     {idx + 1}
-                    {q.kind === 'essay' ? '*' : ''}
+                    {isEssaySection ? '*' : ''}
                   </button>
                 );
               })}
             </div>
 
-            <p className="text-xs text-[#5B7A99] leading-relaxed">
+            <p className="text-[11px] text-[#5B7A99] leading-relaxed">
               <span className="font-semibold text-[#065F46]">Xanh:</span> Đúng ·{' '}
               <span className="font-semibold text-[#9F1239]">Hồng:</span> Sai ·{' '}
-              <span className="font-semibold text-[#92400E]">Vàng:</span> Đã nộp TL ·{' '}
-              <span className="font-mono font-bold">*</span> Tự luận AI 3 bước.
+              <span className="font-semibold text-[#92400E]">Vàng:</span> Đã nộp
+              {!isEnglishQuestion && (
+                <>
+                  {' '}· <span className="font-mono font-bold">*</span> Tự luận
+                </>
+              )}
             </p>
 
             <button
@@ -1547,19 +2152,21 @@ export function QuizArena({
                 soundFx.victory();
                 onFinish();
               }}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#EEF6FF] hover:bg-[#DCEEFF] text-[#0369A1] font-bold text-sm border border-[#BBD9F5] transition-colors cursor-pointer"
+              className="w-full py-2 px-3 rounded-xl bg-[#EEF6FF] hover:bg-[#DCEEFF] text-[#0369A1] font-bold text-xs sm:text-sm border border-[#BBD9F5] transition-colors cursor-pointer"
             >
-              Nộp bài &amp; Xem bảng tổng kết
+              Nộp bài &amp; Xem tổng kết
             </button>
           </div>
         </aside>
       </div>
 
-      {/* Single flat borderless keyboard hint line */}
+      {/* Contextual flat borderless keyboard hint line */}
       <p className="mt-5 text-center text-xs text-[#4B6B8A] flex items-center justify-center gap-2">
         <Keyboard className="w-3.5 h-3.5" aria-hidden="true" />
         <span>
-          Bàn phím: A / B / C / D chọn đáp án · Enter câu tiếp theo · ← / → chuyển câu · M bật/tắt âm thanh
+          {currentQuestion.kind === 'mcq'
+            ? 'Bàn phím: A / B / C / D chọn đáp án · Enter câu tiếp theo · ← / → chuyển câu · M bật/tắt âm thanh'
+            : 'Bàn phím: ← / → chuyển câu · M bật/tắt âm thanh'}
         </span>
       </p>
     </section>

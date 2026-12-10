@@ -253,37 +253,86 @@ export default function App() {
       const numLabel = `đề số ${String(idx + 1).padStart(2, '0')} đề ${idx + 1}`;
       return (
         set.title.toLowerCase().includes(q) ||
+        (set.level ?? '').toLowerCase().includes(q) ||
+        (set.categoryLabel ?? '').toLowerCase().includes(q) ||
+        (set.subtitle ?? '').toLowerCase().includes(q) ||
         numLabel.includes(q)
       );
     });
   }, [searchQuery, subjectExamSets]);
+
+  const allOfficialSourceOutlineSets = useMemo(
+    () => subjectExamSets.filter((s) => s.category === 'de-cuong-goc'),
+    [subjectExamSets]
+  );
+
+  const allOfficialOutlineSets = useMemo(
+    () => subjectExamSets.filter((s) => s.category === 'de-cuong-chinh-thuc'),
+    [subjectExamSets]
+  );
+
+  const allGeneralExamSets = useMemo(
+    () =>
+      subjectExamSets.filter(
+        (s) => s.category !== 'de-cuong-goc' && s.category !== 'de-cuong-chinh-thuc'
+      ),
+    [subjectExamSets]
+  );
+
+  const officialSourceOutlineSets = useMemo(
+    () => filteredExamSets.filter((s) => s.category === 'de-cuong-goc'),
+    [filteredExamSets]
+  );
+
+  const officialOutlineSets = useMemo(
+    () => filteredExamSets.filter((s) => s.category === 'de-cuong-chinh-thuc'),
+    [filteredExamSets]
+  );
+
+  const generalExamSets = useMemo(
+    () =>
+      filteredExamSets.filter(
+        (s) => s.category !== 'de-cuong-goc' && s.category !== 'de-cuong-chinh-thuc'
+      ),
+    [filteredExamSets]
+  );
+
+  const hasOfficialSourceOutline = allOfficialSourceOutlineSets.length > 0;
 
   const subjectTopics = useMemo(
     () => bank.topics.filter((t) => t.subjectId === selectedSubject),
     [bank.topics, selectedSubject]
   );
 
+  const subjectLessons = useMemo(
+    () => bank.lessons.filter((l) => l.subjectId === selectedSubject),
+    [bank.lessons, selectedSubject]
+  );
+
   const groupedLessons = useMemo(() => {
-    const filtered = bank.lessons.filter((l) => l.subjectId === selectedSubject);
-    const map = new Map<string, typeof filtered>();
-    for (const lesson of filtered) {
+    const map = new Map<string, typeof subjectLessons>();
+    for (const lesson of subjectLessons) {
       const arr = map.get(lesson.chapter) ?? [];
       arr.push(lesson);
       map.set(lesson.chapter, arr);
     }
     return Array.from(map.entries());
-  }, [bank.lessons, selectedSubject]);
+  }, [subjectLessons]);
 
   const rank = getSkyLabRank(totalStars);
 
   const handleQuickStart = () => {
-    const targetSet = subjectExamSets[0] ?? bank.examSets[0];
+    const targetSet =
+      allOfficialSourceOutlineSets[0] ??
+      allOfficialOutlineSets[0] ??
+      subjectExamSets[0] ??
+      bank.examSets[0];
     if (!targetSet) return;
     const qs = bank.questions.filter((q) => q.examSetId === targetSet.id);
     startSession({
       id: targetSet.id,
       title: targetSet.title,
-      subtitle: targetSet.subtitle,
+      subtitle: targetSet.categoryLabel ?? targetSet.subtitle ?? '',
       subjectId: targetSet.subjectId,
       questions: qs.length > 0 ? qs : bank.questions.filter((q) => q.subjectId === selectedSubject),
     });
@@ -448,7 +497,7 @@ export default function App() {
                   </h1>
 
                   <p className="text-sm sm:text-base text-[#355475] leading-relaxed max-w-2xl">
-                    Hệ thống ôn luyện game hóa cho 5 môn Tiểu học — hiển thị công thức toán, hình vẽ minh họa, chọn đáp án bằng bàn phím và gợi ý tự luận AI 3 bước.
+                    Hệ thống ôn luyện game hóa cho {bank.subjects.length} môn Tiểu học — hiển thị công thức toán, hình vẽ minh họa có phóng to, chọn đáp án bằng bàn phím và đáp án chuẩn theo ma trận.
                   </p>
 
                   {/* Clean Unboxed Learning Stats Line */}
@@ -516,7 +565,7 @@ export default function App() {
                       id="subjects-heading"
                       className="font-display font-extrabold text-lg text-[#0F2440]"
                     >
-                      5 Môn học Lớp 4
+                      {bank.subjects.length} Môn học Lớp 4
                     </h2>
                     <p className="text-xs text-[#5B7A99] mt-0.5">
                       Chọn môn học để xem mục lục ôn luyện
@@ -634,7 +683,7 @@ export default function App() {
                           : 'text-[#2A507A] hover:text-[#0F2440]'
                       }`}
                     >
-                      Bài học SGK
+                      Bài học SGK ({subjectLessons.length})
                     </button>
                   </div>
                 </div>
@@ -642,12 +691,12 @@ export default function App() {
                 {/* MODE 1: EXAM SETS (Danh sách chia gọn theo số đề) */}
                 {directoryMode === 'sets' && (
                   <div className="space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <p className="text-sm font-bold text-[#2A507A] tabular-nums">
-                        Danh sách theo số đề ({filteredExamSets.length}/{subjectExamSets.length} đề)
-                      </p>
+                    {subjectExamSets.length >= 6 && (
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p className="text-sm font-bold text-[#2A507A] tabular-nums">
+                          Danh sách theo số đề ({filteredExamSets.length}/{subjectExamSets.length} đề)
+                        </p>
 
-                      {subjectExamSets.length >= 4 && (
                         <div className="relative w-full sm:w-64 shrink-0">
                           <Search
                             className="w-4 h-4 text-[#5B7A99] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -662,8 +711,8 @@ export default function App() {
                             className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F8FBFF] border border-[#CBE0F5] text-xs sm:text-sm text-[#0F2440] placeholder:text-[#7B97B2] focus:border-[#0284C7] focus:bg-white focus:outline-none"
                           />
                         </div>
-                      )}
-                    </div>
+                      </div>
+                    )}
 
                     {filteredExamSets.length === 0 ? (
                       <div className="py-10 text-center text-sm text-[#4B6B8A]">
@@ -677,51 +726,316 @@ export default function App() {
                         </button>
                       </div>
                     ) : (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                        {filteredExamSets.map((set) => {
-                          const qs = bank.questions.filter((q) => q.examSetId === set.id);
-                          const trueIndex = subjectExamSets.findIndex((s) => s.id === set.id);
-                          const setNumber = String((trueIndex >= 0 ? trueIndex : 0) + 1).padStart(2, '0');
-
-                          return (
-                            <article
-                              key={set.id}
-                              className="rounded-2xl bg-white border border-[#D4E6F8] p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-[#38BDF8] hover:shadow-[0_8px_20px_-10px_rgba(2,132,199,0.22)] transition-all"
-                            >
-                              <div className="flex items-start gap-3">
-                                <span className="w-10 h-10 rounded-xl bg-[#EEF6FF] border border-[#CBE0F5] text-[#0369A1] font-mono font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">
-                                  {setNumber}
-                                </span>
-                                <div className="min-w-0">
-                                  <h3 className="font-display font-bold text-base sm:text-lg text-[#0F2440] leading-snug">
-                                    {set.title}
-                                  </h3>
-                                  <p className="text-xs text-[#5B7A99] mt-1 tabular-nums">
-                                    {qs.length} câu · {set.durationMinutes} phút
-                                  </p>
-                                </div>
+                      <div className="space-y-6">
+                        {/* PRIORITY STEP 1: ĐỀ CƯƠNG CHÍNH THỨC (Học sinh ưu tiên ôn phần này trước) */}
+                        {officialSourceOutlineSets.length > 0 && (
+                          <div
+                            className="rounded-2xl bg-[#FFFDF2] border border-[#FCD34D] p-4 sm:p-5 space-y-3.5"
+                            data-testid="official-source-outline-section"
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#FDE68A] pb-3">
+                              <div>
+                                <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#B45309]">
+                                  Bước 1 · Ưu tiên ôn trước
+                                </p>
+                                <h3 className="font-display font-extrabold text-base sm:text-lg text-[#78350F] mt-0.5">
+                                  Đề cương chính thức ({officialSourceOutlineSets.length} mục)
+                                </h3>
+                                <p className="text-xs sm:text-sm text-[#92400E] mt-0.5">
+                                  Ôn nắm chắc toàn bộ kiến thức trọng tâm và hình ảnh gốc trước khi làm bộ đề thi thử
+                                </p>
                               </div>
+                            </div>
 
-                              <button
-                                type="button"
-                                disabled={qs.length === 0}
-                                onClick={() =>
-                                  startSession({
-                                    id: set.id,
-                                    title: set.title,
-                                    subtitle: '',
-                                    subjectId: set.subjectId,
-                                    questions: qs,
-                                  })
-                                }
-                                className="skylab-btn-primary w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-white font-bold text-sm cursor-pointer disabled:opacity-50 whitespace-nowrap"
-                              >
-                                <span>Luyện bộ đề này</span>
-                                <ChevronRight className="w-4 h-4" />
-                              </button>
-                            </article>
-                          );
-                        })}
+                            <div className="space-y-2.5">
+                              {officialSourceOutlineSets.map((set) => {
+                                const qs = bank.questions.filter((q) => q.examSetId === set.id);
+                                return (
+                                  <article
+                                    key={set.id}
+                                    data-exam-category="de-cuong-goc"
+                                    className="rounded-xl bg-white border border-[#FDE68A] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 hover:border-[#F59E0B] hover:shadow-[0_6px_16px_-8px_rgba(217,119,6,0.25)] transition-all"
+                                  >
+                                    <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                                      <span className="w-10 h-10 rounded-xl bg-[#FEF3C7] border border-[#FCD34D] text-[#B45309] flex items-center justify-center shrink-0">
+                                        <BookOpen className="w-5 h-5" aria-hidden="true" />
+                                      </span>
+                                      <div className="min-w-0 flex-1">
+                                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                                          <h4 className="font-display font-extrabold text-base text-[#0F2440] leading-snug">
+                                            {set.title}
+                                          </h4>
+                                          <span className="text-xs font-semibold text-[#B45309] tabular-nums">
+                                            · {qs.length} câu · {set.durationMinutes} phút · 10 điểm
+                                          </span>
+                                        </div>
+                                        {set.subtitle && (
+                                          <p className="text-xs sm:text-[13px] text-[#476788] leading-relaxed mt-0.5">
+                                            {set.subtitle}
+                                          </p>
+                                        )}
+                                      </div>
+                                    </div>
+
+                                    <button
+                                      type="button"
+                                      disabled={qs.length === 0}
+                                      onClick={() =>
+                                        startSession({
+                                          id: set.id,
+                                          title: set.title,
+                                          subtitle:
+                                            set.categoryLabel ?? 'Đề cương chính thức',
+                                          subjectId: set.subjectId,
+                                          questions: qs,
+                                        })
+                                      }
+                                      className="skylab-btn-amber w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-[#451A03] font-bold text-sm cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
+                                    >
+                                      <span>Ôn đề cương ngay</span>
+                                      <ChevronRight className="w-4 h-4" />
+                                    </button>
+                                  </article>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* PRIORITY STEP 2: BỘ ĐỀ THI THỬ / ÔN TẬP DỰA THEO ĐỀ CƯƠNG CHÍNH THỨC */}
+                        {officialOutlineSets.length > 0 && (
+                          <div
+                            className="rounded-2xl bg-[#F4FBF8] border border-[#A7F3D0] p-4 sm:p-5 space-y-4"
+                            data-testid="official-outline-sets-section"
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D1FAE5] pb-3">
+                              <div>
+                                {hasOfficialSourceOutline && (
+                                  <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#047857]">
+                                    Bước 2 · Luyện đề bám sát đề cương
+                                  </p>
+                                )}
+                                <h3 className="font-display font-extrabold text-base sm:text-lg text-[#065F46] mt-0.5">
+                                  {hasOfficialSourceOutline
+                                    ? `Bộ đề thi thử dựa theo đề cương chính thức (${officialOutlineSets.length} đề)`
+                                    : `Đề Ôn tập dựa theo đề cương chính thức (${officialOutlineSets.length} đề)`}
+                                </h3>
+                                <p className="text-xs sm:text-sm text-[#047857] mt-0.5">
+                                  {(() => {
+                                    if (selectedSubject === 'tieng-anh') {
+                                      return 'Trọn bộ 25 dạng bài (Part 1 – Part 25) bám sát đề cương HK1 · Hình ảnh gốc có phóng to';
+                                    }
+                                    const sampleQs = bank.questions.filter(
+                                      (q) => q.examSetId === officialOutlineSets[0]?.id
+                                    );
+                                    const matrix = computeMatrixStructure(sampleQs);
+                                    return hasOfficialSourceOutline
+                                      ? `Làm tiếp sau khi ôn xong Đề cương chính thức · Trắc nghiệm ${formatMatrixPoints(matrix.mcqMatrixPoints)} điểm & Tự luận ${formatMatrixPoints(matrix.essayMatrixPoints)} điểm`
+                                      : `Biên soạn sát theo đề cương ôn tập chính thức · Trắc nghiệm ${formatMatrixPoints(matrix.mcqMatrixPoints)} điểm & Tự luận ${formatMatrixPoints(matrix.essayMatrixPoints)} điểm`;
+                                  })()}
+                                </p>
+                              </div>
+                            </div>
+
+                            {selectedSubject === 'tieng-anh' ? (
+                              <div className="space-y-2.5">
+                                {officialOutlineSets.map((set) => {
+                                  const qs = bank.questions.filter((q) => q.examSetId === set.id);
+                                  const outlineIdx = allOfficialOutlineSets.findIndex(
+                                    (s) => s.id === set.id
+                                  );
+                                  const setNumber = String(
+                                    (outlineIdx >= 0 ? outlineIdx : 0) + 1
+                                  ).padStart(2, '0');
+                                  const partMatch = set.title.match(/\((Part[^)]+)\)/i);
+                                  const partRange = partMatch ? partMatch[1] : null;
+                                  const shortTitle =
+                                    set.level?.trim() || `Đề số ${setNumber}`;
+
+                                  return (
+                                    <article
+                                      key={set.id}
+                                      data-exam-category="de-cuong-chinh-thuc"
+                                      className="rounded-xl bg-white border border-[#C6F6D5] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 hover:border-[#34D399] hover:shadow-[0_6px_16px_-8px_rgba(5,150,105,0.22)] transition-all"
+                                    >
+                                      <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                                        <span className="w-10 h-10 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] font-mono font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">
+                                          {setNumber}
+                                        </span>
+                                        <div className="min-w-0 flex-1">
+                                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                                            <h4 className="font-display font-extrabold text-base text-[#0F2440] leading-snug">
+                                              {shortTitle}
+                                            </h4>
+                                            {partRange && (
+                                              <span className="text-xs sm:text-sm font-bold text-[#047857]">
+                                                · {partRange}
+                                              </span>
+                                            )}
+                                            <span className="text-xs font-medium text-[#5B7A99] tabular-nums">
+                                              · 5 phần · {set.durationMinutes} phút · 10 điểm
+                                            </span>
+                                          </div>
+                                          {set.subtitle && (
+                                            <p className="text-xs sm:text-[13px] text-[#355475] leading-relaxed mt-0.5">
+                                              {set.subtitle}
+                                            </p>
+                                          )}
+                                        </div>
+                                      </div>
+
+                                      <button
+                                        type="button"
+                                        disabled={qs.length === 0}
+                                        onClick={() =>
+                                          startSession({
+                                            id: set.id,
+                                            title: set.title,
+                                            subtitle:
+                                              set.categoryLabel ??
+                                              'Ôn tập dựa theo đề cương chính thức',
+                                            subjectId: set.subjectId,
+                                            questions: qs,
+                                          })
+                                        }
+                                        className="skylab-btn-emerald w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-white font-bold text-sm cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
+                                      >
+                                        <span>Bắt đầu</span>
+                                        <ChevronRight className="w-4 h-4" />
+                                      </button>
+                                    </article>
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                                {officialOutlineSets.map((set) => {
+                                  const qs = bank.questions.filter((q) => q.examSetId === set.id);
+                                  const outlineIdx = allOfficialOutlineSets.findIndex(
+                                    (s) => s.id === set.id
+                                  );
+                                  const setNumber = String(
+                                    (outlineIdx >= 0 ? outlineIdx : 0) + 1
+                                  ).padStart(2, '0');
+
+                                  return (
+                                    <article
+                                      key={set.id}
+                                      data-exam-category="de-cuong-chinh-thuc"
+                                      className="rounded-2xl bg-white border border-[#A7F3D0] p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-[#10B981] hover:shadow-[0_8px_20px_-10px_rgba(5,150,105,0.22)] transition-all"
+                                    >
+                                      <div className="space-y-2.5">
+                                        <div className="flex items-start gap-3">
+                                          <span className="w-10 h-10 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] font-mono font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">
+                                            {setNumber}
+                                          </span>
+                                          <div className="min-w-0">
+                                            <h4 className="font-display font-bold text-base sm:text-lg text-[#0F2440] leading-snug">
+                                              {set.title}
+                                            </h4>
+                                            <p className="text-xs text-[#476788] mt-1 tabular-nums">
+                                              {qs.length} câu · {set.durationMinutes} phút · 10 điểm
+                                            </p>
+                                          </div>
+                                        </div>
+                                      </div>
+
+                                      <button
+                                        type="button"
+                                        disabled={qs.length === 0}
+                                        onClick={() =>
+                                          startSession({
+                                            id: set.id,
+                                            title: set.title,
+                                            subtitle:
+                                              set.categoryLabel ??
+                                              'Ôn tập dựa theo đề cương chính thức',
+                                            subjectId: set.subjectId,
+                                            questions: qs,
+                                          })
+                                        }
+                                        className="skylab-btn-emerald w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-white font-bold text-sm cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                                      >
+                                        <span>Luyện đề theo đề cương</span>
+                                        <ChevronRight className="w-4 h-4" />
+                                      </button>
+                                    </article>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        )}
+
+                        {/* PRIORITY STEP 3: BỘ ĐỀ ÔN LUYỆN MỞ RỘNG */}
+                        {generalExamSets.length > 0 && (
+                          <div className="space-y-3" data-testid="general-exam-sets-section">
+                            {(officialOutlineSets.length > 0 || officialSourceOutlineSets.length > 0) && (
+                              <div>
+                                {hasOfficialSourceOutline && (
+                                  <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#0369A1]">
+                                    Bước 3 · Luyện thêm nâng cao phản xạ
+                                  </p>
+                                )}
+                                <h3 className="font-display font-bold text-base text-[#2A507A]">
+                                  {hasOfficialSourceOutline
+                                    ? `Bộ đề ôn luyện mở rộng (${generalExamSets.length} đề)`
+                                    : `Bộ đề ôn luyện mở rộng (${generalExamSets.length} đề)`}
+                                </h3>
+                              </div>
+                            )}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                              {generalExamSets.map((set) => {
+                                const qs = bank.questions.filter((q) => q.examSetId === set.id);
+                                const generalIdx = allGeneralExamSets.findIndex(
+                                  (s) => s.id === set.id
+                                );
+                                const setNumber = String(
+                                  (generalIdx >= 0 ? generalIdx : 0) + 1
+                                ).padStart(2, '0');
+
+                                return (
+                                  <article
+                                    key={set.id}
+                                    className="rounded-2xl bg-white border border-[#D4E6F8] p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-[#38BDF8] hover:shadow-[0_8px_20px_-10px_rgba(2,132,199,0.22)] transition-all"
+                                  >
+                                    <div className="flex items-start gap-3">
+                                      <span className="w-10 h-10 rounded-xl bg-[#EEF6FF] border border-[#CBE0F5] text-[#0369A1] font-mono font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">
+                                        {setNumber}
+                                      </span>
+                                      <div className="min-w-0">
+                                        <h3 className="font-display font-bold text-base sm:text-lg text-[#0F2440] leading-snug">
+                                          {set.title}
+                                        </h3>
+                                        <p className="text-xs text-[#5B7A99] mt-1 tabular-nums">
+                                          {qs.length} câu · {set.durationMinutes} phút
+                                        </p>
+                                      </div>
+                                    </div>
+
+                                    <button
+                                      type="button"
+                                      disabled={qs.length === 0}
+                                      onClick={() =>
+                                        startSession({
+                                          id: set.id,
+                                          title: set.title,
+                                          subtitle: '',
+                                          subjectId: set.subjectId,
+                                          questions: qs,
+                                        })
+                                      }
+                                      className="skylab-btn-primary w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-white font-bold text-sm cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                                    >
+                                      <span>Luyện bộ đề này</span>
+                                      <ChevronRight className="w-4 h-4" />
+                                    </button>
+                                  </article>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
@@ -733,6 +1047,7 @@ export default function App() {
                     {subjectTopics.map((topic, idx) => {
                       const qs = bank.questions.filter((q) => q.topicId === topic.id);
                       const matrix = computeMatrixStructure(qs);
+                      const isEnglishTopic = topic.subjectId === 'tieng-anh';
                       return (
                         <article
                           key={topic.id}
@@ -740,8 +1055,9 @@ export default function App() {
                         >
                           <div>
                             <p className="text-xs font-bold text-[#047857] tabular-nums mb-1">
-                              Chuyên đề {String(idx + 1).padStart(2, '0')} · {qs.length} câu · Tổng{' '}
-                              {formatMatrixPoints(matrix.totalMatrixPoints)} điểm
+                              {isEnglishTopic
+                                ? `Chuyên đề ${String(idx + 1).padStart(2, '0')} · ${qs.length} phần bài tập`
+                                : `Chuyên đề ${String(idx + 1).padStart(2, '0')} · ${qs.length} câu · Tổng ${formatMatrixPoints(matrix.totalMatrixPoints)} điểm`}
                             </p>
                             <h3 className="font-display font-bold text-lg text-[#0F2440]">
                               {topic.title}
@@ -766,7 +1082,9 @@ export default function App() {
                             className="skylab-btn-emerald w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-white font-bold text-sm cursor-pointer disabled:opacity-45 whitespace-nowrap"
                           >
                             <Layers className="w-4 h-4" />
-                            <span>Luyện chuyên đề ({qs.length} câu)</span>
+                            <span>
+                              Luyện chuyên đề ({qs.length} {isEnglishTopic ? 'phần' : 'câu'})
+                            </span>
                           </button>
                         </article>
                       );
@@ -786,6 +1104,7 @@ export default function App() {
                           {lessons.map((lesson) => {
                             const qs = bank.questions.filter((q) => q.lessonId === lesson.id);
                             const matrix = computeMatrixStructure(qs);
+                            const isEnglishLesson = lesson.subjectId === 'tieng-anh';
                             return (
                               <div
                                 key={lesson.id}
@@ -793,8 +1112,9 @@ export default function App() {
                               >
                                 <div className="min-w-0">
                                   <p className="text-xs font-semibold text-[#5B7A99] tabular-nums">
-                                    {lesson.lessonCode} · {qs.length} câu luyện tập · Tổng{' '}
-                                    {formatMatrixPoints(matrix.totalMatrixPoints)} điểm
+                                    {isEnglishLesson
+                                      ? `${lesson.lessonCode} · ${qs.length} phần bài tập`
+                                      : `${lesson.lessonCode} · ${qs.length} câu luyện tập · Tổng ${formatMatrixPoints(matrix.totalMatrixPoints)} điểm`}
                                   </p>
                                   <p className="font-bold text-base text-[#0F2440] mt-0.5">
                                     {lesson.title}
