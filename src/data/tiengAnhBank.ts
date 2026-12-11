@@ -1,6 +1,17 @@
 import type { ExamSet, Question, TextbookLesson, TopicItem } from '../types.ts';
+import {
+  TIENG_ANH_MOCK_EXAM_QUESTIONS,
+  TIENG_ANH_MOCK_EXAM_SETS,
+} from './tiengAnhMockExams.ts';
 
 export const TIENG_ANH_TOPICS: TopicItem[] = [
+  {
+    id: 'ta-topic-listening',
+    subjectId: 'tieng-anh',
+    title: 'Listening Comprehension (Nghe hiểu Audio)',
+    description:
+      'Luyện nghe hội thoại tiếng Anh lớp 4 theo 5 đề thi thử cuối HK1 (chọn đáp án A/B/C và điền từ vào chỗ trống, có file nghe chuẩn & lời thoại Tapescript).',
+  },
   {
     id: 'ta-topic-vocab',
     subjectId: 'tieng-anh',
@@ -108,53 +119,54 @@ export const TIENG_ANH_EXAM_SETS: ExamSet[] = [
   {
     id: 'ta-de-dc-01',
     subjectId: 'tieng-anh',
-    title: 'Tiếng Anh 4 – Đề số 01 (Part 1 – Part 5)',
+    title: 'Tiếng Anh 4 – Đề cương phần 01 (Part 1 – Part 5)',
     subtitle: 'Ghép tên quốc gia · Sắp xếp câu · Dịch Anh – Việt · Xem & vẽ giờ đồng hồ',
     durationMinutes: 35,
-    level: 'Đề số 01',
-    category: 'de-cuong-chinh-thuc',
-    categoryLabel: 'Ôn tập dựa theo đề cương chính thức',
+    level: 'Đề cương 01',
+    category: 'de-cuong-goc',
+    categoryLabel: 'Đề cương chính thức',
   },
   {
     id: 'ta-de-dc-02',
     subjectId: 'tieng-anh',
-    title: 'Tiếng Anh 4 – Đề số 02 (Part 6 – Part 10)',
+    title: 'Tiếng Anh 4 – Đề cương phần 02 (Part 6 – Part 10)',
     subtitle: 'Điền chữ cái thiếu · Trắc nghiệm giờ · Tìm từ khác loại · Nhìn tranh điền câu',
     durationMinutes: 40,
-    level: 'Đề số 02',
-    category: 'de-cuong-chinh-thuc',
-    categoryLabel: 'Ôn tập dựa theo đề cương chính thức',
+    level: 'Đề cương 02',
+    category: 'de-cuong-goc',
+    categoryLabel: 'Đề cương chính thức',
   },
   {
     id: 'ta-de-dc-03',
     subjectId: 'tieng-anh',
-    title: 'Tiếng Anh 4 – Đề số 03 (Part 11 – Part 15)',
+    title: 'Tiếng Anh 4 – Đề cương phần 03 (Part 11 – Part 15)',
     subtitle: 'Đọc hiểu trả lời câu hỏi · Nối hỏi đáp · Sắp xếp câu · Điền is/isn’t/are/aren’t',
     durationMinutes: 35,
-    level: 'Đề số 03',
-    category: 'de-cuong-chinh-thuc',
-    categoryLabel: 'Ôn tập dựa theo đề cương chính thức',
+    level: 'Đề cương 03',
+    category: 'de-cuong-goc',
+    categoryLabel: 'Đề cương chính thức',
   },
   {
     id: 'ta-de-dc-04',
     subjectId: 'tieng-anh',
-    title: 'Tiếng Anh 4 – Đề số 04 (Part 16 – Part 20)',
+    title: 'Tiếng Anh 4 – Đề cương phần 04 (Part 16 – Part 20)',
     subtitle: 'Đọc hiểu điền từ · True/False · Chọn từ · Sắp xếp chữ cái · Tìm & sửa lỗi sai',
     durationMinutes: 35,
-    level: 'Đề số 04',
-    category: 'de-cuong-chinh-thuc',
-    categoryLabel: 'Ôn tập dựa theo đề cương chính thức',
+    level: 'Đề cương 04',
+    category: 'de-cuong-goc',
+    categoryLabel: 'Đề cương chính thức',
   },
   {
     id: 'ta-de-dc-05',
     subjectId: 'tieng-anh',
-    title: 'Tiếng Anh 4 – Đề số 05 (Part 21 – Part 25)',
+    title: 'Tiếng Anh 4 – Đề cương phần 05 (Part 21 – Part 25)',
     subtitle: 'Chia danh từ · Đánh số 16 tranh · was/were · Đánh dấu ✓/× · Trắc nghiệm tổng hợp',
     durationMinutes: 40,
-    level: 'Đề số 05',
-    category: 'de-cuong-chinh-thuc',
-    categoryLabel: 'Ôn tập dựa theo đề cương chính thức',
+    level: 'Đề cương 05',
+    category: 'de-cuong-goc',
+    categoryLabel: 'Đề cương chính thức',
   },
+  ...TIENG_ANH_MOCK_EXAM_SETS,
 ];
 
 const RAW_TIENG_ANH_QUESTIONS: Question[] = [
@@ -2052,7 +2064,10 @@ const RAW_TIENG_ANH_QUESTIONS: Question[] = [
   },
 ];
 
-export const TIENG_ANH_QUESTIONS: Question[] = RAW_TIENG_ANH_QUESTIONS.map((q) => {
+export const TIENG_ANH_QUESTIONS: Question[] = [
+  ...RAW_TIENG_ANH_QUESTIONS,
+  ...TIENG_ANH_MOCK_EXAM_QUESTIONS,
+].map((q) => {
   if (q.kind !== 'essay' || q.essayGuideReference) return q;
   return {
     ...q,

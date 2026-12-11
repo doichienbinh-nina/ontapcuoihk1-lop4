@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   ChevronRight,
+  Headphones,
   Layers,
   Menu,
   Play,
@@ -704,7 +705,22 @@ export default function App() {
                       return `Tìm thấy ${filteredExamSets.length}/${subjectExamSets.length} mục phù hợp`;
                     }
                     if (hasOfficialSourceOutline) {
-                      return `${allOfficialSourceOutlineSets.length} đề cương chính thức · ${allOfficialOutlineSets.length} đề thi thử · ${allGeneralExamSets.length} đề mở rộng`;
+                      const segments: string[] = [
+                        selectedSubject === 'tieng-anh'
+                          ? `${allOfficialSourceOutlineSets.length} phần đề cương chính thức`
+                          : `${allOfficialSourceOutlineSets.length} đề cương chính thức`,
+                      ];
+                      if (allOfficialOutlineSets.length > 0) {
+                        segments.push(
+                          selectedSubject === 'tieng-anh'
+                            ? `${allOfficialOutlineSets.length} đề thi thử có Audio`
+                            : `${allOfficialOutlineSets.length} đề thi thử`
+                        );
+                      }
+                      if (allGeneralExamSets.length > 0) {
+                        segments.push(`${allGeneralExamSets.length} đề mở rộng`);
+                      }
+                      return segments.join(' · ');
                     }
                     if (selectedSubject === 'tieng-viet') {
                       const mainCount = subjectExamSets.filter((s) => s.id !== 'tv-doc-thanh-tieng').length;
@@ -834,27 +850,25 @@ export default function App() {
                                     Đề cương chính thức
                                   </h3>
                                   <p className="text-xs sm:text-sm text-[#92400E] mt-0.5">
-                                    {(() => {
-                                      const hasOriginalImages = officialSourceOutlineSets.some(
-                                        (set) =>
-                                          bank.questions.some(
-                                            (q) =>
-                                              q.examSetId === set.id &&
-                                              (Boolean(q.imageUrl) ||
-                                                Boolean(q.blanks?.some((b) => b.imageUrl)))
-                                          )
-                                      );
-                                      return hasOriginalImages
-                                        ? 'Ôn nắm chắc toàn bộ kiến thức trọng tâm và hình ảnh gốc trước khi làm bộ đề thi thử'
-                                        : 'Ôn nắm chắc toàn bộ kiến thức trọng tâm, bảng nối và câu hỏi tự luận gốc trước khi làm bộ đề thi thử';
-                                    })()}
+                                    Ôn nắm chắc toàn bộ kiến thức trọng tâm trước khi làm bộ đề thi thử
                                   </p>
                                 </div>
                               </div>
 
                               <div className="space-y-2.5">
-                                {officialSourceOutlineSets.map((set) => {
+                                {officialSourceOutlineSets.map((set, idx) => {
                                   const qs = bank.questions.filter((q) => q.examSetId === set.id);
+                                  const isMultiPartEnglishOutline =
+                                    selectedSubject === 'tieng-anh' &&
+                                    allOfficialSourceOutlineSets.length > 1;
+                                  const partMatch = isMultiPartEnglishOutline
+                                    ? set.title.match(/\((Part[^)]+)\)/i)
+                                    : null;
+                                  const partRange = partMatch ? partMatch[1] : null;
+                                  const displayTitle = isMultiPartEnglishOutline
+                                    ? set.level?.trim() || set.title
+                                    : set.title;
+
                                   return (
                                     <article
                                       key={set.id}
@@ -862,16 +876,27 @@ export default function App() {
                                       className="rounded-xl bg-white border border-[#FDE68A] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 hover:border-[#F59E0B] hover:shadow-[0_6px_16px_-8px_rgba(217,119,6,0.25)] transition-all"
                                     >
                                       <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
-                                        <span className="w-10 h-10 rounded-xl bg-[#FEF3C7] border border-[#FCD34D] text-[#B45309] flex items-center justify-center shrink-0">
-                                          <BookOpen className="w-5 h-5" aria-hidden="true" />
+                                        <span className="w-10 h-10 rounded-xl bg-[#FEF3C7] border border-[#FCD34D] text-[#B45309] font-mono font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">
+                                          {isMultiPartEnglishOutline ? (
+                                            String(idx + 1).padStart(2, '0')
+                                          ) : (
+                                            <BookOpen className="w-5 h-5" aria-hidden="true" />
+                                          )}
                                         </span>
                                         <div className="min-w-0 flex-1">
                                           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                                             <h4 className="font-display font-extrabold text-base text-[#0F2440] leading-snug">
-                                              {set.title}
+                                              {displayTitle}
                                             </h4>
+                                            {partRange && (
+                                              <span className="text-xs sm:text-sm font-bold text-[#B45309]">
+                                                · {partRange}
+                                              </span>
+                                            )}
                                             <span className="text-xs font-semibold text-[#B45309] tabular-nums">
-                                              · {qs.length} câu · {set.durationMinutes} phút · 10 điểm
+                                              {isMultiPartEnglishOutline
+                                                ? `· 5 phần · ${set.durationMinutes} phút · 10 điểm`
+                                                : `· ${qs.length} câu · ${set.durationMinutes} phút · 10 điểm`}
                                             </span>
                                           </div>
                                           {set.subtitle && (
@@ -928,7 +953,7 @@ export default function App() {
                                   <p className="text-xs sm:text-sm text-[#047857] mt-0.5">
                                     {(() => {
                                       if (selectedSubject === 'tieng-anh') {
-                                        return 'Trọn bộ 25 dạng bài (Part 1 – Part 25) bám sát đề cương HK1 · Hình ảnh gốc có phóng to';
+                                        return 'Gồm 5 mã đề 101 – 105 · Part A Listening (2đ · Có file nghe Audio), Part B Reading & Language (6đ) & Part C Writing (2đ)';
                                       }
                                       const sampleQs = bank.questions.filter(
                                         (q) => q.examSetId === officialOutlineSets[0]?.id
@@ -945,6 +970,7 @@ export default function App() {
                               <div className="space-y-2.5">
                                 {officialOutlineSets.map((set) => {
                                   const qs = bank.questions.filter((q) => q.examSetId === set.id);
+                                  const hasAudio = qs.some((q) => Boolean(q.audioUrl));
                                   const outlineIdx = allOfficialOutlineSets.findIndex(
                                     (s) => s.id === set.id
                                   );
@@ -972,7 +998,7 @@ export default function App() {
                                           {setNumber}
                                         </span>
                                         <div className="min-w-0 flex-1">
-                                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                                             <h4 className="font-display font-extrabold text-base text-[#0F2440] leading-snug">
                                               {shortTitle}
                                             </h4>
@@ -981,10 +1007,18 @@ export default function App() {
                                                 · {partRange}
                                               </span>
                                             )}
+                                            {hasAudio && (
+                                              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#4338CA]">
+                                                <Headphones className="w-3.5 h-3.5" aria-hidden="true" />
+                                                <span>Audio</span>
+                                              </span>
+                                            )}
                                             <span className="text-xs font-medium text-[#5B7A99] tabular-nums">
-                                              {selectedSubject === 'tieng-anh'
-                                                ? `· 5 phần · ${set.durationMinutes} phút · 10 điểm`
-                                                : `· ${qs.length} câu · ${set.durationMinutes} phút · 10 điểm`}
+                                              {hasAudio
+                                                ? `· 25 câu · ${set.durationMinutes} phút · 10 điểm`
+                                                : selectedSubject === 'tieng-anh'
+                                                  ? `· 5 phần · ${set.durationMinutes} phút · 10 điểm`
+                                                  : `· ${qs.length} câu · ${set.durationMinutes} phút · 10 điểm`}
                                             </span>
                                           </div>
                                           {set.subtitle && (
@@ -1160,7 +1194,7 @@ export default function App() {
 
                   const topicSummaryText =
                     selectedSubject === 'tieng-anh'
-                      ? `${subjectTopics.length} chuyên đề · 25 Part (${subjectTotalTopicQs} câu/bài)`
+                      ? `${subjectTopics.length} chuyên đề · 25 Part đề cương & 5 đề thi thử (${subjectTotalTopicQs} câu/bài)`
                       : `${subjectTopics.length} chuyên đề · ${subjectTotalTopicQs} câu ôn tập`;
 
                   const topicTipText = subjectHasOfficialOutline
@@ -1194,11 +1228,16 @@ export default function App() {
                           // Accurate unit label per subject / topic
                           const distinctEnglishParts = isEnglishTopic
                             ? new Set(
-                                qs.map((q) => {
-                                  const m = q.prompt.match(/Part\s+\d+/i);
-                                  return m ? m[0].toLowerCase() : q.id;
-                                })
+                                qs
+                                  .map((q) => {
+                                    const m = q.prompt.match(/Part\s+\d+/i);
+                                    return m ? m[0].toLowerCase() : null;
+                                  })
+                                  .filter((v): v is string => v !== null)
                               ).size
+                            : 0;
+                          const englishMockCount = isEnglishTopic
+                            ? qs.filter((q) => !officialSourceSetIds.has(q.examSetId)).length
                             : 0;
 
                           const unitWord =
@@ -1211,8 +1250,12 @@ export default function App() {
                               : 'câu';
 
                           const countBadgeLabel = isEnglishTopic
-                            ? distinctEnglishParts === qs.length
-                              ? `${distinctEnglishParts} Part`
+                            ? topic.id === 'ta-topic-listening'
+                              ? `${qs.length} bài nghe · 5 file Audio`
+                              : englishMockCount > 0 && distinctEnglishParts > 0
+                              ? `${distinctEnglishParts} Part đề cương · ${englishMockCount} câu thi thử`
+                              : distinctEnglishParts === qs.length
+                              ? `${distinctEnglishParts} Part đề cương`
                               : `${distinctEnglishParts} Part (${qs.length} câu/bài)`
                             : topic.id === 'tv-cd-tap-lam-van'
                             ? `${qs.length} đề văn`

@@ -152,6 +152,16 @@ export interface Question {
   /** Optional source worksheet image shown directly under the prompt (with zoom modal) */
   imageUrl?: string;
   imageCaption?: string;
+  /** Optional real Listening audio track URL (e.g. /assets/aistudio/De_01_....wav) */
+  audioUrl?: string;
+  /** Short title displayed on the Listening audio bar */
+  audioTitle?: string;
+  /** Timestamp (in seconds) where Listening Task 2 begins in the audio file */
+  audioTask2StartSeconds?: number;
+  /** Full English tapescript revealed after the student answers */
+  audioTranscript?: string;
+  /** Optional section tag for English mock exams ('listening' | 'reading' | 'writing') */
+  englishPart?: 'listening' | 'reading' | 'writing';
   diagramType?: DiagramType;
   diagramCaption?: string;
   diagramData?: Record<string, string | number>;

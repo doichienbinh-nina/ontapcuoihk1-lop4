@@ -549,11 +549,11 @@ test('source matrix answer keys are present on all essay questions across all 5 
     );
   }
 
-  // 62 sets (Toán 15, Khoa học 14, LSĐL 14, Công nghệ 14, Tiếng Anh 5) total 100 internal points (10đ matrix)
+  // 67 sets (Toán 15, Khoa học 14, LSĐL 14, Công nghệ 14, Tiếng Anh 10) total 100 internal points (10đ matrix)
   const tenPointSets = SEED_QUESTION_BANK.examSets.filter(
     (s) => s.subjectId !== 'tieng-viet'
   );
-  assert.equal(tenPointSets.length, 62, 'Expected 62 10-point exam sets across 5 subjects');
+  assert.equal(tenPointSets.length, 67, 'Expected 67 10-point exam sets across 5 subjects');
   for (const examSet of tenPointSets) {
     const qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === examSet.id);
     const totalPoints = qs.reduce((sum, q) => sum + q.points, 0);
@@ -992,11 +992,17 @@ test('Tiếng Anh 4 official-outline bank includes all 25 Parts, valid extracted
   assert.ok(taSubject, 'Missing tieng-anh subject');
 
   const taSets = SEED_QUESTION_BANK.examSets.filter((s) => s.subjectId === 'tieng-anh');
-  assert.equal(taSets.length, 5, 'Expected 5 Tiếng Anh 4 official-outline sets');
+  assert.equal(taSets.length, 10, 'Expected 5 Tiếng Anh official-outline sets + 5 mock exams');
 
-  for (const set of taSets) {
-    assert.equal(set.category, 'de-cuong-chinh-thuc');
-    assert.equal(set.categoryLabel, 'Ôn tập dựa theo đề cương chính thức');
+  const taOutlineSets = taSets.filter((s) => s.category === 'de-cuong-goc');
+  const taMockSets = taSets.filter((s) => s.category === 'de-cuong-chinh-thuc');
+  assert.equal(taOutlineSets.length, 5, 'Expected 5 Bước 1 official-outline sets');
+  assert.equal(taMockSets.length, 5, 'Expected 5 Bước 2 mock exam sets');
+  for (const set of taOutlineSets) {
+    assert.equal(set.categoryLabel, 'Đề cương chính thức');
+  }
+  for (const set of taMockSets) {
+    assert.equal(set.categoryLabel, 'Bộ đề thi thử cuối HK1 (Có file nghe)');
   }
 
   const taQuestions = SEED_QUESTION_BANK.questions.filter((q) => q.subjectId === 'tieng-anh');
@@ -1322,9 +1328,20 @@ test('Topics tab across all 6 subjects has clean text, no raw LaTeX, and accurat
     );
   }
 
-  // 3. Tiếng Anh topic descriptions list the exact Part numbers present in their questions
+  // 3. Tiếng Anh topic descriptions list the exact Part numbers present in their outline questions,
+  // and ta-topic-listening holds all 20 audio listening items across the 5 mock exams
   const taTopics = SEED_QUESTION_BANK.topics.filter((t) => t.subjectId === 'tieng-anh');
-  for (const topic of taTopics) {
+  const listeningTopic = taTopics.find((t) => t.id === 'ta-topic-listening');
+  assert.ok(listeningTopic, 'Missing ta-topic-listening topic');
+  const listeningQs = SEED_QUESTION_BANK.questions.filter(
+    (q) => q.topicId === 'ta-topic-listening'
+  );
+  assert.equal(listeningQs.length, 20, 'Expected 20 Listening entries across 5 mock exams');
+  for (const q of listeningQs) {
+    assert.ok(q.audioUrl, `Listening question ${q.id} must have audioUrl`);
+  }
+
+  for (const topic of taTopics.filter((t) => t.id !== 'ta-topic-listening')) {
     const descMatch = topic.description.match(/\(Part\s+([^)]+)\)/i);
     assert.ok(descMatch, `Tiếng Anh topic ${topic.id} should list its Parts in description`);
     const listedParts = descMatch[1]
@@ -1349,6 +1366,138 @@ test('Topics tab across all 6 subjects has clean text, no raw LaTeX, and accurat
     );
   }
 });
+
+test('Tiếng Anh 4 mock exams (Codes 101–105) have 5 real WAV tracks, exact 2đ+6đ+2đ = 10đ scoring, and accurate grading', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    computeMatrixStructure,
+    evaluateInteractiveEssay,
+    evaluateTrueFalse,
+  } = await import('./quizEngine');
+
+  const mockIds = [
+    'ta-thi-thu-01',
+    'ta-thi-thu-02',
+    'ta-thi-thu-03',
+    'ta-thi-thu-04',
+    'ta-thi-thu-05',
+  ];
+
+  const uniqueAudioPaths = new Set<string>();
+
+  for (const setId of mockIds) {
+    const set = SEED_QUESTION_BANK.examSets.find((s) => s.id === setId);
+    assert.ok(set, `Missing mock exam set ${setId}`);
+    assert.equal(set.category, 'de-cuong-chinh-thuc');
+    assert.equal(set.durationMinutes, 40);
+
+    const qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === setId);
+    assert.equal(qs.length, 16, `${setId} should have 16 question cards covering all 25 exam questions`);
+
+    const structure = computeMatrixStructure(qs);
+    assert.equal(structure.totalMatrixPoints, 10, `${setId} total should be 10đ`);
+    assert.equal(structure.mcqMatrixPoints, 8, `${setId} Listening (2đ) + Reading (6đ) should be 8đ`);
+    assert.equal(structure.essayMatrixPoints, 2, `${setId} Writing should be 2đ`);
+
+    const partAPoints = qs
+      .filter((q) => q.englishPart === 'listening')
+      .reduce((sum, q) => sum + q.points, 0);
+    const partBPoints = qs
+      .filter((q) => q.englishPart === 'reading')
+      .reduce((sum, q) => sum + q.points, 0);
+    const partCPoints = qs
+      .filter((q) => q.englishPart === 'writing')
+      .reduce((sum, q) => sum + q.points, 0);
+    assert.equal(partAPoints, 20, `${setId} Part A Listening should be 2.0đ`);
+    assert.equal(partBPoints, 60, `${setId} Part B Reading & Language should be 6.0đ`);
+    assert.equal(partCPoints, 20, `${setId} Part C Writing should be 2.0đ`);
+
+    for (const q of qs) {
+      const fullText = `${set.title}\n${q.prompt}\n${q.passage ?? ''}\n${q.explanation}\n${q.audioTranscript ?? ''}`;
+      assert.doesNotMatch(fullText, /vo van tan|võ văn tần/i, `Forbidden school name in ${q.id}`);
+      if (q.audioUrl) uniqueAudioPaths.add(q.audioUrl);
+    }
+  }
+
+  // Verify all 5 distinct WAV files exist on disk in public/
+  assert.equal(uniqueAudioPaths.size, 5, 'Expected 5 distinct WAV audio files for Codes 101–105');
+  for (const rel of uniqueAudioPaths) {
+    const abs = path.join(process.cwd(), 'public', rel.replace(/^\//, ''));
+    assert.ok(fs.existsSync(abs), `Missing WAV audio asset on disk: ${rel}`);
+    assert.ok(fs.statSync(abs).size > 10000, `Audio asset looks empty: ${rel}`);
+  }
+
+  // Test 3-option MCQ shuffling & grading on Code 101 Q1
+  const q101_1 = SEED_QUESTION_BANK.questions.find((q) => q.id === 'ta-m101-q1')!;
+  assert.equal(q101_1.options?.length, 3);
+  const shuffled3 = shuffleOptionsDifferentOrder(q101_1.options!, ['a', 'b', 'c'], () => 0.99);
+  assert.equal(shuffled3.length, 3);
+  assert.equal(
+    isSameOrder(
+      shuffled3.map((o) => o.id),
+      ['a', 'b', 'c']
+    ),
+    false
+  );
+  const correctIdx3 = shuffled3.findIndex((o) => o.id === 'b');
+  const eval3 = evaluateMcqSelection(q101_1, shuffled3, correctIdx3);
+  assert.ok(eval3?.isCorrect);
+
+  // Test Listening Task 2 blank tolerance (Code 101: 'april', '3'; Code 104: 'forty five', 'painter')
+  const q101_45 = SEED_QUESTION_BANK.questions.find((q) => q.id === 'ta-m101-q4-5')!;
+  const eval101_45 = evaluateInteractiveEssay(q101_45, {
+    questionId: q101_45.id,
+    kind: 'essay',
+    blankAnswers: { q4: 'april', q5: '3' },
+    interactiveSubmitted: true,
+    isCorrect: null,
+  });
+  assert.equal(eval101_45.allCorrect, true);
+  assert.equal(eval101_45.earnedMatrixPoints, 0.8);
+
+  const q104_45 = SEED_QUESTION_BANK.questions.find((q) => q.id === 'ta-m104-q4-5')!;
+  const eval104_45 = evaluateInteractiveEssay(q104_45, {
+    questionId: q104_45.id,
+    kind: 'essay',
+    blankAnswers: { q4: 'forty five', q5: 'Painter' },
+    interactiveSubmitted: true,
+    isCorrect: null,
+  });
+  assert.equal(eval104_45.allCorrect, true);
+  assert.equal(eval104_45.earnedMatrixPoints, 0.8);
+
+  // Test Part B Task 3 Reading True/False (Code 101: F, T, T, F, F => 2.0đ)
+  const q101_tf = SEED_QUESTION_BANK.questions.find((q) => q.id === 'ta-m101-q16-20')!;
+  const eval101_tf = evaluateTrueFalse(q101_tf, {
+    q16: false,
+    q17: true,
+    q18: true,
+    q19: false,
+    q20: false,
+  });
+  assert.equal(eval101_tf.allCorrect, true);
+  assert.equal(eval101_tf.earnedMatrixPoints, 2);
+
+  // Test Part C Writing wordOrderTokens (Code 105: all 5 sentences => 2.0đ)
+  const q105_w = SEED_QUESTION_BANK.questions.find((q) => q.id === 'ta-m105-q21-25')!;
+  const eval105_w = evaluateInteractiveEssay(q105_w, {
+    questionId: q105_w.id,
+    kind: 'essay',
+    blankAnswers: {
+      q21: "Where's she from?",
+      q22: 'I do housework on Saturdays.',
+      q23: 'Can you swim?',
+      q24: 'I want to be a maths teacher.',
+      q25: 'Where were you last summer?',
+    },
+    interactiveSubmitted: true,
+    isCorrect: null,
+  });
+  assert.equal(eval105_w.allCorrect, true);
+  assert.equal(eval105_w.earnedMatrixPoints, 2);
+});
+
 
 
 

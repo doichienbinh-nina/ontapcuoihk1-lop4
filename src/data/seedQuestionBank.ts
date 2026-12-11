@@ -37,7 +37,7 @@ import {
 } from './toanBank.ts';
 
 export const SEED_QUESTION_BANK: QuestionBankData = {
-  seedVersion: 23,
+  seedVersion: 24,
   subjects: [
     {
       id: 'toan',
@@ -93,7 +93,7 @@ export const SEED_QUESTION_BANK: QuestionBankData = {
       id: 'tieng-anh',
       name: 'Tiếng Anh',
       shortName: 'Tiếng Anh',
-      tagline: 'Ôn tập HK1 (Unit 1 – 10): Từ vựng, Ngữ pháp & Đọc hiểu',
+      tagline: 'Ôn tập HK1 (Unit 1 – 10): Đề cương 25 Part & 5 Đề thi thử có file nghe Audio',
       accentHex: '#4F46E5',
       darkAccentHex: '#312E81',
       softBgHex: '#E0E7FF',
@@ -144,7 +144,7 @@ export const SEED_QUESTION_BANK: QuestionBankData = {
     // ==================== CÔNG NGHỆ (13 BỘ ĐỀ - 123 CÂU) ====================
     ...CONG_NGHE_QUESTIONS,
 
-    // ==================== TIẾNG ANH (5 BỘ ĐỀ ĐỀ CƯƠNG CHÍNH THỨC - PART 1..25) ====================
+    // ==================== TIẾNG ANH (5 ĐỀ CƯƠNG PART 1..25 + 5 ĐỀ THI THỬ CÓ AUDIO) ====================
     ...TIENG_ANH_QUESTIONS,
   ],
 };

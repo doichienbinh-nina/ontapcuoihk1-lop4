@@ -46,6 +46,7 @@ import {
   WordOrderSentenceInput,
 } from './EnglishInteractiveWidgets';
 import { InteractiveClockInput } from './InteractiveClockInput';
+import { ListeningAudioPlayer } from './ListeningAudioPlayer';
 import { MathDiagram } from './MathDiagram';
 import { MathText } from './MathText';
 import { type MascotMood, PipiMascot } from './SkyLabArt';
@@ -612,7 +613,7 @@ export function QuizArena({
 
   if (isEnglishQuestion) {
     const mcqSplitMatch = rawPromptText.match(
-      /^(Part\s+\d+\s*\([^)]+\)\s*—\s*[^:\n]+):?\n([\s\S]+)$/
+      /^(Part\s+(?:\d+|[ABC]\s*·\s*[^:\n]+?)\s*(?:\([^)]+\))?\s*—\s*[^:\n]+):?\n([\s\S]+)$/
     );
     if (mcqSplitMatch) {
       promptKicker = mcqSplitMatch[1].replace(/\s*—\s*/, ' · ').trim();
@@ -647,7 +648,19 @@ export function QuizArena({
 
   const questionTypeLabel = (() => {
     if (isEnglishQuestion) {
-      if (currentQuestion.kind === 'mcq') return 'Trắc nghiệm (Phím A/B/C/D)';
+      if (currentQuestion.audioUrl && currentQuestion.kind === 'mcq') {
+        return shownOptions.length === 3
+          ? 'Nghe hiểu · Trắc nghiệm (A/B/C)'
+          : 'Nghe hiểu · Trắc nghiệm (A/B/C/D)';
+      }
+      if (currentQuestion.audioUrl && currentQuestion.blanks?.length) {
+        return 'Nghe hiểu · Điền 1 từ vào chỗ trống';
+      }
+      if (currentQuestion.kind === 'mcq') {
+        return shownOptions.length === 3
+          ? 'Trắc nghiệm (Phím A/B/C)'
+          : 'Trắc nghiệm (Phím A/B/C/D)';
+      }
       if (currentQuestion.kind === 'true-false') {
         const tfTitle = currentQuestion.trueFalseLabels
           ? `${currentQuestion.trueFalseLabels.trueLabel} / ${currentQuestion.trueFalseLabels.falseLabel}`
@@ -836,6 +849,23 @@ export function QuizArena({
               Đã làm {answeredCount}/{questions.length}
             </span>
           </div>
+
+          {/* Persistent Listening Audio Player (keyed by audioUrl so moving Q1->Q2->Q3->Task 2 keeps audio playing) */}
+          {currentQuestion.audioUrl && (
+            <ListeningAudioPlayer
+              key={currentQuestion.audioUrl}
+              audioUrl={currentQuestion.audioUrl}
+              audioTitle={currentQuestion.audioTitle}
+              task2StartSeconds={currentQuestion.audioTask2StartSeconds}
+              transcript={currentQuestion.audioTranscript}
+              transcriptUnlocked={Boolean(
+                currentAnswer?.selectedOptionId ||
+                  currentAnswer?.interactiveSubmitted ||
+                  currentAnswer?.trueFalseSubmitted ||
+                  currentAnswer?.essaySubmitted
+              )}
+            />
+          )}
 
           {/* Question Prompt Header (Natural Reading Order: Title -> Instruction -> Passage -> Task) */}
           <div className="mb-4">
@@ -2215,6 +2245,57 @@ export function QuizArena({
                         {questions.slice(10).map((q, offset) =>
                           renderMapButton(q, 10 + offset, false)
                         )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
+              const englishListeningEntries = isEnglishQuestion
+                ? questions
+                    .map((q, idx) => ({ q, idx }))
+                    .filter(({ q }) => q.englishPart === 'listening')
+                : [];
+              const englishReadingEntries = isEnglishQuestion
+                ? questions
+                    .map((q, idx) => ({ q, idx }))
+                    .filter(({ q }) => q.englishPart === 'reading')
+                : [];
+              const englishWritingEntries = isEnglishQuestion
+                ? questions
+                    .map((q, idx) => ({ q, idx }))
+                    .filter(({ q }) => q.englishPart === 'writing')
+                : [];
+
+              if (
+                englishListeningEntries.length > 0 &&
+                englishReadingEntries.length > 0 &&
+                englishWritingEntries.length > 0
+              ) {
+                return (
+                  <div className="space-y-3" data-testid="grouped-question-map">
+                    <div>
+                      <p className="text-[11px] font-bold text-[#4338CA] mb-1.5">
+                        Part A · Listening (2đ)
+                      </p>
+                      <div className="grid grid-cols-5 gap-1.5">
+                        {englishListeningEntries.map(({ q, idx }) => renderMapButton(q, idx, false))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-bold text-[#0369A1] mb-1.5">
+                        Part B · Reading &amp; Language (6đ)
+                      </p>
+                      <div className="grid grid-cols-6 gap-1.5">
+                        {englishReadingEntries.map(({ q, idx }) => renderMapButton(q, idx, false))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-bold text-[#047857] mb-1.5">
+                        Part C · Writing (2đ)
+                      </p>
+                      <div className="grid grid-cols-5 gap-1.5">
+                        {englishWritingEntries.map(({ q, idx }) => renderMapButton(q, idx, false))}
                       </div>
                     </div>
                   </div>
