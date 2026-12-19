@@ -3,6 +3,10 @@ import {
   CONG_NGHE_OFFICIAL_SOURCE_OUTLINE_QUESTIONS,
   CONG_NGHE_OFFICIAL_SOURCE_OUTLINE_SET,
 } from './congNgheOfficialOutline.ts';
+import {
+  CONG_NGHE_KHAO_BAI_QUESTIONS,
+  CONG_NGHE_KHAO_BAI_SET,
+} from './khaoBaiDeCuong.ts';
 
 export const CONG_NGHE_TOPICS: TopicItem[] = [
   {
@@ -71,6 +75,7 @@ export const CONG_NGHE_LESSONS: TextbookLesson[] = [
 
 export const CONG_NGHE_EXAM_SETS: ExamSet[] = [
   CONG_NGHE_OFFICIAL_SOURCE_OUTLINE_SET,
+  CONG_NGHE_KHAO_BAI_SET,
   { id: 'cn-de-01', subjectId: 'cong-nghe', title: 'Công nghệ 4 – Đề mở rộng 01', subtitle: '', durationMinutes: 35, level: 'Đề mở rộng 01' },
   { id: 'cn-de-02', subjectId: 'cong-nghe', title: 'Công nghệ 4 – Đề mở rộng 02', subtitle: '', durationMinutes: 35, level: 'Đề mở rộng 02' },
   { id: 'cn-de-03', subjectId: 'cong-nghe', title: 'Công nghệ 4 – Đề mở rộng 03', subtitle: '', durationMinutes: 35, level: 'Đề mở rộng 03' },
@@ -2532,6 +2537,7 @@ const CONG_NGHE_OUTLINE_QUESTIONS: Question[] = [
 
 export const CONG_NGHE_QUESTIONS: Question[] = [
   ...CONG_NGHE_OFFICIAL_SOURCE_OUTLINE_QUESTIONS,
+  ...CONG_NGHE_KHAO_BAI_QUESTIONS,
   ...RAW_CONG_NGHE_QUESTIONS,
   ...CONG_NGHE_OUTLINE_QUESTIONS,
 ].map((q) => {

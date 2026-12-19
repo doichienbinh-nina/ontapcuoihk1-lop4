@@ -549,11 +549,11 @@ test('source matrix answer keys are present on all essay questions across all 5 
     );
   }
 
-  // 67 sets (Toán 15, Khoa học 14, LSĐL 14, Công nghệ 14, Tiếng Anh 10) total 100 internal points (10đ matrix)
+  // 70 sets (Toán 15, Khoa học 15, LSĐL 15, Công nghệ 15, Tiếng Anh 10) total 100 internal points (10đ matrix)
   const tenPointSets = SEED_QUESTION_BANK.examSets.filter(
     (s) => s.subjectId !== 'tieng-viet'
   );
-  assert.equal(tenPointSets.length, 67, 'Expected 67 10-point exam sets across 5 subjects');
+  assert.equal(tenPointSets.length, 70, 'Expected 70 10-point exam sets across 5 subjects');
   for (const examSet of tenPointSets) {
     const qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === examSet.id);
     const totalPoints = qs.reduce((sum, q) => sum + q.points, 0);
@@ -1498,10 +1498,130 @@ test('Tiếng Anh 4 mock exams (Codes 101–105) have 5 real WAV tracks, exact 2
   assert.equal(eval105_w.earnedMatrixPoints, 2);
 });
 
+test('Khảo bài đề cương packs (LS-ĐL, Công nghệ, Khoa học) use official outline answers, 10đ totals, and aligned scoring', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { computeMatrixStructure, evaluateInteractiveEssay, evaluateTrueFalse } = await import(
+    './quizEngine'
+  );
 
+  const expectedSpecs = [
+    { id: 'lsdl-khao-bai-de-cuong', subjectId: 'lich-su-dia-ly', count: 25, mcqPts: 6, essayPts: 4 },
+    { id: 'cn-khao-bai-de-cuong', subjectId: 'cong-nghe', count: 25, mcqPts: 5, essayPts: 5 },
+    { id: 'kh-khao-bai-de-cuong', subjectId: 'khoa-hoc', count: 19, mcqPts: 5.6, essayPts: 4.4 },
+  ] as const;
 
+  for (const spec of expectedSpecs) {
+    const set = SEED_QUESTION_BANK.examSets.find((s) => s.id === spec.id);
+    assert.ok(set, `Missing Khảo bài set ${spec.id}`);
+    assert.equal(set.category, 'khao-bai-de-cuong');
+    assert.equal(set.subjectId, spec.subjectId);
 
+    const qs = SEED_QUESTION_BANK.questions.filter((q) => q.examSetId === spec.id);
+    assert.equal(qs.length, spec.count, `${spec.id} should have ${spec.count} questions`);
 
+    // Khảo bài should contain ZERO A/B/C/D MCQ hint options
+    assert.equal(
+      qs.filter((q) => q.kind === 'mcq').length,
+      0,
+      `${spec.id} should not expose A/B/C/D MCQ options`
+    );
 
+    const structure = computeMatrixStructure(qs);
+    assert.equal(structure.totalMatrixPoints, 10, `${spec.id} total must equal 10đ`);
+    assert.equal(structure.mcqMatrixPoints, spec.mcqPts, `${spec.id} Phần I mismatch`);
+    assert.equal(structure.essayMatrixPoints, spec.essayPts, `${spec.id} Phần II mismatch`);
 
+    // computeSessionStats maxMatrix must stay 100% aligned with computeMatrixStructure
+    const emptyStats = computeSessionStats(qs, {});
+    assert.equal(emptyStats.maxMatrixPoints, 10);
+    assert.equal(emptyStats.mcqMaxMatrix, spec.mcqPts);
+    assert.equal(emptyStats.essayMaxMatrix, spec.essayPts);
 
+    // Every essay item has official answer key populated
+    for (const q of qs.filter((item) => item.kind === 'essay')) {
+      assert.ok(
+        q.essayGuideReference?.step3FinalAnswer && q.essayGuideReference.step3FinalAnswer.trim().length > 0,
+        `${q.id} missing step3FinalAnswer`
+      );
+    }
+  }
+
+  // Verify LS-ĐL Part I recall self-check scoring credits into mcqEarnedMatrix
+  const lsdlQ1 = SEED_QUESTION_BANK.questions.find((q) => q.id === 'lsdl-kb-p1-q1')!;
+  const lsdlStats = computeSessionStats([lsdlQ1], {
+    [lsdlQ1.id]: {
+      questionId: lsdlQ1.id,
+      kind: 'essay',
+      essayText: 'Bản đồ, quả địa cầu',
+      essaySubmitted: true,
+      essaySelfScore: 'dat',
+      isCorrect: null,
+    },
+  });
+  assert.equal(lsdlStats.mcqEarnedMatrix, 0.3);
+  assert.equal(lsdlStats.mcqMaxMatrix, 0.3);
+  assert.equal(lsdlStats.isPerfectScore, true);
+
+  // Verify Công nghệ paired a/b recall + 5 image assets + hybrid 4-step seeding grading
+  const cnQ1 = SEED_QUESTION_BANK.questions.find((q) => q.id === 'cn-kb-p1-q1')!;
+  assert.equal(cnQ1.essaySubQuestions?.length, 2);
+  assert.equal(cnQ1.essaySubQuestions?.[0].modelAnswer, 'Nở quanh năm.');
+
+  const cnQ3a = SEED_QUESTION_BANK.questions.find((q) => q.id === 'cn-kb-p2-q3a')!;
+  const cnQ4 = SEED_QUESTION_BANK.questions.find((q) => q.id === 'cn-kb-p2-q4')!;
+  const cnImageUrls = [
+    ...(cnQ3a.blanks ?? []).map((b) => b.imageUrl).filter((v): v is string => Boolean(v)),
+    ...(cnQ4.imageUrl ? [cnQ4.imageUrl] : []),
+  ];
+  assert.equal(cnImageUrls.length, 5);
+  for (const url of cnImageUrls) {
+    const abs = path.join(process.cwd(), 'public', url.replace(/^\//, ''));
+    assert.ok(fs.existsSync(abs), `Missing Công nghệ image asset: ${url}`);
+  }
+
+  const cnQ15 = SEED_QUESTION_BANK.questions.find((q) => q.id === 'cn-kb-p1-q15')!;
+  const cnQ15Eval = evaluateInteractiveEssay(cnQ15, {
+    questionId: cnQ15.id,
+    kind: 'essay',
+    blankAnswers: {
+      'right-b': 'Tưới nước',
+      'right-c': 'Cho giá thể vào chậu',
+      m1: 'd',
+      m2: 'c',
+      m3: 'a',
+      m4: 'b',
+    },
+    interactiveSubmitted: true,
+    isCorrect: null,
+  });
+  assert.equal(cnQ15Eval.allCorrect, true);
+  assert.equal(cnQ15Eval.earnedMatrixPoints, 0.4);
+
+  // Verify Khoa học Khảo bài cloze + Đ/S grading
+  const khQ1 = SEED_QUESTION_BANK.questions.find((q) => q.id === 'kh-kb-p1-q1')!;
+  const khQ1Eval = evaluateInteractiveEssay(khQ1, {
+    questionId: khQ1.id,
+    kind: 'essay',
+    blankAnswers: {
+      b1: 'nhiệt độ',
+      b2: 'cao hơn',
+      b3: 'thấp hơn',
+      b4: 'nhiệt kế',
+    },
+    interactiveSubmitted: true,
+    isCorrect: null,
+  });
+  assert.equal(khQ1Eval.allCorrect, true);
+  assert.equal(khQ1Eval.earnedMatrixPoints, 0.6);
+
+  const khQ7c = SEED_QUESTION_BANK.questions.find((q) => q.id === 'kh-kb-p1-q7c')!;
+  const khQ7cEval = evaluateTrueFalse(khQ7c, {
+    'st-1': true,
+    'st-2': false,
+    'st-3': true,
+    'st-4': false,
+  });
+  assert.equal(khQ7cEval.allCorrect, true);
+  assert.equal(khQ7cEval.earnedMatrixPoints, 0.6);
+});

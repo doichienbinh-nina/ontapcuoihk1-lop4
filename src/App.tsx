@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   ChevronRight,
+  ClipboardCheck,
   Headphones,
   Layers,
   Menu,
@@ -267,6 +268,11 @@ export default function App() {
     [subjectExamSets]
   );
 
+  const allKhaoBaiSets = useMemo(
+    () => subjectExamSets.filter((s) => s.category === 'khao-bai-de-cuong'),
+    [subjectExamSets]
+  );
+
   const allOfficialOutlineSets = useMemo(
     () => subjectExamSets.filter((s) => s.category === 'de-cuong-chinh-thuc'),
     [subjectExamSets]
@@ -275,13 +281,21 @@ export default function App() {
   const allGeneralExamSets = useMemo(
     () =>
       subjectExamSets.filter(
-        (s) => s.category !== 'de-cuong-goc' && s.category !== 'de-cuong-chinh-thuc'
+        (s) =>
+          s.category !== 'de-cuong-goc' &&
+          s.category !== 'khao-bai-de-cuong' &&
+          s.category !== 'de-cuong-chinh-thuc'
       ),
     [subjectExamSets]
   );
 
   const officialSourceOutlineSets = useMemo(
     () => filteredExamSets.filter((s) => s.category === 'de-cuong-goc'),
+    [filteredExamSets]
+  );
+
+  const khaoBaiSets = useMemo(
+    () => filteredExamSets.filter((s) => s.category === 'khao-bai-de-cuong'),
     [filteredExamSets]
   );
 
@@ -293,9 +307,17 @@ export default function App() {
   const generalExamSets = useMemo(
     () =>
       filteredExamSets.filter(
-        (s) => s.category !== 'de-cuong-goc' && s.category !== 'de-cuong-chinh-thuc'
+        (s) =>
+          s.category !== 'de-cuong-goc' &&
+          s.category !== 'khao-bai-de-cuong' &&
+          s.category !== 'de-cuong-chinh-thuc'
       ),
     [filteredExamSets]
+  );
+
+  const khaoBaiSetIds = useMemo(
+    () => new Set(allKhaoBaiSets.map((s) => s.id)),
+    [allKhaoBaiSets]
   );
 
   const hasOfficialSourceOutline = allOfficialSourceOutlineSets.length > 0;
@@ -710,6 +732,9 @@ export default function App() {
                           ? `${allOfficialSourceOutlineSets.length} phần đề cương chính thức`
                           : `${allOfficialSourceOutlineSets.length} đề cương chính thức`,
                       ];
+                      if (allKhaoBaiSets.length > 0) {
+                        segments.push(`${allKhaoBaiSets.length} khảo bài đề cương`);
+                      }
                       if (allOfficialOutlineSets.length > 0) {
                         segments.push(
                           selectedSubject === 'tieng-anh'
@@ -923,6 +948,81 @@ export default function App() {
                                         className="skylab-btn-amber w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-[#451A03] font-bold text-sm cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
                                       >
                                         <span>Ôn đề cương ngay</span>
+                                        <ChevronRight className="w-4 h-4" />
+                                      </button>
+                                    </article>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* KHẢO BÀI ĐỀ CƯƠNG (Kiểm tra thuộc bài không gợi ý A/B/C/D · Đáp án chuẩn đề cương) */}
+                          {khaoBaiSets.length > 0 && (
+                            <div
+                              className="rounded-2xl bg-[#F5F7FF] border border-[#C7D2FE] p-4 sm:p-5 space-y-3.5"
+                              data-testid="khao-bai-de-cuong-section"
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E0E7FF] pb-3">
+                                <div>
+                                  <p className="text-xs font-bold text-[#4338CA]">
+                                    Kiểm tra thuộc bài sau Bước 1 · Đáp án theo Đề cương chính thức
+                                  </p>
+                                  <h3 className="font-display font-extrabold text-base sm:text-lg text-[#312E81] mt-0.5">
+                                    Khảo bài đề cương
+                                  </h3>
+                                  <p className="text-xs sm:text-sm text-[#4338CA] mt-0.5">
+                                    Tự nhớ, tự điền &amp; tự luận không gợi ý đáp án trước · Đối chiếu đáp án chuẩn theo Đề cương chính thức
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="space-y-2.5">
+                                {khaoBaiSets.map((set) => {
+                                  const qs = bank.questions.filter((q) => q.examSetId === set.id);
+                                  return (
+                                    <article
+                                      key={set.id}
+                                      data-exam-category="khao-bai-de-cuong"
+                                      className="rounded-xl bg-white border border-[#C7D2FE] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 hover:border-[#6366F1] hover:shadow-[0_6px_16px_-8px_rgba(79,70,229,0.24)] transition-all"
+                                    >
+                                      <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                                        <span className="w-10 h-10 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-[#4338CA] flex items-center justify-center shrink-0">
+                                          <ClipboardCheck className="w-5 h-5" aria-hidden="true" />
+                                        </span>
+                                        <div className="min-w-0 flex-1">
+                                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                                            <h4 className="font-display font-extrabold text-base text-[#0F2440] leading-snug">
+                                              {set.title}
+                                            </h4>
+                                            <span className="text-xs font-semibold text-[#4338CA] tabular-nums">
+                                              · {qs.length} câu · {set.durationMinutes} phút · 10 điểm
+                                            </span>
+                                          </div>
+                                          {set.subtitle && (
+                                            <p className="text-xs sm:text-[13px] text-[#476788] leading-relaxed mt-0.5">
+                                              {set.subtitle}
+                                            </p>
+                                          )}
+                                        </div>
+                                      </div>
+
+                                      <button
+                                        type="button"
+                                        disabled={qs.length === 0}
+                                        onClick={() =>
+                                          startSession({
+                                            id: set.id,
+                                            title: set.title,
+                                            subtitle:
+                                              set.categoryLabel ?? 'Khảo bài đề cương',
+                                            subjectId: set.subjectId,
+                                            questions: qs,
+                                          })
+                                        }
+                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white font-bold text-sm shadow-sm transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
+                                      >
+                                        <span>Bắt đầu khảo bài</span>
                                         <ChevronRight className="w-4 h-4" />
                                       </button>
                                     </article>
@@ -1187,7 +1287,10 @@ export default function App() {
                   const subjectHasOfficialOutline = officialSourceSetIds.size > 0;
                   const subjectTotalTopicQs = subjectTopics.reduce(
                     (sum, topic) =>
-                      sum + bank.questions.filter((q) => q.topicId === topic.id).length,
+                      sum +
+                      bank.questions.filter(
+                        (q) => q.topicId === topic.id && !khaoBaiSetIds.has(q.examSetId)
+                      ).length,
                     0
                   );
                   const isThreeTopicSubject = subjectTopics.length === 3;
@@ -1218,7 +1321,9 @@ export default function App() {
                         }
                       >
                         {subjectTopics.map((topic, idx) => {
-                          const qs = bank.questions.filter((q) => q.topicId === topic.id);
+                          const qs = bank.questions.filter(
+                            (q) => q.topicId === topic.id && !khaoBaiSetIds.has(q.examSetId)
+                          );
                           const isEnglishTopic = topic.subjectId === 'tieng-anh';
                           const officialOutlineQs = subjectHasOfficialOutline
                             ? qs.filter((q) => q.examSetId && officialSourceSetIds.has(q.examSetId))
@@ -1462,7 +1567,9 @@ export default function App() {
                         </h3>
                         <div className="divide-y divide-[#E1EEF9] rounded-2xl border border-[#D4E6F8] bg-white overflow-hidden">
                           {lessons.map((lesson) => {
-                            const qs = bank.questions.filter((q) => q.lessonId === lesson.id);
+                            const qs = bank.questions.filter(
+                              (q) => q.lessonId === lesson.id && !khaoBaiSetIds.has(q.examSetId)
+                            );
                             const isEnglishLesson = lesson.subjectId === 'tieng-anh';
                             const canQuickTen = !isEnglishLesson && qs.length > 15;
                             const startQuickLesson = () => {

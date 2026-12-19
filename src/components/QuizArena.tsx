@@ -13,10 +13,12 @@ import {
   Send,
   Volume2,
   VolumeX,
+  X,
   XCircle,
 } from 'lucide-react';
 import type {
   AttemptAnswer,
+  BlankFieldSpec,
   Question,
   QuizOption,
   SubjectMeta,
@@ -68,6 +70,46 @@ interface QuizArenaProps {
   onExit: () => void;
 }
 
+type FillParagraphSegment =
+  | { type: 'text'; text: string }
+  | { type: 'blank'; index: number; blank: BlankFieldSpec };
+
+function parseInlineFillParagraph(
+  paragraph: string | undefined,
+  blanks: BlankFieldSpec[] | undefined
+): { hasInlineBlanks: boolean; segments: FillParagraphSegment[] } {
+  if (!paragraph || !blanks || blanks.length === 0) {
+    return { hasInlineBlanks: false, segments: [] };
+  }
+  const regex = /\((\d+)\)(?:\s*…+|\s*\.{3,})?/g;
+  const segments: FillParagraphSegment[] = [];
+  let lastIndex = 0;
+  let matchedCount = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(paragraph)) !== null) {
+    const num = Number(match[1]);
+    const matchedBlank =
+      blanks.find((b) => b.label?.trim() === `(${num})`) ?? blanks[num - 1];
+    if (!matchedBlank) continue;
+
+    if (match.index > lastIndex) {
+      segments.push({ type: 'text', text: paragraph.slice(lastIndex, match.index) });
+    }
+    segments.push({ type: 'blank', index: num, blank: matchedBlank });
+    matchedCount++;
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (matchedCount === 0) {
+    return { hasInlineBlanks: false, segments: [] };
+  }
+  if (lastIndex < paragraph.length) {
+    segments.push({ type: 'text', text: paragraph.slice(lastIndex) });
+  }
+  return { hasInlineBlanks: true, segments };
+}
+
 export function QuizArena({
   title,
   subtitle,
@@ -94,10 +136,24 @@ export function QuizArena({
   const [essayValidationMsg, setEssayValidationMsg] = useState<string | null>(null);
   const [draggedOrderIndex, setDraggedOrderIndex] = useState<number | null>(null);
   const [dragOverOrderIndex, setDragOverOrderIndex] = useState<number | null>(null);
+  const [activeFillBlankId, setActiveFillBlankId] = useState<string | null>(null);
+  const [dragOverFillBlankId, setDragOverFillBlankId] = useState<string | null>(null);
 
   const currentQuestion = questions[currentIndex];
   const currentAnswer = currentQuestion ? answers[currentQuestion.id] : undefined;
   const shownOptions = currentQuestion ? shownOptionsMap[currentQuestion.id] ?? currentQuestion.options ?? [] : [];
+
+  const inlineFillData =
+    !currentQuestion?.matching &&
+    !currentQuestion?.inlineSentences?.length &&
+    !currentQuestion?.pictureDragChips?.length
+      ? parseInlineFillParagraph(currentQuestion?.fillParagraph, currentQuestion?.blanks)
+      : { hasInlineBlanks: false, segments: [] as FillParagraphSegment[] };
+
+  useEffect(() => {
+    setActiveFillBlankId(null);
+    setDragOverFillBlankId(null);
+  }, [currentQuestion?.id]);
 
   // Reset local index & essay answer reveal state when starting a new attempt / retry
   useEffect(() => {
@@ -105,6 +161,8 @@ export function QuizArena({
     setStreak(0);
     setRevealedEssayAnswers({});
     setEssayValidationMsg(null);
+    setActiveFillBlankId(null);
+    setDragOverFillBlankId(null);
     setMascotMood('idle');
     setMascotMessage(
       attemptNumber > 1
@@ -1411,7 +1469,7 @@ export function QuizArena({
                         {currentQuestion.wordBank && currentQuestion.wordBank.length > 0 && (
                           <div>
                             <p className="text-xs sm:text-sm font-bold text-[#0369A1] mb-2">
-                              Từ gợi ý (bấm chọn nhanh hoặc tự gõ):
+                              Từ gợi ý (bấm chọn nhanh, kéo thả vào chỗ trống hoặc tự gõ):
                             </p>
                             <div className="flex flex-wrap gap-2">
                               {currentQuestion.wordBank.map((word) => {
@@ -1427,6 +1485,12 @@ export function QuizArena({
                                   <button
                                     key={word}
                                     type="button"
+                                    draggable={!isSubmitted}
+                                    onDragStart={(e) => {
+                                      if (isSubmitted) return;
+                                      e.dataTransfer.setData('text/plain', word);
+                                      e.dataTransfer.effectAllowed = 'copy';
+                                    }}
                                     disabled={isSubmitted}
                                     onClick={() => {
                                       const fillableRightKeys = (
@@ -1443,12 +1507,22 @@ export function QuizArena({
                                         return;
                                       }
                                       const blanksList = currentQuestion.blanks ?? [];
-                                      const nextEmpty = blanksList.find(
-                                        (b) => !(currentAnswer?.blankAnswers?.[b.id] ?? '').trim()
-                                      );
-                                      if (nextEmpty) {
+                                      const targetBlank =
+                                        (activeFillBlankId
+                                          ? blanksList.find((b) => b.id === activeFillBlankId)
+                                          : undefined) ??
+                                        blanksList.find(
+                                          (b) => !(currentAnswer?.blankAnswers?.[b.id] ?? '').trim()
+                                        );
+                                      if (targetBlank) {
                                         soundFx.click();
-                                        handleBlankInputChange(nextEmpty.id, word);
+                                        handleBlankInputChange(targetBlank.id, word);
+                                        const nextAfterFill = blanksList.find(
+                                          (b) =>
+                                            b.id !== targetBlank.id &&
+                                            !(currentAnswer?.blankAnswers?.[b.id] ?? '').trim()
+                                        );
+                                        setActiveFillBlankId(nextAfterFill?.id ?? null);
                                       }
                                     }}
                                     className={`px-3.5 py-1.5 rounded-xl border-2 text-sm font-bold transition-colors cursor-pointer disabled:cursor-default ${
@@ -1465,11 +1539,147 @@ export function QuizArena({
                           </div>
                         )}
 
-                        {currentQuestion.fillParagraph && (
-                          <p className="rounded-xl bg-white border border-[#D4E6F8] p-3.5 text-sm sm:text-base text-[#0F2440] leading-relaxed">
-                            <MathText text={currentQuestion.fillParagraph} />
-                          </p>
-                        )}
+                        {currentQuestion.fillParagraph &&
+                          (inlineFillData.hasInlineBlanks ? (
+                            <div
+                              className="rounded-xl bg-white border border-[#D4E6F8] px-4 py-4 sm:px-5 sm:py-5 text-[15px] sm:text-[17px] text-[#0F2440] leading-[2.45]"
+                              data-testid="inline-fill-paragraph"
+                            >
+                              {inlineFillData.segments.map((seg, segIdx) => {
+                                if (seg.type === 'text') {
+                                  return (
+                                    <span key={`txt-${segIdx}`}>
+                                      <MathText text={seg.text} />
+                                    </span>
+                                  );
+                                }
+                                const blank = seg.blank;
+                                const isSubmitted = Boolean(currentAnswer?.interactiveSubmitted);
+                                const rawVal = currentAnswer?.blankAnswers?.[blank.id] ?? '';
+                                const isRight = Boolean(
+                                  currentInteractiveEval?.blankResults[blank.id]
+                                );
+                                const isActive = !isSubmitted && activeFillBlankId === blank.id;
+                                const isDragOver =
+                                  !isSubmitted && dragOverFillBlankId === blank.id;
+                                const minChars = Math.max(
+                                  10,
+                                  blank.correctAnswer.length + 2,
+                                  rawVal.length + 2
+                                );
+
+                                return (
+                                  <span
+                                    key={blank.id}
+                                    className="inline-flex flex-wrap items-center align-baseline mx-1 my-0.5 gap-1"
+                                  >
+                                    <span
+                                      onDragOver={(e) => {
+                                        if (isSubmitted) return;
+                                        e.preventDefault();
+                                        e.dataTransfer.dropEffect = 'copy';
+                                        setDragOverFillBlankId(blank.id);
+                                      }}
+                                      onDragLeave={() => {
+                                        setDragOverFillBlankId((prev) =>
+                                          prev === blank.id ? null : prev
+                                        );
+                                      }}
+                                      onDrop={(e) => {
+                                        if (isSubmitted) return;
+                                        e.preventDefault();
+                                        const dropped = e.dataTransfer.getData('text/plain').trim();
+                                        setDragOverFillBlankId(null);
+                                        if (dropped) {
+                                          soundFx.click();
+                                          handleBlankInputChange(blank.id, dropped);
+                                          const blanksList = currentQuestion.blanks ?? [];
+                                          const nextEmpty = blanksList.find(
+                                            (b) =>
+                                              b.id !== blank.id &&
+                                              !(currentAnswer?.blankAnswers?.[b.id] ?? '').trim()
+                                          );
+                                          setActiveFillBlankId(nextEmpty?.id ?? null);
+                                        }
+                                      }}
+                                      className={`relative inline-flex items-center rounded-lg border-b-2 border-x border-t transition-all ${
+                                        isSubmitted
+                                          ? isRight
+                                            ? 'bg-[#ECFDF5] border-[#10B981]'
+                                            : 'bg-[#FFF1F2] border-[#F43F5E]'
+                                          : isDragOver
+                                            ? 'bg-[#E0F2FE] border-[#0284C7] ring-2 ring-[#38BDF8]'
+                                            : isActive
+                                              ? 'bg-[#F0F9FF] border-[#0284C7] ring-2 ring-[#BAE6FD]'
+                                              : rawVal.trim()
+                                                ? 'bg-[#F0F9FF] border-[#38BDF8]'
+                                                : 'bg-[#F8FBFF] border-[#93C5FD] border-b-dashed hover:border-[#0284C7]'
+                                      }`}
+                                    >
+                                      <input
+                                        type="text"
+                                        inputMode={
+                                          blank.answerMode === 'number' ? 'numeric' : 'text'
+                                        }
+                                        disabled={isSubmitted}
+                                        value={rawVal}
+                                        size={Math.min(minChars, 22)}
+                                        data-blank-id={blank.id}
+                                        aria-label={`Ô điền chỗ trống (${seg.index})`}
+                                        placeholder="……………"
+                                        onFocus={() => setActiveFillBlankId(blank.id)}
+                                        onChange={(e) =>
+                                          handleBlankInputChange(blank.id, e.target.value)
+                                        }
+                                        className={`bg-transparent px-2.5 py-0.5 text-sm sm:text-base font-bold text-center focus:outline-none min-w-[116px] sm:min-w-[132px] ${
+                                          !isSubmitted && rawVal.trim() ? 'pr-7' : ''
+                                        } ${
+                                          isSubmitted
+                                            ? isRight
+                                              ? 'text-[#065F46]'
+                                              : 'text-[#9F1239] line-through'
+                                            : 'text-[#0369A1] placeholder:text-[#94A3B8] placeholder:font-normal'
+                                        }`}
+                                      />
+                                      {!isSubmitted && rawVal.trim() && (
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            soundFx.click();
+                                            handleBlankInputChange(blank.id, '');
+                                            setActiveFillBlankId(blank.id);
+                                          }}
+                                          aria-label={`Xoá từ ở chỗ trống (${seg.index})`}
+                                          className="absolute right-1.5 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#DBEAFE] hover:bg-[#BFDBFE] text-[#0369A1] flex items-center justify-center cursor-pointer"
+                                        >
+                                          <X className="w-3 h-3" />
+                                        </button>
+                                      )}
+                                      {isSubmitted && (
+                                        <span className="pr-2 flex items-center shrink-0">
+                                          {isRight ? (
+                                            <CheckCircle2 className="w-4 h-4 text-[#059669]" />
+                                          ) : (
+                                            <XCircle className="w-4 h-4 text-[#E11D48]" />
+                                          )}
+                                        </span>
+                                      )}
+                                    </span>
+
+                                    {isSubmitted && !isRight && (
+                                      <span className="inline-flex items-center px-2 py-0.5 rounded-lg bg-[#ECFDF5] border border-[#6EE7B7] text-xs sm:text-sm font-bold text-[#065F46]">
+                                        → {blank.correctAnswer}
+                                      </span>
+                                    )}
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          ) : (
+                            <p className="rounded-xl bg-white border border-[#D4E6F8] p-3.5 text-sm sm:text-base text-[#0F2440] leading-relaxed">
+                              <MathText text={currentQuestion.fillParagraph} />
+                            </p>
+                          ))}
                       </div>
                     ))}
 
@@ -1477,6 +1687,7 @@ export function QuizArena({
                   {currentQuestion.blanks &&
                     currentQuestion.blanks.length > 0 &&
                     !currentQuestion.matching?.dragAndDrop &&
+                    !inlineFillData.hasInlineBlanks &&
                     (currentQuestion.pictureDragChips &&
                     currentQuestion.pictureDragChips.length > 0 ? (
                       <PictureDragDropBoard

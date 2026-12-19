@@ -3,6 +3,7 @@ import {
   LSDL_OFFICIAL_SOURCE_OUTLINE_QUESTIONS,
   LSDL_OFFICIAL_SOURCE_OUTLINE_SET,
 } from './lichSuDiaLyOfficialOutline.ts';
+import { LSDL_KHAO_BAI_QUESTIONS, LSDL_KHAO_BAI_SET } from './khaoBaiDeCuong.ts';
 
 export const LSDL_TOPICS: TopicItem[] = [
   {
@@ -85,6 +86,7 @@ export const LSDL_LESSONS: TextbookLesson[] = [
 
 export const LSDL_EXAM_SETS: ExamSet[] = [
   LSDL_OFFICIAL_SOURCE_OUTLINE_SET,
+  LSDL_KHAO_BAI_SET,
   { id: 'lsdl-de-01', subjectId: 'lich-su-dia-ly', title: 'Lịch sử & Địa lí 4 – Đề mở rộng 01', subtitle: '', durationMinutes: 40, level: 'Đề mở rộng 01' },
   { id: 'lsdl-de-02', subjectId: 'lich-su-dia-ly', title: 'Lịch sử & Địa lí 4 – Đề mở rộng 02', subtitle: '', durationMinutes: 40, level: 'Đề mở rộng 02' },
   { id: 'lsdl-de-03', subjectId: 'lich-su-dia-ly', title: 'Lịch sử & Địa lí 4 – Đề mở rộng 03', subtitle: '', durationMinutes: 40, level: 'Đề mở rộng 03' },
@@ -1803,6 +1805,7 @@ const LSDL_OUTLINE_QUESTIONS: Question[] = [
 
 export const LSDL_QUESTIONS: Question[] = [
   ...LSDL_OFFICIAL_SOURCE_OUTLINE_QUESTIONS,
+  ...LSDL_KHAO_BAI_QUESTIONS,
   ...LSDL_SPECS.flatMap(buildLsdlExam),
   ...LSDL_OUTLINE_QUESTIONS,
 ];

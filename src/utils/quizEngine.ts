@@ -782,6 +782,24 @@ export function computeSessionStats(
       } else {
         unansweredCount++;
       }
+    } else if (getQuestionMatrixSection(q) === 'mcq') {
+      mcqTotal++;
+      mcqMaxMatrixRaw += qMaxMatrix;
+      if (ans?.essaySubmitted && (ans.essayText ?? '').trim().length >= 3) {
+        const isHalf = ans.essaySelfScore === 'can-co-gang';
+        if (isHalf) {
+          mcqWrong++;
+          hasEssayNeedsReview = true;
+        } else {
+          mcqCorrect++;
+        }
+        earnedPoints += isHalf ? Math.round(q.points * 0.5) : q.points;
+        const recallEarned = isHalf ? roundMatrixPoints(qMaxMatrix * 0.5) : qMaxMatrix;
+        earnedMatrixRaw += recallEarned;
+        mcqEarnedMatrixRaw += recallEarned;
+      } else {
+        unansweredCount++;
+      }
     } else {
       essayTotal++;
       essayMaxMatrixRaw += qMaxMatrix;

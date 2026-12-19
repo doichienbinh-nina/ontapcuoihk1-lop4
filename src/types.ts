@@ -216,8 +216,8 @@ export interface ExamSet {
   subtitle: string;
   durationMinutes: number;
   level: string;
-  /** Optional grouping tag: 'de-cuong-goc' (primary official outline) or 'de-cuong-chinh-thuc' (practice exams based on official outline) */
-  category?: 'de-cuong-goc' | 'de-cuong-chinh-thuc';
+  /** Optional grouping tag: 'de-cuong-goc' (official outline), 'khao-bai-de-cuong' (outline recall quiz), or 'de-cuong-chinh-thuc' (mock exams based on official outline) */
+  category?: 'de-cuong-goc' | 'khao-bai-de-cuong' | 'de-cuong-chinh-thuc';
   categoryLabel?: string;
   createdAt?: string;
 }

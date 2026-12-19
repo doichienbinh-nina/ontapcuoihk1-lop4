@@ -3,6 +3,10 @@ import {
   KHOA_HOC_OFFICIAL_SOURCE_OUTLINE_QUESTIONS,
   KHOA_HOC_OFFICIAL_SOURCE_OUTLINE_SET,
 } from './khoaHocOfficialOutline.ts';
+import {
+  KHOA_HOC_KHAO_BAI_QUESTIONS,
+  KHOA_HOC_KHAO_BAI_SET,
+} from './khaoBaiDeCuong.ts';
 
 export const KHOA_HOC_TOPICS: TopicItem[] = [
   {
@@ -100,6 +104,7 @@ export const KHOA_HOC_LESSONS: TextbookLesson[] = [
 
 export const KHOA_HOC_EXAM_SETS: ExamSet[] = [
   KHOA_HOC_OFFICIAL_SOURCE_OUTLINE_SET,
+  KHOA_HOC_KHAO_BAI_SET,
   { id: 'kh-de-01', subjectId: 'khoa-hoc', title: 'Khoa học 4 – Đề mở rộng 01', subtitle: '', durationMinutes: 40, level: 'Đề mở rộng 01' },
   { id: 'kh-de-02', subjectId: 'khoa-hoc', title: 'Khoa học 4 – Đề mở rộng 02', subtitle: '', durationMinutes: 40, level: 'Đề mở rộng 02' },
   { id: 'kh-de-03', subjectId: 'khoa-hoc', title: 'Khoa học 4 – Đề mở rộng 03', subtitle: '', durationMinutes: 40, level: 'Đề mở rộng 03' },
@@ -2862,6 +2867,7 @@ const RAW_KHOA_HOC_QUESTIONS: Question[] = [
 
 export const KHOA_HOC_QUESTIONS: Question[] = [
   ...KHOA_HOC_OFFICIAL_SOURCE_OUTLINE_QUESTIONS,
+  ...KHOA_HOC_KHAO_BAI_QUESTIONS,
   ...RAW_KHOA_HOC_QUESTIONS,
 ].map((q) => {
   if (q.kind !== 'essay' || q.essayGuideReference) return q;
