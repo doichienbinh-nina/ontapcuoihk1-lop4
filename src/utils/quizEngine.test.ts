@@ -1625,3 +1625,122 @@ test('Khảo bài đề cương packs (LS-ĐL, Công nghệ, Khoa học) use off
   assert.equal(khQ7cEval.allCorrect, true);
   assert.equal(khQ7cEval.earnedMatrixPoints, 0.6);
 });
+
+test('Khảo bài đề cương answer key parity and interactive grading across all 3 subjects (LSDL, Công nghệ, Khoa học)', async () => {
+  const { evaluateInteractiveEssay, evaluateTrueFalse } = await import('./quizEngine');
+  const byId = new Map(SEED_QUESTION_BANK.questions.map((q) => [q.id, q]));
+
+  // 1) Lịch sử & Địa lí: 3 DragDropMatchingBoard tables (uppercase A-D emitted by board)
+  const lsdlMatches: Array<{ id: string; answers: Record<string, string> }> = [
+    { id: 'lsdl-kb-p1-q13a', answers: { m1: 'C', m2: 'D', m3: 'B', m4: 'A' } },
+    { id: 'lsdl-kb-p1-q13b', answers: { m1: 'B', m2: 'D', m3: 'A', m4: 'C' } },
+    { id: 'lsdl-kb-p1-q13c', answers: { m1: 'B', m2: 'D', m3: 'A', m4: 'C' } },
+  ];
+  for (const item of lsdlMatches) {
+    const q = byId.get(item.id)!;
+    const res = evaluateInteractiveEssay(q, {
+      questionId: q.id,
+      kind: 'essay',
+      blankAnswers: item.answers,
+      interactiveSubmitted: true,
+      isCorrect: null,
+    });
+    assert.equal(res.allCorrect, true, `${item.id} failed drag-drop evaluation`);
+    assert.equal(res.correctCount, 4);
+  }
+
+  // LSDL Q6 uses user-confirmed TP.HCM customs answer; Q7 keeps full outline wording
+  const lsdlQ6 = byId.get('lsdl-kb-p2-q6')!;
+  assert.match(lsdlQ6.explanation, /Đi chùa cầu bình an, may mắn đầu năm mới/);
+  assert.match(lsdlQ6.explanation, /Chưng hoa vào ngày Tết, đi thăm họ hàng, lì xì đầu năm/);
+  const lsdlQ7 = byId.get('lsdl-kb-p2-q7')!;
+  assert.match(lsdlQ7.explanation, /Để bảo vệ hệ thống đê, người dân xây dựng và không đào/);
+
+  // Parity between LSDL Khảo bài and LSDL Đề cương chính thức on Q6/Q7 and matching tables
+  assert.equal(byId.get('lsdl-dcg-p2-q6')!.explanation, lsdlQ6.explanation);
+  assert.equal(byId.get('lsdl-dcg-p2-q7')!.explanation, lsdlQ7.explanation);
+
+  // 2) Công nghệ: all interactive questions (Q7 T/F, Q8-Q10 cloze, Q11-Q12 matching, Q13-Q14 T/F, Q15 hybrid, Q3a pots)
+  const cnQ7Eval = evaluateTrueFalse(byId.get('cn-kb-p1-q7')!, {
+    'st-1': true,
+    'st-2': true,
+    'st-3': false,
+    'st-4': false,
+    'st-5': true,
+    'st-6': true,
+    'st-7': false,
+  });
+  assert.equal(cnQ7Eval.allCorrect, true);
+
+  const cnInteractiveCases: Array<{ id: string; answers: Record<string, string> }> = [
+    { id: 'cn-kb-p1-q8', answers: { b1: 'cắt tỉa', b2: 'phát triển', b3: 'bảo vệ', b4: 'phá hoại' } },
+    { id: 'cn-kb-p1-q9', answers: { b1: 'cây cảnh', b2: 'ánh sáng', b3: 'yếu', b4: 'mạnh' } },
+    { id: 'cn-kb-p1-q10', answers: { b1: 'giá thể', b2: 'dụng cụ', b3: 'tưới nước', b4: 'bón phân' } },
+    { id: 'cn-kb-p1-q11', answers: { m1: 'B', m2: 'A' } },
+    { id: 'cn-kb-p1-q12', answers: { m1: 'B', m2: 'A' } },
+    {
+      id: 'cn-kb-p1-q15',
+      answers: {
+        'right-b': 'Cho giá thể vào chậu',
+        'right-c': 'Tưới nước',
+        m1: 'd',
+        m2: 'b',
+        m3: 'a',
+        m4: 'c',
+      },
+    },
+    {
+      id: 'cn-kb-p2-q3a',
+      answers: {
+        'pot-1': 'Chậu bằng nhựa',
+        'pot-2': 'Chậu bằng gốm sứ',
+        'pot-3': 'Chậu bằng gỗ',
+        'pot-4': 'Chậu bằng thuỷ tinh',
+      },
+    },
+  ];
+  for (const item of cnInteractiveCases) {
+    const q = byId.get(item.id)!;
+    const res = evaluateInteractiveEssay(q, {
+      questionId: q.id,
+      kind: 'essay',
+      blankAnswers: item.answers,
+      interactiveSubmitted: true,
+      isCorrect: null,
+    });
+    assert.equal(res.allCorrect, true, `${item.id} failed evaluation`);
+  }
+
+  assert.equal(evaluateTrueFalse(byId.get('cn-kb-p1-q13')!, { 'st-a': false, 'st-b': true }).allCorrect, true);
+  assert.equal(evaluateTrueFalse(byId.get('cn-kb-p1-q14')!, { 'st-a': true, 'st-b': false }).allCorrect, true);
+
+  // 3) Khoa học: all interactive questions (Q1-Q3 cloze, Q4-Q5 T/F, Q7a/Q7b matching, Q7c T/F)
+  const khInteractiveCases: Array<{ id: string; answers: Record<string, string> }> = [
+    { id: 'kh-kb-p1-q1', answers: { b1: 'Nhiệt độ', b2: 'cao hơn', b3: 'thấp hơn', b4: 'nhiệt kế' } },
+    { id: 'kh-kb-p1-q2', answers: { b1: 'không khí', b2: 'nhiệt độ', b3: 'phát triển', b4: 'yếu tố' } },
+    { id: 'kh-kb-p1-q3', answers: { b1: 'môi trường', b2: 'hô hấp', b3: 'lá', b4: 'ngày đêm' } },
+    { id: 'kh-kb-p1-q7a', answers: { m1: 'B', m2: 'D', m3: 'A', m4: 'C' } },
+    { id: 'kh-kb-p1-q7b', answers: { m1: 'C', m2: 'A', m3: 'B', m4: 'D' } },
+  ];
+  for (const item of khInteractiveCases) {
+    const q = byId.get(item.id)!;
+    const res = evaluateInteractiveEssay(q, {
+      questionId: q.id,
+      kind: 'essay',
+      blankAnswers: item.answers,
+      interactiveSubmitted: true,
+      isCorrect: null,
+    });
+    assert.equal(res.allCorrect, true, `${item.id} failed evaluation`);
+  }
+
+  assert.equal(
+    evaluateTrueFalse(byId.get('kh-kb-p1-q4')!, { 'st-a': true, 'st-b': false, 'st-c': true, 'st-d': true }).allCorrect,
+    true
+  );
+  assert.equal(
+    evaluateTrueFalse(byId.get('kh-kb-p1-q5')!, { 'st-a': false, 'st-b': true, 'st-c': false, 'st-d': true }).allCorrect,
+    true
+  );
+});
+

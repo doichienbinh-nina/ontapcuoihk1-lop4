@@ -457,7 +457,7 @@ const RAW_LSDL_OFFICIAL_SOURCE_OUTLINE_QUESTIONS: Question[] = [
     prompt:
       'Phần 2 – Câu 6. Hãy kể tên một số phong tục tập quán tiêu biểu ở Thành phố Hồ Chí Minh mà em biết.',
     explanation:
-      'Theo gợi ý đề cương:\n• Chợ phiên là nơi giao lưu gặp gỡ của người dân, trao đổi mua bán.\n• Giữ gìn được những nét văn hóa đẹp.',
+      '• Đi chùa cầu bình an, may mắn đầu năm mới.\n• Chưng hoa vào ngày Tết, đi thăm họ hàng, lì xì đầu năm.',
     points: 4,
     difficulty: 'co-ban',
   },
@@ -472,7 +472,7 @@ const RAW_LSDL_OFFICIAL_SOURCE_OUTLINE_QUESTIONS: Question[] = [
     prompt:
       'Phần 2 – Câu 7. Để bảo vệ hệ thống đê ven sông người dân vùng Đồng bằng Bắc Bộ cần làm gì?',
     explanation:
-      '• Không đào, khai thác đất ở gần đê.\n• Trồng cây xanh để giữ đất, bảo vệ bờ đê.\n• Khi phát hiện đê có dấu hiệu hư hỏng thì báo ngay cho chính quyền địa phương.',
+      '• Để bảo vệ hệ thống đê, người dân xây dựng và không đào, khai thác đất ở gần đê.\n• Trồng cây xanh để giữ đất, bảo vệ bờ đê.\n• Phát hiện đê có dấu hiệu hư hỏng báo ngay cho chính quyền địa phương.',
     points: 4,
     difficulty: 'van-dung',
   },

@@ -520,7 +520,7 @@ export function QuizArena({
     if (currentQuestion.essaySubQuestions && currentQuestion.essaySubQuestions.length > 0) {
       const subMap = currentAnswer?.blankAnswers ?? {};
       const allAnswered = currentQuestion.essaySubQuestions.every(
-        (sq) => (subMap[sq.id] ?? '').trim().length >= 2
+        (sq) => (subMap[sq.id] ?? '').trim().length >= 1
       );
       if (!allAnswered) {
         soundFx.wrong();
@@ -768,6 +768,9 @@ export function QuizArena({
       return getQuestionMatrixSection(currentQuestion) === 'mcq'
         ? 'Trắc nghiệm điền đáp án'
         : 'Tự luận điền vào chỗ trống';
+    }
+    if (getQuestionMatrixSection(currentQuestion) === 'mcq') {
+      return 'Khảo bài tự trả lời';
     }
     return 'Phần Tự luận';
   })();
@@ -1372,6 +1375,7 @@ export function QuizArena({
                   {currentQuestion.matching &&
                     (currentQuestion.matching.dragAndDrop && currentQuestion.blanks ? (
                       <DragDropMatchingBoard
+                        key={currentQuestion.id}
                         matching={currentQuestion.matching}
                         blanks={currentQuestion.blanks}
                         blankAnswers={currentAnswer?.blankAnswers ?? {}}

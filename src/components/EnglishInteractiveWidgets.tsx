@@ -786,7 +786,7 @@ export function DragDropMatchingBoard({
                         <span className="w-6 h-6 rounded-lg bg-[#0284C7] text-white font-mono text-xs flex items-center justify-center shrink-0">
                           {placedChoice.id}
                         </span>
-                        <span className="truncate">{placedChoice.text}</span>
+                        <span className="leading-snug">{placedChoice.text}</span>
                       </span>
                       {!disabled && (
                         <button
@@ -905,7 +905,7 @@ export function DragDropMatchingBoard({
                   </p>
                   {assignedTo && !disabled && (
                     <p className="text-[11px] font-semibold text-[#0369A1] mt-0.5">
-                      Đã nối → Câu {assignedTo.label.replace(/\.$/, '')}
+                      Đã nối → Câu {assignedTo.label.replace(/[.\s–—-]+$/g, '')}
                     </p>
                   )}
                 </div>
